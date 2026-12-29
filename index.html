@@ -1,0 +1,219 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Steel Solutions | Terminal CS</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#060c18;color:#e5edf9;font:15px/1.5 Arial,sans-serif;padding-left:106px;--c:#13dff5;--g:#21dfac;--b:#213452;--m:#98acc9}
+header,nav,button,.row,.rail,a{display:flex;align-items:center}header{padding:13px 2%;gap:14px;background:#070d19}strong{font-size:21px}i{display:block;width:40px;height:40px;padding:7px;background:#0b2136;color:var(--c);border-radius:11px;box-shadow:0 0 22px #00dfff30}time,code{display:block;color:var(--m);font:14px/1.6 monospace}time:before{content:'● ';color:var(--g)}button,select,input{font:inherit;background:#0a1325;border:1px solid var(--b);border-radius:10px;color:inherit;padding:11px;min-width:0}button,select{cursor:pointer}button{justify-content:center;gap:6px}button:hover,a:hover,.on{color:var(--c);border-color:#0dbedb;background:#09283d}header button{margin-left:auto}nav{position:fixed;inset:0 auto 0 0;width:106px;border-right:1px solid var(--b);background:#090f1e;flex-direction:column;padding-top:78px;z-index:3}a{color:var(--m);text-decoration:none;flex-direction:column;gap:6px;width:100%;font-weight:bold;font-size:13px;padding:21px 0;border:1px solid transparent}svg{width:25px;height:25px}.rail{gap:38px;overflow:auto;white-space:nowrap;padding:12px 2%;border-block:1px solid var(--b);background:#0a1121;color:var(--m);font:14px monospace}.rail b{color:white}.rail b:before{content:'◆ ';color:var(--c)}main{width:96%;max-width:1570px;margin:20px auto}.grid,#cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,section{background:linear-gradient(125deg,#111d33,#0d172a);border:1px solid var(--b);border-radius:21px;padding:21px;min-width:0}article:first-child{border-color:#0c667f;box-shadow:0 12px 38px #0cbde113}small,label{display:block;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:1.3px;color:var(--m)}h2{font-size:21px;margin:24px 0 12px}h3{margin:4px 0;font-size:19px}.row{gap:12px;justify-content:space-between}.box,#cards div{border-radius:14px;border:1px solid var(--b);background:#091223;padding:16px;margin-top:14px}p{color:#c1cfe3;margin:6px 0 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 18px}.choices button{font-size:14px;justify-content:flex-start;padding:14px;gap:11px}.choices svg{color:#73b6ef}select,input{width:100%;margin:7px 0 16px}label{min-width:0;flex:1;letter-spacing:1px}select,input{letter-spacing:normal;text-transform:none;font-weight:normal;font-size:15px}em{font-style:normal;color:var(--c)}.green{color:var(--g)}.gold{color:#ffc34b}.hero{font-size:clamp(23px,2vw,34px);line-height:1.2;letter-spacing:-.6px;margin:8px 0}.gauge{width:38%;max-width:200px;height:auto;flex-shrink:0}.stats{display:flex;gap:10px}.stats div{flex:1}.stats b{font: bold 21px monospace;display:block;margin-top:8px}.line{height:7px;background:#20314b;border-radius:6px;margin:12px 0 4px;overflow:hidden}.line div{background:linear-gradient(90deg,#137afe,#13e1dc);height:100%}#cards{gap:10px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}#cards div{margin:0}footer{padding:20px 0;color:var(--m)}#channel{max-width:390px;margin:0}ol{padding-left:24px}li{padding:6px}li::marker{color:var(--c)}summary{cursor:pointer;color:var(--c)}button:focus-visible{outline:2px solid white}
+@media(max-width:1040px){body{padding:0}nav{position:sticky;top:0;width:auto;flex-direction:row;padding:0}a{padding:9px 0;font-size:12px}a svg{height:20px}html{scroll-padding-top:78px}.grid{grid-template-columns:1fr}}@media(max-width:550px){article,section{padding:13px}strong{font-size:16px}header{gap:7px}time{font-size:11px}button{font-size:12px}.choices button{padding:11px 6px;gap:5px;font-size:13px}.row{gap:7px}small,label{font-size:11px}.box{padding:12px}.stats b{font-size:17px}#sop>.row{display:block}#channel{margin-top:10px}i{display:none}.gauge{width:34%}}
+
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;white-space:normal}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;flex-direction:row;padding:9px;border-radius:12px;background:#101d33;border-color:#243753;font:14px Arial;color:white}
+.brand img,.mark{width:112px;height:40px;border-radius:6px;object-fit:contain;background:white}
+.brand:nth-child(2) img{background:#bac0ea}.brand:nth-child(3) img{background:#2162b4}
+.mark{display:grid;place-items:center;color:#163658;background:linear-gradient(125deg,#fff,#bfd4e3);font:bold italic 14px Arial}
+.feature{display:flex;align-items:center;gap:12px;margin:12px 0;color:#c6d8ee;font-size:14px}
+.feature svg,.feature img,.flow svg{flex:none;background:#0b3047;color:var(--c);border-radius:50%;width:42px;height:42px;padding:8px}
+.feature img{padding:0}.feature b{display:block;color:#ecf7ff}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin:22px 0}
+.flow div{position:relative;text-align:center;border:1px solid #2c4965;border-radius:14px;padding:14px 6px;background:#091426}
+.flow div:not(:last-child):after{content:'→';position:absolute;color:#28deed;font-size:23px;right:-24px;top:40%}
+.flow div:last-child{border-color:#1e927c}.flow b,.flow span{display:block}.flow span{font-size:13px;color:#adc2dc}.flow svg{margin-bottom:6px}
+#cards .feature{padding:0;border:0}#cards>div:target,#kirana:target{border-color:#10d9ee}
+#kirana{margin-top:16px}#kirana .grid{gap:0 24px}#kirana summary{margin-top:12px}
+@media(max-width:1150px){.brand{flex-direction:column;gap:3px;font-size:12px}}
+@media(max-width:760px){.rail{grid-template-columns:1fr 1fr;gap:6px}.brand{flex-direction:row;font-size:11px;gap:6px}.brand img,.mark{width:82px;height:30px;font-size:11px}.flow{grid-template-columns:1fr}.flow div{text-align:left;padding:10px 16px}.flow svg{float:left;margin:0 14px 0 0}.flow div:not(:last-child):after{content:'↓';top:100%;left:48%;line-height:26px}}
+ .rail .brand img{background:white;padding:6px;width:132px;height:52px}.rail .brand:first-child img{padding:2px;filter:saturate(1.25) brightness(1.12)}
+#contacts table{border-collapse:collapse;width:100%;text-align:left;margin-top:16px}
+#contacts td,#contacts th{padding:14px;border-bottom:1px solid #273956}
+#contacts th{background:#081428;color:#9db7d6;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+#contacts tr:hover{background:#102c44}#contacts td:first-child{font-weight:bold}#contacts td:nth-child(2){color:var(--g)}
+#contacts td svg{vertical-align:middle;margin-right:10px;color:var(--c)}
+#contacts .row input{margin:0;width:min(100%,340px)}
+#contacts .box{margin:0}#contacts .grid{margin-bottom:18px}
+#contacts .tag{display:block;color:var(--m);font-size:12px}
+@media(max-width:760px){.rail .brand img{width:100%;max-width:122px;height:42px}.rail .brand{flex-direction:column}nav a{font-size:11px;line-height:14px;text-align:center;align-self:stretch;justify-content:start}#contacts .row{display:block}#contacts .row input{margin-top:10px}#contacts thead{display:none}#contacts tr:not([hidden]){display:block;border:1px solid var(--b);border-radius:12px;margin:10px 0;padding:10px}#contacts td{display:block;border:none;padding:6px}#contacts td+td:before{content:attr(data-col);display:inline-block;width:90px;color:var(--m);font-size:12px}}
+
+.palbtn{color:var(--c);font-weight:bold;width:100%;margin-top:12px;background:#102941;border-color:#1c5370}
+.palbtn span{display:flex;margin-right:6px}.palbtn u{border:1px solid #8295a9;width:17px;height:17px;border-radius:50%;margin-left:-4px}
+dialog{background:#0f1c32;color:white;border:1px solid #297091;border-radius:20px;width:min(810px,95%);max-height:90dvh;padding:20px}
+dialog::backdrop{background:#020817cf;backdrop-filter:blur(5px)}
+#chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:12px 0}
+#chips button{display:block;font-size:13px;text-align:left;padding:6px;line-height:1.35}
+#chips span{display:block;height:56px;border-radius:6px;margin-bottom:5px}
+#chips button[aria-pressed=true]{border-color:#14e7fa;color:#14e7fa}#chips code{font-size:11px}#sample{height:100px;border-radius:12px;border:1px solid #65768c}
+#book img{width:100%;display:block;margin:10px auto}#book{margin-top:12px}
+.warranty{font-size:14px;border-left:3px solid #13dff5;padding-left:12px;margin-top:14px}
+[hidden]{display:none!important}
+#menu{overflow:auto}#menu a{flex-shrink:0}#limits .line{margin:5px 0 0}#limits .row{margin-top:13px}#limits b{font-size:14px}#limits code{white-space:nowrap}
+@media(max-width:1040px){#menu a{width:20%}}
+</style>
+<header><i id=logo></i><div><strong>Steel Solutions <em>Terminal</em></strong><time id=clock></time></div><button onclick="location.reload()">↻ Mulai ulang</button></header>
+<nav id=menu></nav>
+
+<dialog id=palette aria-labelledby=ptitle><div class=row><h3 id=ptitle>Palet warna</h3><button onclick="$('palette').close()">Tutup ×</button></div><select aria-label="Palet produk" id=pickbrand onchange="showColors(+this.value)"></select><div id=sample></div><h3 id=chosen aria-live=polite></h3><p>Warna layar hanya sebagai referensi. Cocokkan dengan sampel fisik sebelum memesan.</p><div id=chips></div><p id=colornote></p><details id=book><summary>Lihat palet asli di brosur</summary><div id=scan></div></details></dialog><main><div id=home><div class=grid><article><div class=row><small>Identifikasi kebutuhan</small><code class=green>● Konsultasi CS</code></div>
+<h3 style="margin-top:18px"><em>01</em> &nbsp; Jenis bangunan</h3><div id=segments class=choices></div>
+<label>02 · Fungsi bangunan<select id=use></select></label>
+<label>03 · Aplikasi dan prioritas<select id=need></select></label>
+<div class=row><label>04 · Durabilitas<select id=kind><option>Perforasi korosi (ketahanan karat)</option><option>Warna</option></select></label><label>Target (tahun)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="Belum tahu"></label></div>
+<label>05 · Lingkungan proyek<select id=env><option>Belum diketahui</option><option>Umum / nonagresif</option><option>Pesisir atau paparan garam</option><option>Polusi industri atau bahan kimia</option></select></label>
+<div class=box style="margin-top:0"><small>Pertanyaan CS</small><p id=ask></p></div></article>
+<article aria-live=polite id=output></article></div>
+</div>
+<div id=durabilitas hidden><h2>Durabilitas</h2><section>
+<h3>Garansi BlueScope per produk</h3><p>Perforasi korosi berarti baja berlubang akibat karat. Garansi warna berlaku untuk produk berwarna. Umur pakai bisa jauh lebih lama, tergantung lingkungan, pemasangan dan perawatan.</p>
+<div class=row style="margin-top:20px"><label>Jenis garansi<select id=coverage><option>Perforasi korosi</option><option>Warna</option></select></label><label>Target (tahun)<input id=goal type=number min=1 max=99 placeholder="Semua"></label></div>
+<div id=limits aria-live=polite></div><p>Konfirmasikan syarat dan kelayakan proyek sebelum menjanjikan durasi kepada pelanggan.</p></section></div>
+<div id=alur hidden><h2>Alur komunikasi CS</h2>
+<section id=sop><div class=row><small>Steel Solutions · SOP v1.0 · Alur diperbarui</small><select aria-label="Topik pelanggan" id=channel></select></div><div id=route></div>
+<details><summary>Aturan kontak, jam kerja & eskalasi</summary><p>Senin–Jumat WIB • CS 09.00–18.00 • Internal 08.00–17.00. Jika diteruskan pukul 16.00, batas kontak pukul 09.00 hari kerja berikutnya.</p><p>Setelah CS meneruskan lead, tim internal boleh menghubungi pelanggan lewat telepon, WhatsApp atau email. CS boleh memberikan kontak PIC internal. Jika dihubungi langsung, PIC menjawab lalu memberi tahu CS. Kembalikan topik di luar tanggung jawab PIC ke CS.</p><p>Jangan saling membagikan kontak pelanggan dan pihak eksternal. Roll former (RF), Sales RF, logistik dan mitra instalasi menjawab melalui CS. Jika pelanggan menghubungi mereka langsung, arahkan kembali ke CS.</p><p class=gold>Prosedur menunggu persetujuan • Setelah 2 jam kerja tanpa respons, hubungi PIC cadangan. Jika belum selesai di akhir hari kerja, eskalasi ke Customer Experience. Cadangan Technical Marketing belum ditetapkan. Pembagian Sales dan BD serta penggantian antar-Sales menunggu persetujuan.</p></details></section>
+</div><div id=contact hidden><h2>Contact Person</h2>
+<section id=contacts>
+<div class=grid><div class=box><small class=green>Internal · Komunikasi langsung</small><h3>CS → Technical Marketing atau Sales/BD</h3><p>Setelah CS meneruskan kebutuhan, PIC boleh menghubungi pelanggan lewat telepon, WhatsApp atau email. CS boleh memberikan kontak PIC internal. Batas kontak pertama 2 jam kerja sejak diterima.</p><p>Jika dihubungi langsung, jawab lalu beri tahu CS untuk pencatatan di Barantum CRM System. Kembalikan topik di luar fungsi ke CS. Laporkan hasil dan tindak lanjut ke CS pada hari kerja yang sama.</p></div>
+
+<div class=box><small class=gold>Eksternal · Wajib melalui CS</small><h3>Pelanggan ↔ CS ↔ Mitra</h3><p>Roll Former (RF), Sales RF, logistik dan mitra instalasi menyampaikan informasi hanya ke CS. CS menjawab pelanggan dan mencatat setiap pembaruan di Barantum CRM System.</p><p>Jangan saling membagikan kontak pelanggan dan mitra. Jika pelanggan menghubungi mitra langsung, arahkan kembali ke CS tanpa menjawab isi pertanyaannya.</p></div></div>
+<div class=row><div><small>SOP · Tabel 5</small><h3>Direktori PIC dan cadangan</h3></div><input id=search type=search aria-label="Cari PIC" placeholder="Cari nama atau fungsi…"></div>
+<table><thead><tr><th>Fungsi</th><th>PIC utama</th><th>Cadangan</th></tr></thead><tbody id=people></tbody></table><p hidden id=empty>Tidak ada PIC yang cocok. Coba nama atau fungsi lain.</p>
+<p>CS mengelola setiap lead sampai selesai. Seluruh informasi, komunikasi, keputusan dan perubahan status wajib dicatat di Barantum CRM System.</p></section>
+</div><div id=produk hidden><div class=rail><a class=brand href="#p0"><img src="zacs.png" alt="BlueScope Zacs">5 varian</a><a class=brand href="#p5"><img src="Colorbond.svg" alt="COLORBOND">Matt & warna</a><a class=brand href="#kirana"><img src="Kirana.svg" alt="KIRANA">14 warna</a><a class=brand href="#p8"><img src="Zincalume.svg" alt="ZINCALUME">Metalik</a></div><h2>Perbandingan produk</h2><p>Durasi mengacu pada garansi BlueScope untuk perforasi akibat korosi dan ketahanan warna bila berlaku. Umur pakai produk bisa jauh lebih lama.</p><button class=palbtn onclick="showColors(0)">Lihat semua palet warna</button><div id=cards></div>
+<section id=kirana><small>Brosur KIRANA® · 6 Juli 2026</small><h2>KIRANA® untuk ruang usaha dan interior</h2><div class=grid id=apps></div>
+<details><summary>Komposisi, dimensi dan keaslian produk</summary><p>Lapisan logam terdiri dari 55% aluminium, 43,5% seng dan 1,5% silikon. Substrat AZ100 dengan ketebalan lapisan sekitar 27 mikron. Kelas baja G300 dan G550 mendukung roll forming. G300 lebih sesuai untuk proses tekuk.</p><p>Ketebalan 0,30 / 0,35 / 0,40 / 0,45 / 0,60 / 0,70 mm. Lebar 914–1.219 mm. Ukuran lain sesuai permintaan. Cek cetakan KIRANA® dan NS BlueScope Indonesia di tepi belakang coil serta penanda SNI 8305:2019.</p></details>
+<details><summary>14 warna Nusantara</summary><p>Hitam Riam, Coklat Naha, Merah Martapura, Merah Memberamo, Hijau Lematang, Hijau Haruan, Biru Bogowonto, Biru Belawan, Abu Asahan, Perak Wamena, Abu Angkola, Coklat Konoweha, Putih Patanu dan Putih Ampana. Gunakan sampel fisik untuk persetujuan warna.</p></details></section>
+<footer>NS BlueScope Indonesia · Panduan awal berdasarkan lima brosur Zacs, KIRANA®, ZINCALUME®, COLORBOND® dan COLORBOND® Matt. Semua durasi tunduk pada syarat dan kelayakan proyek. Verifikasi melalui simulasi garansi, permohonan pra-garansi dan registrasi.</footer></div></main>
+<script>
+const $=id=>document.getElementById(id),icons=['M3 10L12 3L21 10V21H3Z M9 21V13H15V21','M3 21V10L10 6V11L17 7V3H21V21Z M6 16H9M12 16H15','M4 21V3H16V21M16 10H21V21H2M8 7H12M8 11H12M8 15H12','M2 16H22M6 21V4M18 21V4M2 14L6 5Q12 22 18 5L22 14','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 11L11 14L16 9','M3 4H21V17H10L4 21V17H3Z M7 9H17M7 13H13','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17']
+const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
+$('logo').innerHTML=icon(6)
+icons.push('M4 21V18Q4 13 12 13Q20 13 20 18V21ZM16 6A4 4 0 1 1 8 6A4 4 0 1 1 16 6');
+const panels=['home','durabilitas','alur','contact','produk']
+$('menu').innerHTML=['Beranda','Durabilitas','Alur CS','Contact Person','Produk'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+icon([0,4,5,7,6][i])+x+'</a>').join('')
+const links=document.querySelectorAll('#menu a')
+function openPanel(index){
+ panels.forEach((id,n)=>{
+  $(id).hidden=n!==index
+  links[n].className=n===index?'on':''
+  links[n].setAttribute('aria-current',n===index?'page':'false')
+ })
+ window.scrollTo({top:0,behavior:'instant'})
+}
+links.forEach((link,i)=>link.onclick=event=>{
+ event.preventDefault()
+ openPanel(i)
+})
+function tick(){$('clock').textContent=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB'}tick();setInterval(tick,1000)
+icons.push('M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12','M12 2Q5 11 5 15A7 7 0 0 0 19 15Q19 11 12 2M8 15Q8 18 12 19','M3 4H17V10H3ZM17 7H21V13H11V21H8V13H11','M3 20L20 3Q24 20 3 20ZM3 20L14 12','M2 20L12 4L22 20H2L8 12L12 20L16 12','M4 3H20V21H4ZM12 3V21M4 11H20','M4 6H20V21H4ZM8 3H16V8H8ZM8 14L11 17L17 11','M3 12H21M14 5L21 12L14 19')
+icons.splice(7,1);
+const feature=(n,t,d)=>'<div class="feature">'+(n===-1?'<img src="cool.png" alt="Cool">':icon(n))+'<span><b>'+t+'</b>'+d+'</span></div>'
+function tech(i){
+let painted=feature(9,'Clean Technology','Membantu mengurangi kotoran yang menempel.')+feature(7,'Thermatech®','Memantulkan energi matahari untuk mengurangi panas yang terserap.')
+return [feature(-1,'Cool Technology','Suhu permukaan atap hingga 6°C lebih rendah dibanding atap metal biasa dalam pengujian.'),
+feature(10,'Tekstur alami','Permukaan bertekstur dengan perlindungan AZ100.'),
+feature(9,'Lapisan warna','Palet minimalis yang mudah dipadukan.'),
+feature(4,'Proteksi korosi','Finishing metalik tanpa lapisan warna.'),
+feature(11,'Rangka atap','Konfirmasikan bentang dan beban atap.')+feature(12,'Rangka dinding','Konfirmasikan tinggi dan jarak antarprofil.'),
+painted+feature(6,'Matt','Mengurangi pantulan langsung.'),
+painted+feature(9,'Super Polyester','Sistem cat untuk menjaga kestabilan warna.'),
+feature(6,'AZ100','Lapisan logam 100 g/m² pada kedua sisi secara total.')+feature(9,'Kilap rendah','Mengurangi kesan silau pada interior.'),
+feature(4,'Teknologi Zn/Al','55% aluminium, 43,5% seng dan 1,5% silikon. Aluminium membentuk penghalang dan seng melindungi baja saat lapisan tergores.')+feature(6,'Perforasi akibat korosi','Hingga 20 tahun sesuai syarat. Verifikasi lokasi dan varian dengan tim teknis.')][i]}
+const data=[
+['Cool','Teknologi Cool membantu mengurangi panas pada permukaan atap rumah.',10,5],
+['Natural','Baja lapis warna bertekstur yang terinspirasi dari alam, dengan lapisan AZ100.',10,3],
+['Minimalist','Warna dan tekstur elegan untuk hunian modern dengan garis desain sederhana.',10,5],
+['Bare','Permukaan perak berkilau untuk atap atau dinding dengan tampilan metalik.',10,0],
+['Truss','Baja presisi untuk rangka bangunan. Konfirmasikan desain dan beban struktur.',10,0],
+['COLORBOND® Matt','Finishing doff mengurangi pantulan cahaya pada permukaan atap dan fasad.',30,12],
+['COLORBOND®','Thermatech® membantu memantulkan radiasi matahari. Clean Technology membantu mengurangi kotoran yang melekat.',30,12],
+['KIRANA®','Baja lapis warna AZ100 dengan 14 warna Nusantara. Cocok untuk interior, pergudangan, fasilitas pendukung industri dan UKM.',10,5],
+['ZINCALUME®','Baja metalik tanpa cat. ZINCALUME® menggunakan AZ150 (150 g/m²) dan ZINCALUME® Ultra AZ200 (200 g/m²). Periksa cetakan merek dan SNI 4096:2019.',20,0]]
+const shades={
+0:['Biru Bromo Cool|Hijau Borneo Cool|Merah Merapi Cool|Merah Carita Cool','3475bc 1d4323 851a1d 671b19'],
+1:['Hijau Rasamala|Coklat Amara|Merah Gaharu|Hitam Rokan','516348 382820 9d3e39 454546'],
+2:['Wampu Black|Natural Brown|Nuvo Blue|Shutter Grey|Asian White|Peanut Butter|BangChak Green','262727 472116 293676 808182 eeece3 cfb685 4ca393','BangChak Green dapat berbeda antar lot produksi.'],
+5:['Granite|Monument|Winter|Dune|Iron','373a40 292e2a eef4f4 b8afa4 666c6f'],
+6:['Off-White|Gull Grey|Armour Grey|Angsana Stone|Tobac Brown|Mist Green|Caulfield Green|Sonata Blue|Heritage Red|Cape Charcoal|Mintsea Green|Pine Green|Beach Blue|Lazurite Blue|Night Sky|Kiama Blow|Imperial Orange|Fall Red|Tindal Grey|Bright Silver|Coopper Penny|Sky Gold','f4f4e8 c7cab8 919a93 aea28e 442e26 7fa287 356a50 518cbd 77181a 272826 65ab8d 285c30 34687c 4a60b1 171615 4b91b9 ef3922 a3341f c9c8c6 cbcbc8 c06f27 d99e15','Konfirmasikan ketersediaan warna nonstandar dan varian XMA atau XPD sebelum menawarkan.'],
+7:['Hitam Riam|Coklat Naha|Merah Martapura|Merah Memberamo|Hijau Lematang|Hijau Haruan|Biru Bogowonto|Biru Belawan|Abu Asahan|Perak Wamena|Abu Angkola|Coklat Konoweha|Putih Patanu|Putih Ampana','23282b 403b36 781f19 a2231d 193c28 015d52 005498 0e6aba 9ca4aa bdc3c4 b9b9ab d9d6b5 f5f7e8 f4f4f4']}
+function palbutton(i){if(!shades[i])return '';let c=shades[i][1].split(' ');return '<button class=palbtn onclick="showColors('+i+')"><span>'+c.slice(0,5).map(v=>'<u style="background:#'+v+'"></u>').join('')+'</span>Buka '+c.length+' warna</button>'}
+function highlightColor(i,n){
+$('sample').style.backgroundColor='#'+shades[i][1].split(' ')[n]
+$('chosen').textContent=shades[i][0].split('|')[n]
+Array.from($('chips').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(n===j)))}
+function showColors(i){
+$('pickbrand').innerHTML=Object.keys(shades).map(n=>'<option value="'+n+'" '+(+n===i?'selected':'')+'>'+name(+n)+'</option>').join('')
+let [names,codes,info]=shades[i]
+$('chips').innerHTML=names.split('|').map((t,j)=>{
+let tag=i===2&&j>=5||i===6&&j>=10?'Nonstandar':''
+if(i===6&&[12,13,16].includes(j))tag+=' · XMA'
+if(i===6&&[15,18,20,21].includes(j))tag+=' · XPD'
+return '<button onclick="highlightColor('+i+','+j+')"><span style="background:#'+codes.split(' ')[j]+'"></span>'+t+'<code>'+tag+'</code></button>'}).join('')
+$('colornote').textContent=info||''
+$('book').open=false;$('scan').innerHTML='<img alt="Palet brosur '+name(i)+'" src="p'+i+'.png">'
+highlightColor(i,0);if(!$('palette').open)$('palette').showModal();$('palette').scrollTop=0}
+const name=i=>(i<5?'BlueScope Zacs® ':'')+data[i][0],dur=v=>v===null?'Cek teknis':v?v+' tahun':'Tidak berlaku'
+function compareLimits(){
+ const k=$('coverage').selectedIndex+2,y=Number($('goal').value)
+ $('limits').innerHTML=!$('goal').validity.valid?'Masukkan angka bulat 1–99.':data.map((row,i)=>{
+ const years=row[k],ok=years&&years>=y
+ return '<div class=row><b>'+name(i)+'</b><code class="'+(ok?'green':'gold')+'">'+(years?'Hingga '+dur(years):dur(years))+'</code></div><div class=line><div style="width:'+100*years/(k===2?30:12)+'%;'+(ok?'':'background:#b58038')+'"></div></div>'+(years&&!ok?'<small class=gold>Di bawah target</small>':'')
+ }).join('')
+}
+$('coverage').onchange=$('goal').oninput=compareLimits
+compareLimits()
+$('cards').innerHTML=data.map((d,i)=>'<div id=p'+i+'><h3>'+name(i)+'</h3><p>'+d[1]+'</p>'+tech(i)+palbutton(i)+'<hr style="border:1px solid #1c3049"><code>'+('Perforasi korosi')+' · '+dur(d[2])+'<br>Warna · '+dur(d[3])+'</code></div>').join('')
+let s=0
+function options(id,list){$(id).innerHTML=list.map(x=>'<option>'+x+'</option>').join('')}
+function segment(i){s=i;$('segments').innerHTML=['Residential','Industrial','Commercial','Infrastructure'].map((x,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="segment('+j+')">'+icon(j)+x+'</button>').join('')
+options('use',[['Rumah tinggal','Perumahan'],['Pabrik','Gudang','Fasilitas pendukung industri','Pertanian / perkebunan / peternakan'],['Ruko / perkantoran','Pusat belanja','Gudang','Usaha kecil dan menengah'],['Stasiun / terminal','Fasilitas publik']][i])
+options('need',i?['Atap / fasad berwarna','Permukaan doff','Metalik tanpa cat','Rangka atap','Rangka dinding','Interior / partisi']:['Atap lebih sejuk','Tekstur alami','Gaya minimalis','Atap / dinding perak','Rangka atap','Rangka dinding','Permukaan doff','Interior / partisi','Metalik ZINCALUME®']);render()}
+function decide(base,w,k,y){
+if(base===4||base===7||base===8)return base
+if(w&&base===6&&(!y||y<=(k?5:10)))return 7
+if(base===5)return 5
+if(y>10||k&&y>data[base][3])return 6
+if(!k&&y===10&&base===6)return 2
+
+return base}
+function render(){
+let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],k=$('kind').selectedIndex,y=Number($('years').value),w=/Gudang|pendukung|Pertanian|Usaha kecil/.test($('use').value),e=$('env').selectedIndex
+if(!$('years').validity.valid){$('output').textContent='Masukkan jumlah tahun bulat antara 1 dan 99.';return}
+let i=decide(base,w,k,y),d=data[i],limit=d[k+2],bad=limit===0||limit&&y>limit,topic=$('kind').value.toLowerCase(),status=bad?'Target belum terpenuhi':!limit?'Durasi belum terverifikasi':!y?'Target belum ditentukan':e>1?'Perlu kajian lokasi':'Dalam batas brosur',alt=i!==base&&i!==7?'Pilihan awal untuk kebutuhan ini adalah '+name(base)+'. Konfirmasikan perubahan tampilan atau aplikasi sebelum mengganti produk. ':'',note=bad?'Jangan menjanjikan durasi ini. Untuk aplikasi berwarna, pertimbangkan COLORBOND® jika target sesuai dengan batas 30 tahun untuk perforasi korosi atau 12 tahun untuk warna. ':i===8?'Batas 20 tahun berlaku untuk perforasi akibat korosi sesuai syarat proyek. ':i===7?'Brosur KIRANA® mencantumkan perforasi akibat korosi hingga 10 tahun dan ketahanan warna hingga 5 tahun.  ':y>10?'COLORBOND® dan COLORBOND® Matt memiliki garansi perforasi korosi hingga 30 tahun dan garansi warna hingga 12 tahun. ':i<5?'Cek kelayakan varian Zacs untuk proyek ini. ':'Cek syarat spesifik produk. '
+if(e>1||s||i===4||i===7||i===8||!limit||bad)note+='Teruskan ke Technical Marketing untuk verifikasi aplikasi dan lokasi.'
+else note+='Pastikan lokasi dan spesifikasi disetujui sebelum menyebut durasi final.'
+$('ask').textContent=e>1?'Seberapa dekat bangunan dengan pantai atau sumber bahan kimia? Bisakah kami memeriksa spesifikasi proyeknya?':i===4?'Untuk '+$('need').value.toLowerCase()+', apakah tersedia gambar dan perhitungan beban?':'Di mana lokasi proyek dan berapa jaraknya dari pantai? Apakah target garansi mencakup korosi atau perubahan warna?'
+if(document.getElementById("channel").selectedIndex<2){$("channel").selectedIndex=(e>1||s||i===4||i===7||i===8||!limit||bad||i===5)?1:0;route()}
+topic=k?"ketahanan warna":"perforasi akibat korosi";let angle=Math.PI*Math.min(y/30,1)
+$('output').innerHTML=`<small>Rekomendasi awal · ${$('use').value}</small><div class=row style="margin:20px 0"><svg class=gauge viewBox="0 0 210 129"><path d="M15 102A90 90 0 0 1 195 102" stroke="#233958" stroke-width="14" fill="none"/>${['#1adab3','#f7b64d','#20ceff'].map((c,j)=>'<path d="M15 102A90 90 0 0 1 195 102" pathLength="300" stroke="'+c+'" stroke-width="14" fill="none" stroke-dasharray="98 300" stroke-dashoffset="-'+j*100+'"/>').join('')}<path d="M105 102L${105-76*Math.cos(angle)} ${102-76*Math.sin(angle)}" stroke="white" stroke-width="3"/><circle cx="105" cy="102" r="6" fill="white"/><g fill="#a3b5d1" font-size="13"><text x="8" y="124">0</text><text x="180" y="124">30+</text></g></svg><div style="flex:1"><small>Target ${topic}</small><h3 class="hero green">${y?y+' tahun':'Belum diisi'}</h3><h3>${name(i)}</h3></div></div>
+<div class=box><small>Keunggulan produk</small>${i===4?feature($('need').value==='Rangka atap'?11:12,$('need').value,d[1]):'<p>'+d[1]+'</p>'+tech(i)}</div>
+${palbutton(i)}<div class=stats>${['Perforasi korosi','Warna'].map((x,j)=>'<div class=box><small>'+x+' · Maks.</small><b class="'+(k===j?'green':'')+'">'+dur(d[j+2])+'</b></div>').join('')}</div>
+<p class=warranty><b>Garansi BlueScope dan umur pakai</b><br>Angka di atas menunjukkan batas garansi BlueScope untuk perforasi akibat korosi (baja berlubang karena karat) dan ketahanan warna bila berlaku. Produk dapat bertahan jauh lebih lama dari masa garansi, tergantung lingkungan, pemasangan dan perawatan. Syarat dan ketentuan berlaku.</p>
+<div class=box><small class=gold>${status}</small>${limit&&y?'<div class=line><div style="width:'+Math.min(100,y/limit*100)+'%"></div></div><code>Target '+y+' / maksimum '+limit+' tahun</code>':''}<p>${alt+note}</p></div>
+<div class=box><div class=row><small>Contoh balasan</small><button id=copy onclick="salin()">Salin</button></div><p id=reply>Terima kasih, Bapak/Ibu. ${bad?'Kami perlu memeriksa alternatif untuk target tersebut.':'Kami dapat mempertimbangkan '+name(i)+'. '}${limit?name(i)+' memiliki garansi BlueScope untuk '+topic+' hingga '+limit+' tahun, sesuai syarat dan kelayakan proyek. ':'Varian ini tidak memiliki garansi warna. '}Umur pakai produk bisa jauh lebih lama dari masa garansi. Kami akan memeriksa syarat garansi BlueScope untuk ${topic} sesuai kondisi proyek. ${$('ask').textContent}</p></div>`}
+async function salin(){try{await navigator.clipboard.writeText($('reply').textContent);$('copy').textContent='Tersalin'}catch{window.getSelection().selectAllChildren($('reply'));$('copy').textContent='Salin manual'}}
+$('apps').innerHTML=feature(12,'Interior','Pintu, partisi, plafon dan dinding dengan finishing kilap rendah.')+feature(1,'Pergudangan dan industri','Gudang, garasi, pos keamanan dan ruang peralatan.')+feature(10,'Pertanian, perkebunan dan peternakan','Penyimpanan pakan, kandang dan partisi ternak. Konsultasikan paparan lingkungan dengan tim teknis.')+feature(2,'UKM','Fasad toko, pintu garasi, kanopi dan ruang kerja dengan warna sesuai identitas usaha.')
+const directory=[
+[5,'Customer Service','Masha','Dede'],
+[6,'Technical Marketing','Jaka Prakasha','Belum ditentukan'],
+[1,'Business Development','Ronald Siahaan','Domi, Tedjo, Krisna'],
+[13,'Sales','Arief, Helen','Saling menggantikan<span class=tag>Menunggu persetujuan</span>'],
+[11,'Koordinasi RF','Sarsa Surya Rizkita','Tidak tercantum'],
+[14,'Logistik (Shipper)','Ryan Wiranto','Tidak tercantum'],
+[0,'Instalasi (Tukang.com)','Dhini','Dhira']]
+function findPic(q){
+const hits=directory.filter(d=>d.slice(1).join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+$('people').innerHTML=hits.map(([n,f,a,b])=>'<tr><td>'+icon(n)+f+'</td><td data-col="PIC utama">'+a+'</td><td data-col="Cadangan">'+b+'</td></tr>').join('')
+$('empty').hidden=hits.length>0}
+findPic('');$('search').oninput=e=>findPic(e.target.value)
+const topics=[
+['Informasi dasar','CS → Pelanggan','Jawab dari situs, FAQ atau panduan produk. Termasuk brosur, warna, ketebalan, garansi tercantum, harga publik, promo, pembayaran, ongkir, pemesanan, invoice, resi dan estimasi yang tersedia di sistem.'],
+['Teknis / spesifikasi khusus','CS → Technical Marketing → Pelanggan','Untuk pesisir, hitungan material, data proyek, sertifikat atau validasi garansi. Hubungi pelanggan langsung dalam 2 jam kerja sejak diterima.'],
+['Harga / negosiasi','CS → Sales → Pelanggan','Harga volume, negosiasi, penawaran resmi, termin dan pembelian. Sales menghubungi pelanggan dalam 2 jam kerja.'],
+['Proyek / kerja sama','CS → Business Development → Pelanggan','Proyek, developer, kontraktor dan kerja sama baru. BD menghubungi pelanggan dalam 2 jam kerja.'],
+['Pengiriman / operasional','CS ↔ Mitra → kembali ke CS → Pelanggan','CS cek stok dan waktu produksi ke RF, jadwal atau perubahan alamat ke logistik, instalasi ke Tukang.com. CS memberi kabar hari kerja yang sama meski jawaban belum tersedia (menunggu persetujuan).'],
+['Pertanyaan campuran','CS → beberapa tim → CS','Pisahkan topik dalam satu catatan lead. Teknis ke Technical Marketing, komersial ke Sales/BD (kontak langsung dalam 2 jam kerja). Operasional tetap melalui CS.'],
+['Keluhan / klaim garansi','CS → Playbook 4.2','Rusak, salah kirim, jumlah kurang, terlambat atau klaim garansi mengikuti alur keluhan terpisah. Komunikasi tetap melalui CS.']]
+options('channel',topics.map(t=>t[0]))
+function flow(j){
+let owner=['CS','Technical Marketing','Sales','Business Development','CS dan mitra','CS dan tim terkait','CS'][j]
+let steps=[[5,'Respons CS','Maks. 3 menit'],[13,'Barantum CRM System','Catat semua informasi'],[6,owner,['Cek FAQ','Cek teknis','Harga dan termin','Proyek baru','Cek operasional','Pisahkan topik','Playbook 4.2'][j]],[14,j===4?'CS memberi kabar':j===6?'CS menangani klaim':j?'Kontak pelanggan':'Jawab langsung',['Informasi dasar','2 jam kerja','2 jam kerja','2 jam kerja','Melalui CS','Internal 2 jam kerja','Sesuai prosedur'][j]],[4,'Konfirmasi CS','Perbarui status di CRM']]
+if([1,2,3,5].includes(j))steps[3]=[14,'Kontak ≤ 2 jam kerja','Lapor ke CS hari kerja yang sama'];return '<div class="flow">'+steps.map(([n,t,d])=>'<div>'+icon(n)+'<b>'+t+'</b><span>'+d+'</span></div>').join('')+'</div>'}
+function route(){let j=$('channel').selectedIndex,t=topics[j];$('route').innerHTML=flow(j)+'<div class=box><h3 class=green>'+t[1]+'</h3><p>'+t[2]+'</p></div>'+
+'<ol><li>Respons dalam <em>3 menit</em>. Sapa pelanggan dan tanyakan kebutuhannya.</li><li>Catat seluruh informasi di <em>Barantum CRM System</em> sebelum meneruskan. Masukkan nama, perusahaan, kontak, lokasi, kebutuhan dan nomor order bila ada.</li><li>'+
+(j===6?'Ikuti Playbook 4.2. CS menjaga komunikasi dengan pelanggan dan mencatat setiap perkembangan klaim.':'Jawab atau kirim ringkasan ke PIC setelah kebutuhan jelas. Beri tahu pelanggan siapa yang akan menghubungi.')+
+'</li><li>CS tetap mengelola lead. Jika dilibatkan, Technical Marketing dan Sales/BD wajib melaporkan hasil serta tindak lanjut kepada CS <em>pada hari kerja yang sama</em>.</li><li>Catat seluruh percakapan, penugasan, laporan PIC dan perubahan status di Barantum CRM System. Pastikan kebutuhan terjawab sebelum menutup lead.</li></ol>'}
+$('channel').onchange=route;route();segment(0);for(let id of ['use','need','kind','env','years'])$(id).oninput=render
+</script></html>
