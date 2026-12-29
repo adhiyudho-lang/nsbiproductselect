@@ -1,4 +1,4 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Steel Solutions | Terminal CS</title>
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NSBI Product Selector &amp; CS Flow</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#060c18;color:#e5edf9;font:15px/1.5 Arial,sans-serif;padding-left:106px;--c:#13dff5;--g:#21dfac;--b:#213452;--m:#98acc9}
 header,nav,button,.row,.rail,a{display:flex;align-items:center}header{padding:13px 2%;gap:14px;background:#070d19}strong{font-size:21px}i{display:block;width:40px;height:40px;padding:7px;background:#0b2136;color:var(--c);border-radius:11px;box-shadow:0 0 22px #00dfff30}time,code{display:block;color:var(--m);font:14px/1.6 monospace}time:before{content:'● ';color:var(--g)}button,select,input{font:inherit;background:#0a1325;border:1px solid var(--b);border-radius:10px;color:inherit;padding:11px;min-width:0}button,select{cursor:pointer}button{justify-content:center;gap:6px}button:hover,a:hover,.on{color:var(--c);border-color:#0dbedb;background:#09283d}header button{margin-left:auto}nav{position:fixed;inset:0 auto 0 0;width:106px;border-right:1px solid var(--b);background:#090f1e;flex-direction:column;padding-top:78px;z-index:3}a{color:var(--m);text-decoration:none;flex-direction:column;gap:6px;width:100%;font-weight:bold;font-size:13px;padding:21px 0;border:1px solid transparent}svg{width:25px;height:25px}.rail{gap:38px;overflow:auto;white-space:nowrap;padding:12px 2%;border-block:1px solid var(--b);background:#0a1121;color:var(--m);font:14px monospace}.rail b{color:white}.rail b:before{content:'◆ ';color:var(--c)}main{width:96%;max-width:1570px;margin:20px auto}.grid,#cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,section{background:linear-gradient(125deg,#111d33,#0d172a);border:1px solid var(--b);border-radius:21px;padding:21px;min-width:0}article:first-child{border-color:#0c667f;box-shadow:0 12px 38px #0cbde113}small,label{display:block;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:1.3px;color:var(--m)}h2{font-size:21px;margin:24px 0 12px}h3{margin:4px 0;font-size:19px}.row{gap:12px;justify-content:space-between}.box,#cards div{border-radius:14px;border:1px solid var(--b);background:#091223;padding:16px;margin-top:14px}p{color:#c1cfe3;margin:6px 0 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 18px}.choices button{font-size:14px;justify-content:flex-start;padding:14px;gap:11px}.choices svg{color:#73b6ef}select,input{width:100%;margin:7px 0 16px}label{min-width:0;flex:1;letter-spacing:1px}select,input{letter-spacing:normal;text-transform:none;font-weight:normal;font-size:15px}em{font-style:normal;color:var(--c)}.green{color:var(--g)}.gold{color:#ffc34b}.hero{font-size:clamp(23px,2vw,34px);line-height:1.2;letter-spacing:-.6px;margin:8px 0}.gauge{width:38%;max-width:200px;height:auto;flex-shrink:0}.stats{display:flex;gap:10px}.stats div{flex:1}.stats b{font: bold 21px monospace;display:block;margin-top:8px}.line{height:7px;background:#20314b;border-radius:6px;margin:12px 0 4px;overflow:hidden}.line div{background:linear-gradient(90deg,#137afe,#13e1dc);height:100%}#cards{gap:10px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}#cards div{margin:0}footer{padding:20px 0;color:var(--m)}#channel{max-width:390px;margin:0}ol{padding-left:24px}li{padding:6px}li::marker{color:var(--c)}summary{cursor:pointer;color:var(--c)}button:focus-visible{outline:2px solid white}
@@ -92,7 +92,7 @@ article,section{padding:14px;border-radius:16px}
 #output .feature{font-size:13px}
 }
 @media(max-width:699px){
-header i,header time,header em{display:none}header strong{font-size:17px;letter-spacing:-.6px}
+header i,header time{display:none}header em{white-space:nowrap}header strong{display:block;line-height:1.2;text-wrap:balance;font-size:17px;letter-spacing:-.6px}
 header{gap:6px;padding-inline:10px}header>button{font-size:0;width:40px;height:42px;padding:0}
 header>button:before{content:'↻';font-size:22px}
 #menu a{font-size:11px;gap:3px;line-height:13px;padding:5px 0}
@@ -128,7 +128,7 @@ dialog{padding:13px}
 #segments button{font-size:12px;gap:4px}
 #segments svg{width:17px}
 #home .custom span{padding-inline:8px}
-header strong{font-size:16px}
+header strong{font-size:15px}
 #lang button{width:35px}
 label{letter-spacing:.25px}
 }
@@ -167,7 +167,7 @@ header{padding-block:3px}
 #home .choices{margin-bottom:5px}
 }
 </style>
-<header><i id=logo></i><div><strong>Steel Solutions <em>Terminal</em></strong><time id=clock></time></div><button aria-label="Mulai ulang" onclick="location.reload()">↻ Mulai ulang</button><div id=lang role=group aria-label="Bahasa"><button onclick="language('en')" aria-pressed=false>EN</button><button onclick="language('id')" aria-pressed=true>ID</button></div></header>
+<header><i id=logo></i><div><strong>NSBI Product Selector <em>&amp; CS Flow</em></strong><time id=clock></time></div><button aria-label="Mulai ulang" onclick="location.reload()">↻ Mulai ulang</button><div id=lang role=group aria-label="Bahasa"><button onclick="language('en')" aria-pressed=false>EN</button><button onclick="language('id')" aria-pressed=true>ID</button></div></header>
 <nav id=menu></nav>
 
 <dialog id=palette aria-labelledby=ptitle><div class=row><h3 id=ptitle>Palet warna</h3><button onclick="$('palette').close()">Tutup ×</button></div><select aria-label="Palet produk" id=pickbrand onchange="showColors(+this.value)"></select><div id=sample></div><h3 id=chosen aria-live=polite></h3><p>Warna layar hanya sebagai referensi. Cocokkan dengan sampel fisik sebelum memesan.</p><div id=chips></div><p id=colornote></p><details id=book><summary>Lihat palet asli di brosur</summary><div id=scan></div></details></dialog><main><div id=home><div class=grid><article><div class=row><small>Identifikasi kebutuhan</small><code class=green>● Konsultasi CS</code></div>
