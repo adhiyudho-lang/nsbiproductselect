@@ -57,7 +57,71 @@ function drawProfiles(){
  target.innerHTML+=checkBlock(group.filter(p=>!ready(p)))+stamp
  target.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.kind;window.drawProfiles()})
 }
-const fields=['len','wid','shape','angle','eaves','waste','roofItem','frameItem','battenItem','factor','spacing']
+const channelRate=4
+const shapeLabels={gable:t('Pelana','Gable'),hip:t('Limas','Hip'),single:t('Satu sisi','Mono-pitch')}
+const shapeNotes={
+ gable:t('Dua bidang miring bertemu pada satu bubungan.','Two slopes meet along one ridge.'),
+ hip:t('Empat bidang miring turun ke empat sisi bangunan.','Four slopes run down to all four sides.'),
+ single:t('Satu bidang miring mengalirkan air ke satu sisi.','One continuous slope drains to one side.')
+}
+function house(type){
+ const shapes={
+  gable:'<path fill="#dbedfc" d="M14 49L42 14L70 49Z"/><path fill="#378abf" d="M12 49L40 13L91 5L62 40Z"/><path fill="#31c4ea" d="M40 13L91 5L123 37L70 49Z"/><path stroke="#e0fbff" d="M10 50L40 13L70 50M40 13L91 5M49 14L77 46M60 11L89 43M72 9L102 41M82 7L113 39"/>',
+  hip:'<path fill="#319cd6" d="M10 48L41 11L92 38L68 50Z"/><path fill="#36d2e5" d="M10 48L41 11L68 50Z"/><path fill="#2284af" d="M41 11L79 5L123 36L68 50Z"/><path fill="#63ddec" d="M79 5L111 24L123 36Z"/><path fill="none" stroke="#d8f8ff" d="M10 48L41 11L79 5L123 36L68 50L41 11M53 10L83 46M66 7L98 42"/>',
+  single:'<path fill="#d9eafa" d="M14 50V17L70 47V53Z"/><path fill="#28bbda" d="M8 16L63 5L123 36L69 50Z"/><path fill="none" stroke="#d4f8ff" d="M8 16L63 5L123 36L69 50ZM19 14L81 47M31 12L92 44M43 9L104 41M54 7L115 38"/>'
+ }
+ return '<svg viewBox="0 0 132 90" aria-hidden="true"><ellipse cx="66" cy="74" rx="63" ry="10" fill="#183755"/><path fill="#a3bed5" d="M67 46L118 33V65L67 78Z"/><path fill="#d9eafa" d="M14 45L67 46V78L14 75Z"/><path fill="#234865" d="M23 55H38V66H23ZM46 55H58V77L46 76ZM75 53L88 50V62L75 65ZM97 48L110 45V57L97 60Z"/><path fill="#ffcf78" d="M25 57H31V64H25ZM77 54L86 52V60L77 62Z"/><g stroke-width="2" stroke-linejoin="round">'+shapes[type]+'</g></svg>'
+}
+function roofShapes(){
+ return '<div class="roofShapes"><small>'+t('Bentuk atap','Roof shape')+'</small><div class="shapeChoices">'+Object.entries(shapeLabels).map(([id,label])=>'<button type="button" data-shape="'+id+'">'+house(id)+label+'</button>').join('')+'</div><p id="shapeNote"></p><select hidden id="shape">'+Object.entries(shapeLabels).map(([id,label])=>button(id,label)).join('')+'</select></div>'
+}
+function snapshot(p){
+ const label=t('Perbesar foto ','Enlarge photo ')+p.title
+ return '<button type="button" class="snapshot" data-photo="'+p.id+'" aria-label="'+escapeText(label)+'"><img loading="lazy" src="photos/'+p.id+'.png" alt="'+escapeText(p.title)+'"><span aria-hidden="true">＋</span></button>'
+}
+function material(key,label,opts){
+ const optional=key!=='roofItem'
+ return '<div class="material"><div class="matHead"><label for="'+key+'">'+label+'</label>'+
+ (optional?'<label class="include"><input type="checkbox" id="'+key+'On" checked>'+t('Hitung','Include')+'</label>':'')+
+ '</div><div class="matControl" id="'+key+'Wrap"><div id="'+key+'Photo"></div><select id="'+key+'">'+opts+'</select></div></div>'
+}
+function prepareControls(){
+ const dlg=document.createElement('dialog')
+ dlg.id='productZoom'
+ dlg.innerHTML='<div class="row"><small>SSBB</small><button type="button">'+t('Tutup ×','Close ×')+'</button></div><img><h3></h3>'
+ document.body.append(dlg)
+ dlg.querySelector('button').onclick=()=>dlg.close()
+ $('estimate').addEventListener('click',event=>{
+  const btn=event.target.closest('[data-photo]')
+  if(!btn)return
+  const p=catalog.find(x=>x.id===btn.dataset.photo)
+  const img=dlg.querySelector('img')
+  img.src=btn.querySelector('img').src;img.alt=p.title
+  dlg.querySelector('h3').textContent=p.title
+  dlg.showModal()
+ })
+ for(const btn of document.querySelectorAll('[data-shape]'))btn.onclick=()=>{
+  $('shape').value=btn.dataset.shape
+  $('shape').dispatchEvent(new Event('input'))
+ }
+ for(const id of ['frameItemOn','battenItemOn']){
+  $(id).checked=saved[id]!==false
+  $(id).onchange=calculate
+ }
+}
+function updateControls(){
+ for(const btn of document.querySelectorAll('[data-shape]'))btn.setAttribute('aria-pressed',btn.dataset.shape===$('shape').value)
+ $('shapeNote').textContent=shapeNotes[$('shape').value]
+ for(const id of ['roofItem','frameItem','battenItem']){
+  const enabled=id==='roofItem'||$(id+'On').checked
+  $(id+'Wrap').hidden=!enabled
+  $(id).disabled=!enabled
+  const p=selected(id),preview=$(id+'Photo')
+  if(p&&enabled&&preview.firstChild?.dataset.photo!==p.id)preview.innerHTML=snapshot(p)
+ }
+ $('pitchGroup').hidden=$('spacing').disabled=!$('battenItemOn').checked
+}
+const fields=['len','wid','shape','angle','eaves','waste','roofItem','frameItem','battenItem','spacing']
 const val=id=>Number($(id).value)
 function input(id,label,value,min,max){return '<label>'+label+'<input id="'+id+'" type="number" inputmode="decimal" step="any" min="'+min+'" max="'+max+'" required value="'+value+'"></label>'}
 function choose(id,label,options){return '<label>'+label+'<select id="'+id+'">'+options+'</select></label>'}
@@ -65,12 +129,12 @@ function selected(id){return catalog.find(p=>p.id===$(id).value)}
 function init(){
  const products=catalog.filter(p=>visible(p,false)&&minimum(p,false))
  const opts=kind=>products.filter(p=>ready(p)&&(kind?p.kind===kind:!isBar(p))).sort((a,b)=>a.price-b.price).map(p=>button(p.id,p.title)).join('')
- const fieldsHTML=input('len',t('Panjang (m)','Length (m)'),10,1,100)+input('wid',t('Lebar (m)','Width (m)'),7,1,100)+
- choose('shape',t('Bentuk atap','Roof shape'),button('gable',t('Pelana','Gable'))+button('hip',t('Limas','Hip'))+button('single',t('Satu sisi','Mono-pitch')))+
+ const fieldsHTML=roofShapes()+input('len',t('Panjang (m)','Length (m)'),10,1,100)+input('wid',t('Lebar (m)','Width (m)'),7,1,100)+
  input('angle',t('Sudut (°)','Slope (°)'),30,1,70)+input('eaves',t('Overstek (m)','Overhang (m)'),0.5,0,3)+input('waste',t('Cadangan (%)','Allowance (%)'),10,0,50)
  $('estimate').innerHTML='<h2>Estimasi Calculator</h2><div class="grid"><article><small>'+t('Rumah tinggal · Anggaran material','Residential · Materials budget')+'</small><p>'+t('Isi ukuran denah bangunan. Overstek diukur mendatar pada setiap sisi.','Enter building footprint dimensions and horizontal overhang on each side.')+'</p><div class="dims">'+fieldsHTML+'</div><button class="jumpto" type="button"></button>'+
- choose('roofItem',roofLabel,opts())+choose('frameItem',kinds.frame,opts('frame'))+choose('battenItem',kinds.batten,opts('batten'))+
- '<div class="dims">'+input('factor',t('Kanal C (m/m²)','C-channel (m/m²)'),4,0.1,30)+input('spacing',t('Jarak reng (cm)','Batten pitch (cm)'),'',1,200)+'</div><p id="pitchHint"></p><p class="gold">'+t('Koefisien awal 4 m kanal C/m² hanya asumsi anggaran. Sesuaikan dengan gambar kerja. Minta teknisi memeriksa bentang, beban, pengaku, sambungan dan jarak tumpuan sebelum membeli.','The initial 4 m of C-channel per m² is a budgeting assumption. Adjust using project drawings. Have an engineer check spans, loads, bracing, connections and spacing before purchase.')+'</p>'+checkBlock(products.filter(p=>!ready(p)))+'</article><article id="bill" aria-live="polite"></article></div>'
+ material('roofItem',roofLabel,opts())+material('frameItem',kinds.frame,opts('frame'))+material('battenItem',kinds.batten,opts('batten'))+
+ '<div id="pitchGroup">'+input('spacing',t('Jarak reng (cm)','Batten pitch (cm)'),'',1,200)+'<p id="pitchHint"></p></div><p class="gold">'+t('Estimasi anggaran awal. Minta teknisi memeriksa bentang, beban, sambungan dan jarak tumpuan sebelum membeli.','For budgeting only. Ask an engineer to verify spans, loads, connections and support spacing before purchase.')+'</p>'+checkBlock(products.filter(p=>!ready(p)))+'</article><article id="bill" aria-live="polite"></article></div>'
+ prepareControls()
  $('estimate').querySelector('.jumpto').onclick=()=>$('bill').scrollIntoView({block:'start'})
  for(const key of fields)if(saved[key]!=null&&(!key.endsWith('Item')||catalog.some(p=>p.id===saved[key]&&ready(p))))$(key).value=saved[key]
  function pitch(changed){
@@ -79,8 +143,8 @@ function init(){
   if(roof?.pitch||changed)$('spacing').value=roof?.pitch||''
   $('pitchHint').textContent=roof?.pitch?t('Jarak reng mengikuti spesifikasi atap SSBB.','Batten pitch follows the SSBB roof specification.'):t('Masukkan jarak reng dari spesifikasi teknis yang disetujui.','Enter batten pitch from the approved specification.')
  }
- pitch(false)
- for(const el of document.querySelectorAll('#estimate select')){
+ pitch(saved.roofItem!==$('roofItem').value)
+ for(const el of document.querySelectorAll('#estimate select:not([hidden])')){
   const wrap=document.createElement('span'),txt=document.createElement('span')
   wrap.className='pick';txt.setAttribute('aria-hidden','true')
   el.before(wrap);wrap.append(el,txt)
@@ -92,34 +156,39 @@ function init(){
 }
 window.saveEstimate=()=>{
  if(!$('len'))return
- try{sessionStorage.setItem('estimate-v1',JSON.stringify({filter,...Object.fromEntries(fields.map(k=>[k,$(k).value]))}))}catch{}
+ try{sessionStorage.setItem('estimate-v1',JSON.stringify({filter,frameItemOn:$('frameItemOn').checked,battenItemOn:$('battenItemOn').checked,...Object.fromEntries(fields.map(k=>[k,$(k).value]))}))}catch{}
 }
 function calculate(){
+ updateControls()
+ const hasFrame=$('frameItemOn').checked,hasBatten=$('battenItemOn').checked
  const bill=$('bill'),roof=selected('roofItem'),truss=selected('frameItem'),batten=selected('battenItem')
  const jump=$('estimate').querySelector('.jumpto')
  jump.textContent=t('Lengkapi data untuk melihat total','Complete inputs for total')
  const invalid=fields.find(key=>!$(key).validity.valid)
- if(invalid||!roof||!batten||!truss){
- bill.innerHTML='<h3>'+t('Lengkapi data','Complete the inputs')+'</h3><p>'+ (invalid?$(invalid).parentElement.firstChild.textContent+' · '+$(invalid).min+' – '+$(invalid).max:t('Periksa ketersediaan produk.','Check product availability.'))+'</p>'+stamp;return
+ if(invalid||!roof||(hasBatten&&!batten)||(hasFrame&&!truss)){
+ bill.innerHTML='<h3>'+t('Lengkapi data','Complete the inputs')+'</h3><p>'+ (invalid==='spacing'?t('Minta teknisi menentukan jarak reng untuk profil ini atau nonaktifkan reng.','Ask an engineer for this profile’s batten pitch or exclude battens.'):invalid?$(invalid).parentElement.firstChild.textContent+' · '+$(invalid).min+' – '+$(invalid).max:t('Periksa ketersediaan produk.','Check product availability.'))+'</p>'+stamp;return
  }
  const l=val('len')+2*val('eaves'),w=val('wid')+2*val('eaves'),cos=Math.cos(val('angle')*Math.PI/180)
  const area=l*w/cos,reserve=1+val('waste')/100,shape=$('shape').value
  const planes=shape==='single'?1:2,run=w/planes/cos,cover=roof.width*roof.effective/1e6
  const up=x=>Math.ceil(x-1e-9)
  const sheets=shape==='hip'?area/cover:planes*up(l*1000/roof.width)*up(run*1000/roof.effective)
- const battens=shape==='hip'?area*100/val('spacing')+2*(l+w):planes*l*(1+up(run*100/val('spacing')))
- const rows=[[roof,up(sheets*reserve)],[truss,up(area*val('factor')*reserve*1000/truss.length)],[batten,up(battens*reserve*1000/batten.length)]]
+ const battens=!hasBatten?0:shape==='hip'?area*100/val('spacing')+2*(l+w):planes*l*(1+up(run*100/val('spacing')))
+ const rows=[[roof,up(sheets*reserve)]]
+ if(hasFrame)rows.push([truss,up(area*channelRate*reserve*1000/truss.length)])
+ if(hasBatten)rows.push([batten,up(battens*reserve*1000/batten.length)])
  const costs=rows.map(([p,n])=>n*p.price),sum=costs.reduce((a,b)=>a+b),pct=costs.map(x=>100*x/sum)
  jump.textContent=t('Lihat estimasi · ','View estimate · ')+money(sum)+' ↓'
- const colors=['#12dced','#5988ff','#ffbb5a']
+ const colors=rows.map(([p])=>({frame:'#5988ff',batten:'#ffbb5a'})[p.kind]||'#12dced')
  const weights=rows.map(([p,n])=>p.weight&&n*p.weight)
- const breakdown=rows.map(([p,n],i)=>'<div class="sku" style="--tone:'+colors[i]+'">'+glyph(p.kind)+'<div><small>'+(i?kinds[p.kind]:roofLabel)+' · '+number(pct[i],1)+'%</small>'+source(p)+'<p>'+spec(p)+'</p><p>'+number(n)+' '+unit(p)+(en&&n!==1?'s':'')+' × '+money(p.price)+(weights[i]?' · ≈ '+number(weights[i])+' kg':'')+'</p><strong>'+money(costs[i])+'</strong></div></div>').join('')
- bill.innerHTML='<small>'+t('Estimasi biaya material','Estimated material cost')+'</small><h2 class="green">'+money(sum)+'</h2><div class="area">'+t('Luas atap','Roof area')+' <b>'+number(area)+' m²</b> · '+t('Dengan cadangan','With allowance')+' <b>'+number(area*reserve)+' m²</b></div><div class="mix">'+pct.map((v,j)=>'<span style="width:'+v+'%;background:'+colors[j]+'"></span>').join('')+'</div>'+breakdown+
+ const breakdown=rows.map(([p,n],i)=>'<div class="sku" style="--tone:'+colors[i]+'">'+snapshot(p)+'<div><small>'+(i?kinds[p.kind]:roofLabel)+' · '+number(pct[i],1)+'%</small>'+source(p)+'<p>'+spec(p)+'</p><p>'+number(n)+' '+unit(p)+(en&&n!==1?'s':'')+' × '+money(p.price)+(weights[i]?' · ≈ '+number(weights[i])+' kg':'')+'</p><strong>'+money(costs[i])+'</strong></div></div>').join('')
+ bill.innerHTML='<small>'+t('Estimasi biaya material','Estimated material cost')+'</small><h2 class="green">'+money(sum)+'</h2><div class="area">'+t('Luas atap','Roof area')+' <b>'+number(area)+' m²</b> · '+t('Dengan cadangan','With allowance')+' <b>'+number(area*reserve)+' m²</b></div>'+(!hasFrame||!hasBatten?'<p class="gold">'+t('Tidak termasuk','Excluded')+' · '+[!hasFrame&&kinds.frame,!hasBatten&&kinds.batten].filter(Boolean).join(', ')+'</p>':'')+'<div class="mix">'+pct.map((v,j)=>'<span style="width:'+v+'%;background:'+colors[j]+'"></span>').join('')+'</div>'+breakdown+
  (weights.every(Boolean)?'<p>'+t('Perkiraan berat total','Estimated total weight')+' ≈ '+number(weights.reduce((a,b)=>a+b))+' kg</p>':'')+stamp+
  '<p>'+t('Harga satuan publik SSBB. Tidak termasuk diskon bertingkat, pengiriman, pemasangan, aksesori atau pajak tambahan. Konfirmasi harga dan stok sebelum transaksi.','Public SSBB unit prices. Excludes volume discounts, delivery, installation, accessories and additional taxes. Confirm price and stock before ordering.')+'</p>'+
  '<details><summary>'+t('Dasar perhitungan','How this is calculated')+'</summary><p>'+t('Denah termasuk overstek','Footprint with overhang')+' '+number(l)+' × '+number(w)+' m ÷ cos('+val('angle')+'°). '+t('Semua bidang memakai sudut sama.','All planes have equal pitch.')+'</p><p>'+
- (shape==='hip'?t('Limas dihitung berdasarkan luas dibagi luas efektif lembar. Panjang reng memakai luas dibagi jarak, ditambah keliling tepi. Potongan diagonal perlu dicek.','Hip roof sheets use area divided by sheet coverage. Batten length uses area divided by spacing plus eave perimeter. Check diagonal cuts.'):t('Panjang sejajar tepi atap. Jumlah bidang × kolom × baris, dibulatkan per arah. Satu baris reng tambahan per bidang.','Length runs along the eaves. Planes × columns × rows, rounded up on each axis. One extra batten row per plane.')+' '+planes+' × '+up(l*1000/roof.width)+' × '+up(run*1000/roof.effective)+'.')+
- '</p><p>'+number(cover,4)+' m²/'+unit(roof)+' · '+t('Kanal C','C-channel')+' '+number(area*val('factor'))+' m · '+kinds.batten+' '+number(battens)+' m. '+t('Tambahkan cadangan pada tiap material, bagi dengan panjang jual untuk batang lalu bulatkan ke atas. Estimasi awal, bukan desain struktur.','Add allowance to each material, divide linear quantities by stock length and round up. For budgeting only, not structural design.')+'</p></details>'
+ (shape==='hip'?t('Limas dihitung berdasarkan luas dibagi luas efektif lembar. Potongan diagonal perlu dicek.','Hip roof sheets use area divided by sheet coverage. Check diagonal cuts.'):t('Panjang sejajar tepi atap. Jumlah bidang × kolom × baris, dibulatkan per arah.','Length runs along the eaves. Planes × columns × rows, rounded up on each axis.')+' '+planes+' × '+up(l*1000/roof.width)+' × '+up(run*1000/roof.effective)+'.')+
+ (hasBatten?' '+(shape==='hip'?t('Panjang reng memakai luas dibagi jarak, ditambah keliling tepi.','Batten length uses area divided by spacing plus eave perimeter.'):t('Satu baris reng tambahan per bidang.','One extra batten row per plane.')):'')+
+ '</p><p>'+number(cover,4)+' m²/'+unit(roof)+(hasFrame?' · '+t('Kanal C','C-channel')+' ('+channelRate+' m/m²) '+number(area*channelRate)+' m':'')+(hasBatten?' · '+kinds.batten+' '+number(battens)+' m':'')+'. '+t('Tambahkan cadangan pada tiap material, bagi dengan panjang jual untuk batang lalu bulatkan ke atas. Estimasi awal, bukan desain struktur.','Add allowance to each material, divide linear quantities by stock length and round up. For budgeting only, not structural design.')+'</p></details>'
 }
 async function start(){
  const loading=t('Memuat katalog SSBB…','Loading SSBB catalogue…')

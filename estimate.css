@@ -50,3 +50,29 @@
 .jumpto{display:flex;margin:0 0 14px;width:100%;font-size:14px;font-weight:bold;color:var(--c);border-color:#17798f;min-height:44px}
 #bill{scroll-margin-top:98px}
 }
+.roofShapes{grid-column:1/-1;margin-bottom:16px}
+.shapeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.shapeChoices button{flex-direction:column;padding:8px 2px;font-size:14px;font-weight:bold}
+.shapeChoices button[aria-pressed=true]{color:var(--c);border-color:var(--c);background:#093048}
+.shapeChoices svg{width:90%;height:auto;max-width:126px}
+.matHead,.matControl,.include{display:flex;align-items:center;gap:10px}
+.matHead{justify-content:space-between;min-height:34px}
+#estimate .include{cursor:pointer;min-height:44px;letter-spacing:0;color:#b7e7f8;text-transform:none;font-size:14px;gap:6px}
+#estimate .include input{width:21px;height:21px;min-height:0;accent-color:var(--c);margin:0;padding:0}
+.material{border-top:1px solid var(--b);padding:6px 0 12px}
+#estimate .matControl .pick{margin:0;min-width:0;flex:1}
+.matControl .pick span{min-height:70px}
+.snapshot{position:relative;flex-shrink:0;background:#ecf0f7;padding:0;border:1px solid #768da4;cursor:zoom-in;overflow:hidden}
+.snapshot img{width:86px;height:86px;object-fit:contain}
+.snapshot span{position:absolute;right:0;bottom:0;background:#081c39d9;color:white;padding:0 4px;font-size:14px;border-radius:6px 0 0}
+#productZoom{width:min(94vw,590px);padding:12px}
+#productZoom img{display:block;width:100%;max-height:64dvh;object-fit:contain;border-radius:12px;margin:10px 0}
+#productZoom h3{font-size:16px}
+#pitchGroup{margin:8px 0 15px}
+#pitchGroup input{margin-bottom:2px}
+@media(max-width:410px),(min-width:700px) and (max-width:900px){
+.snapshot img{width:64px;height:64px}
+.matControl .pick span{font-size:14px;min-height:64px;padding:7px}
+.shapeChoices button{font-size:12px}
+.shapeChoices{gap:5px}
+}
