@@ -2,6 +2,8 @@ name: Deploy dashboard to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,10 +26,20 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
+      - name: Refresh SSBB prices and specifications
+        timeout-minutes: 8
+        run: |
+          if ! python3 scripts/catalog.py; then
+            echo "::warning::SSBB unavailable. Retaining last successful catalog."
+            if [ "$GITHUB_EVENT_NAME" = schedule ]; then exit 1; fi
+            if curl -fsS --max-time 15 https://adhiyudho-lang.github.io/nsbiproductselect/catalog.json -o /tmp/previous.json && python3 -c 'import json; assert json.load(open("/tmp/previous.json"))["items"]'; then
+              cp /tmp/previous.json catalog.json
+            fi
+          fi
       - name: Prepare dashboard files
         run: |
           mkdir _site
-          cp index.html en.html *.png *.svg _site/
+          cp index.html en.html estimate.css estimate.js catalog.json *.png *.svg _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -166,7 +166,7 @@ header{padding-block:3px}
 #menu a{min-height:48px;gap:2px;padding-block:3px}
 #home .choices{margin-bottom:5px}
 }
-</style>
+</style><link rel="stylesheet" href="estimate.css">
 <header><i id=logo></i><div><strong>NSBI Product Selector <em>&amp; CS Flow</em></strong><time id=clock></time></div><button aria-label="Reset" onclick="location.reload()">↻ Reset</button><div id=lang role=group aria-label="Language"><button onclick="language('en')" aria-pressed=true>EN</button><button onclick="language('id')" aria-pressed=false>ID</button></div></header>
 <nav id=menu></nav>
 
@@ -176,7 +176,7 @@ header{padding-block:3px}
 <label>03 · Application and priority<select id=need></select></label>
 <div class=row><label>04 · Durability<select id=kind><option>Corrosion perforation</option><option>Colour</option></select></label><label>Target (years)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="—"></label></div>
 <label>05 · Site conditions<select id=env><option>Unknown</option><option>General / non-aggressive</option><option>Coastal or salt exposure</option><option>Industrial pollution or chemicals</option></select></label>
-<button id=quick aria-controls=output aria-expanded=false onclick="toggleResult()"></button><div class=box style="margin-top:0"><small>Ask the customer</small><p id=ask></p></div></article>
+<div id=profiles></div><button id=quick aria-controls=output aria-expanded=false onclick="toggleResult()"></button><div class=box style="margin-top:0"><small>Ask the customer</small><p id=ask></p></div></article>
 <article aria-live=polite id=output></article></div>
 </div>
 <div id=durabilitas hidden><h2>Durability</h2><section>
@@ -198,14 +198,14 @@ header{padding-block:3px}
 <section id=kirana><small>KIRANA® brochure · 6 July 2026</small><h2>KIRANA® for business premises and interiors</h2><div class=grid id=apps></div>
 <details><summary>Composition, dimensions and authenticity</summary><p>The alloy contains 55% aluminium, 43.5% zinc and 1.5% silicon. AZ100 coating is approximately 27 microns thick. Both G300 and G550 support roll forming. G300 is better for bending.</p><p>Thicknesses in mm • 0.30 / 0.35 / 0.40 / 0.45 / 0.60 / 0.70. Width 914–1,219 mm. Other sizes on request. Check the KIRANA® and NS BlueScope Indonesia markings on the back edge of the coil and the SNI 8305:2019 mark.</p></details>
 <details><summary>14 Indonesian colours</summary><p>Hitam Riam, Coklat Naha, Merah Martapura, Merah Memberamo, Hijau Lematang, Hijau Haruan, Biru Bogowonto, Biru Belawan, Abu Asahan, Perak Wamena, Abu Angkola, Coklat Konoweha, Putih Patanu and Putih Ampana. Approve colours with physical samples.</p></details></section>
-<footer>NS BlueScope Indonesia · Initial guidance based on the five Zacs brochures, KIRANA®, ZINCALUME®, COLORBOND® and COLORBOND® Matt. Coverage depends on project eligibility and terms. Check via warranty simulation, pre-warranty application and registration.</footer></div></main>
+<footer>NS BlueScope Indonesia · Initial guidance based on the five Zacs brochures, KIRANA®, ZINCALUME®, COLORBOND® and COLORBOND® Matt. Coverage depends on project eligibility and terms. Check via warranty simulation, pre-warranty application and registration.</footer></div><div id=estimate hidden></div></main>
 <script>
 const $=id=>document.getElementById(id),icons=['M3 10L12 3L21 10V21H3Z M9 21V13H15V21','M3 21V10L10 6V11L17 7V3H21V21Z M6 16H9M12 16H15','M4 21V3H16V21M16 10H21V21H2M8 7H12M8 11H12M8 15H12','M2 16H22M6 21V4M18 21V4M2 14L6 5Q12 22 18 5L22 14','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 11L11 14L16 9','M3 4H21V17H10L4 21V17H3Z M7 9H17M7 13H13','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17']
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
 $('logo').innerHTML=icon(6)
 icons.push('M4 21V18Q4 13 12 13Q20 13 20 18V21ZM16 6A4 4 0 1 1 8 6A4 4 0 1 1 16 6');
-const panels=['home','durabilitas','alur','contact','produk']
-$('menu').innerHTML=['Home','Durability','CS flow','Contact Person','Products'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+icon([0,4,5,7,6][i])+x+'</a>').join('')
+const panels=['home','durabilitas','alur','contact','produk','estimate']
+$('menu').innerHTML=['Home','Durability','CS flow','Contact Person','Products','Estimasi Calculator'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+(i===5?'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 7h10M7 11h2m2 0h2m2 0h2M7 15h2m2 0h2m2 0h2M7 19h2m2 0h6"/></svg>':icon([0,4,5,7,6][i]))+x+'</a>').join('')
 const links=document.querySelectorAll('#menu a')
 function openPanel(index){
  active=index
@@ -318,11 +318,13 @@ function toggleResult(){
  if(show)$('output').scrollIntoView({block:'start'})
 }
 function render(){
+$('profiles').textContent=""
 updateBuilding()
 $('quick').textContent='Check target years'
 let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],k=$('kind').selectedIndex,y=Number($('years').value),w=/Warehouse|support|Farming|Small business/.test($('use').value),e=$('env').selectedIndex
 if(!$('years').validity.valid){$('output').textContent='Enter a whole number from 1 to 99.';return}
 let i=decide(base,w,k,y),d=data[i],limit=d[k+2],bad=limit===0||limit&&y>limit,topic=$('kind').value.toLowerCase(),status=bad?'Target not met':!limit?'Coverage unverified':!y?'Target not set':e>1?'Site review needed':'Within warranty limits',alt=i!==base&&i!==7?'Initial choice for this application is '+name(base)+'. Confirm any change in finish or application before switching products. ':'',note=bad?'Do not promise this duration. For coloured finishes, consider COLORBOND® within its limits of 30 years for corrosion perforation or 12 years for colour. ':i===8?'The 20-year limit covers corrosion perforation subject to project eligibility. ':i===7?'The KIRANA® brochure lists up to 10 years for corrosion perforation and 5 years for colour. ':y>10?'COLORBOND® and COLORBOND® Matt offer up to 30 years for corrosion perforation and 12 years for colour. ':i<5?'Check Zacs eligibility for this project. ':'Check product terms. '
+window.profileContext={s,base,i,k,y,e,bad};window.drawProfiles?.()
 if(e>1||s||i===4||i===7||i===8||!limit||bad)note+='Refer to Technical Marketing to verify the application and location.'
 else note+='Confirm approval of the site and specifications before quoting a final duration.'
 $('ask').textContent=e>1?'How close is the building to the coast or chemical sources? May we review the project specifications?':i===4?'For '+$('need').value.toLowerCase()+', are drawings and load calculations available?':'Where is the project and how far is it from the coast? Do you need corrosion or colour coverage?'
@@ -371,7 +373,7 @@ $('channel').onchange=route;route();segment(0);for(let id of ['use','need','kind
 const fields=['use','need','kind','env','years','coverage','goal','channel','search']
 function language(code){
  if(code===document.documentElement.lang)return
- const state={s,active,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
+ window.saveEstimate?.();const state={s,active,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
  try{sessionStorage.setItem('nsbi-state',JSON.stringify(state));localStorage.setItem('nsbi-lang',code)}catch{}
  location.replace(code==='en'?'en.html':'index.html')
 }
@@ -394,4 +396,4 @@ for(const id of ['use','need','kind','env','coverage','channel']){
  new MutationObserver(update).observe(el,{childList:true});update()
  if(id==='channel')document.addEventListener('input',update)
 }
-</script></html>
+</script><script src="estimate.js"></script></html>

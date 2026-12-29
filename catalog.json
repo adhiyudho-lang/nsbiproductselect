@@ -1,0 +1,564 @@
+{
+  "checked": "2026-12-29T07:51:31.253551+00:00",
+  "missing": 0,
+  "items": [
+    {
+      "id": "bluescope-zacs-cool-klip-lok-optima-0-40-bmt-x-4000mm",
+      "title": "BlueScope Zacs® Cool KLIP-LOK®  OPTIMA 0.40 (BMT) x 4000mm",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "clip",
+      "az": null,
+      "bmt": 0.4,
+      "unit": "lembar",
+      "price": 659250,
+      "width": null,
+      "length": 4000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "AZ",
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-cool-spandek-optima-0-40-x-4000mm",
+      "title": "BlueScope Zacs® Cool SPANDEK® OPTIMA 0.40 (BMT) x 4000mm",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "span",
+      "az": 100.0,
+      "bmt": 0.4,
+      "unit": "lembar",
+      "price": 650650,
+      "width": null,
+      "length": 4000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-cool-trimdek-optima-0-40-bmt-x-4000mm",
+      "title": "BlueScope Zacs® Cool TRIMDEK OPTIMA 0.40 (BMT) x 4000mm",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "span",
+      "az": null,
+      "bmt": 0.4,
+      "unit": "lembar",
+      "price": 658550,
+      "width": null,
+      "length": 4000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "AZ",
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-kiya-truss-c75",
+      "title": "BlueScope Zacs®Truss Kiya Truss Kanal C75/75",
+      "warranty": [
+        10.0,
+        null
+      ],
+      "kind": "frame",
+      "az": 100.0,
+      "bmt": 0.7,
+      "unit": "batang",
+      "price": 169350,
+      "width": null,
+      "length": 6000,
+      "effective": null,
+      "pitch": null,
+      "weight": 5.0,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-kiya-truss-r32",
+      "title": "BlueScope Zacs® Truss Kiya Truss Reng R32.45",
+      "warranty": [
+        10.0,
+        null
+      ],
+      "kind": "batten",
+      "az": 100.0,
+      "bmt": 0.4,
+      "unit": "batang",
+      "price": 79400,
+      "width": null,
+      "length": 6000,
+      "effective": null,
+      "pitch": null,
+      "weight": 2.0,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-natural-klip-lok-optima-0-40-bmt-x-4000mm",
+      "title": "BlueScope Zacs® Natural KLIP-LOK®  OPTIMA 0.40 (BMT) x 4000mm",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "clip",
+      "az": null,
+      "bmt": 0.4,
+      "unit": "lembar",
+      "price": 687900,
+      "width": null,
+      "length": 4000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "AZ",
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-natural-spandek-optima-0-40-x-4000mm",
+      "title": "BlueScope Zacs® Natural SPANDEK® OPTIMA 0.40 (BMT) x 4000mm",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "span",
+      "az": 100.0,
+      "bmt": 0.4,
+      "unit": "lembar",
+      "price": 678950,
+      "width": null,
+      "length": 4000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-natural-trimdek-optima-0-40-bmt-x-4000mm",
+      "title": "BlueScope Zacs® Natural TRIMDEK®  OPTIMA 0.40 (BMT) x 4000mm",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "span",
+      "az": null,
+      "bmt": 0.4,
+      "unit": "",
+      "price": 687200,
+      "width": null,
+      "length": 4000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "AZ",
+        "unit",
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-prima-supreme-roof-inti-2x4-stonechip-0-30",
+      "title": "BlueScope Zacs® SUPREME ROOF® Inti 2x4 0.30 (BMT) Stone",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.3,
+      "unit": "lembar",
+      "price": 111800,
+      "width": 770.0,
+      "length": 800,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-prima-supreme-roof-inti-2x4-stonechip-0-35",
+      "title": "BlueScope Zacs® SUPREME ROOF® Inti 2x4 0.35 (BMT) Stone",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.35,
+      "unit": "lembar",
+      "price": 121500,
+      "width": 770.0,
+      "length": 800,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-prima-supreme-roof-inti-2x4-stonechip-0-40",
+      "title": "BlueScope Zacs® SUPREME ROOF® Inti 2x4 0.40 (BMT) Stone",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.4,
+      "unit": "lembar",
+      "price": 131900,
+      "width": 770.0,
+      "length": 800,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-prima-supreme-roof-inti-2x4-stonechip-0-45",
+      "title": "BlueScope Zacs® SUPREME ROOF® Inti 2x4 0.45 (BMT) Stone",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.45,
+      "unit": "lembar",
+      "price": 141600,
+      "width": 770.0,
+      "length": 800,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-regency-elite760-m",
+      "title": "BlueScope Zacs® Regency Charcoal M 240",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.25,
+      "unit": "lembar",
+      "price": 289800,
+      "width": 760.0,
+      "length": 2400,
+      "effective": 2200,
+      "pitch": null,
+      "weight": 5.52,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-regency-elite760-xl",
+      "title": "BlueScope Zacs® Regency Charcoal XL 240",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.35,
+      "unit": "lembar",
+      "price": 408800,
+      "width": 760.0,
+      "length": 2400,
+      "effective": 2200,
+      "pitch": null,
+      "weight": 7.44,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-supreme-deck-1020-0-30-bmt-x-3-m-stone",
+      "title": "Supreme Deck 1020 Colour",
+      "warranty": [
+        10.0,
+        10.0
+      ],
+      "kind": "deck",
+      "az": 100.0,
+      "bmt": 0.3,
+      "unit": "lembar",
+      "price": 381300,
+      "width": 1020.0,
+      "length": 3000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "type",
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-supreme-deck-700-0-35-bmt-x-3-m",
+      "title": "Supreme Deck 700 Colour",
+      "warranty": [
+        10.0,
+        3.0
+      ],
+      "kind": "deck",
+      "az": 100.0,
+      "bmt": 0.35,
+      "unit": "lembar",
+      "price": 243000,
+      "width": 700.0,
+      "length": 3000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "type",
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-supreme-deck-800-0-30-bmt-x-3-m-colour",
+      "title": "Supreme Deck 800",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "deck",
+      "az": 100.0,
+      "bmt": 0.3,
+      "unit": "lembar",
+      "price": 304350,
+      "width": 800.0,
+      "length": 3000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "type",
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-supreme-roof-inti-2x4-colour-0-3-bmt",
+      "title": "BlueScope Zacs® SUPREME ROOF INTI 2x4 0.3 (BMT) Colour",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "plain",
+      "az": 100.0,
+      "bmt": 0.3,
+      "unit": "lembar",
+      "price": 82900,
+      "width": 770.0,
+      "length": 800,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "size"
+      ]
+    },
+    {
+      "id": "bluescope-zacs-zigzag-inspiro-doff-m",
+      "title": "BlueScope Zacs® Minimalist Zigzag Inspiro Doff M",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "plain",
+      "az": 100.0,
+      "bmt": 0.25,
+      "unit": "lembar",
+      "price": 76600,
+      "width": 800.0,
+      "length": 630,
+      "effective": 570,
+      "pitch": 28.5,
+      "weight": 1.3,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-zigzag-inspiro-m285",
+      "title": "BlueScope Zacs® Zigzag Inspiro Charcoal M 285",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.25,
+      "unit": "lembar",
+      "price": 102250,
+      "width": 800.0,
+      "length": 630,
+      "effective": 570,
+      "pitch": 28.5,
+      "weight": 1.8,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-zigzag-inspiro-textured-l",
+      "title": "BlueScope Zacs® Natural Zigzag Inspiro L",
+      "warranty": [
+        10.0,
+        3.0
+      ],
+      "kind": "plain",
+      "az": 100.0,
+      "bmt": 0.3,
+      "unit": "lembar",
+      "price": 105700,
+      "width": 800.0,
+      "length": 630,
+      "effective": 570,
+      "pitch": 28.5,
+      "weight": 1.6,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-zigzag-inspiro-textured-m",
+      "title": "BlueScope Zacs® Natural Zigzag Inspiro M",
+      "warranty": [
+        10.0,
+        3.0
+      ],
+      "kind": "plain",
+      "az": 100.0,
+      "bmt": 0.25,
+      "unit": "lembar",
+      "price": 94300,
+      "width": 800.0,
+      "length": 630,
+      "effective": 570,
+      "pitch": 28.5,
+      "weight": 1.3,
+      "issues": []
+    },
+    {
+      "id": "bluescope-zacs-zigzag-inspiro-xl285",
+      "title": "BlueScope Zacs® Zigzag Inspiro Charcoal XL 285",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "stone",
+      "az": 100.0,
+      "bmt": 0.35,
+      "unit": "lembar",
+      "price": 129600,
+      "width": 800.0,
+      "length": 630,
+      "effective": 570,
+      "pitch": 28.5,
+      "weight": 2.25,
+      "issues": []
+    },
+    {
+      "id": "smartruss-c75-70-x-6000mm",
+      "title": "BlueScope Zacs® Truss SMARTRUSS® C75.70 x 6000mm",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "frame",
+      "az": 100.0,
+      "bmt": 0.7,
+      "unit": "batang",
+      "price": 121000,
+      "width": null,
+      "length": 6000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": []
+    },
+    {
+      "id": "smartruss-ts35-40-x-6000mm-zacs-truss",
+      "title": "BlueScope Zacs® Truss SMARTRUSS® TS35.40 x 6000mm ZACS® Truss",
+      "warranty": [
+        null,
+        null
+      ],
+      "kind": "batten",
+      "az": 100.0,
+      "bmt": 0.4,
+      "unit": "batang",
+      "price": 69550,
+      "width": null,
+      "length": 6000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": []
+    },
+    {
+      "id": "supreme-deck-1020-x-3-m-polos",
+      "title": "Supreme Deck 1020 Polos",
+      "warranty": [
+        10.0,
+        5.0
+      ],
+      "kind": "deck",
+      "az": null,
+      "bmt": null,
+      "unit": "lembar",
+      "price": 290700,
+      "width": 1020.0,
+      "length": 3000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "type",
+        "BMT",
+        "AZ",
+        "price",
+        "size"
+      ]
+    },
+    {
+      "id": "supreme-deck-750-0-30-bmt-x-3-m-stone-1",
+      "title": "Supreme Deck 750 Stone",
+      "warranty": [
+        10.0,
+        10.0
+      ],
+      "kind": "deck",
+      "az": 100.0,
+      "bmt": 0.3,
+      "unit": "lembar",
+      "price": 442500,
+      "width": 750.0,
+      "length": 3000,
+      "effective": null,
+      "pitch": null,
+      "weight": null,
+      "issues": [
+        "type",
+        "size"
+      ]
+    }
+  ]
+}

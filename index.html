@@ -166,7 +166,7 @@ header{padding-block:3px}
 #menu a{min-height:48px;gap:2px;padding-block:3px}
 #home .choices{margin-bottom:5px}
 }
-</style>
+</style><link rel="stylesheet" href="estimate.css">
 <header><i id=logo></i><div><strong>NSBI Product Selector <em>&amp; CS Flow</em></strong><time id=clock></time></div><button aria-label="Mulai ulang" onclick="location.reload()">↻ Mulai ulang</button><div id=lang role=group aria-label="Bahasa"><button onclick="language('en')" aria-pressed=false>EN</button><button onclick="language('id')" aria-pressed=true>ID</button></div></header>
 <nav id=menu></nav>
 
@@ -176,7 +176,7 @@ header{padding-block:3px}
 <label>03 · Aplikasi dan prioritas<select id=need></select></label>
 <div class=row><label>04 · Durabilitas<select id=kind><option>Perforasi korosi</option><option>Warna</option></select></label><label>Target (tahun)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="—"></label></div>
 <label>05 · Lingkungan proyek<select id=env><option>Belum diketahui</option><option>Umum / nonagresif</option><option>Pesisir atau paparan garam</option><option>Polusi industri atau bahan kimia</option></select></label>
-<button id=quick aria-controls=output aria-expanded=false onclick="toggleResult()"></button><div class=box style="margin-top:0"><small>Pertanyaan CS</small><p id=ask></p></div></article>
+<div id=profiles></div><button id=quick aria-controls=output aria-expanded=false onclick="toggleResult()"></button><div class=box style="margin-top:0"><small>Pertanyaan CS</small><p id=ask></p></div></article>
 <article aria-live=polite id=output></article></div>
 </div>
 <div id=durabilitas hidden><h2>Durabilitas</h2><section>
@@ -198,14 +198,14 @@ header{padding-block:3px}
 <section id=kirana><small>Brosur KIRANA® · 6 Juli 2026</small><h2>KIRANA® untuk ruang usaha dan interior</h2><div class=grid id=apps></div>
 <details><summary>Komposisi, dimensi dan keaslian produk</summary><p>Lapisan logam terdiri dari 55% aluminium, 43,5% seng dan 1,5% silikon. Substrat AZ100 dengan ketebalan lapisan sekitar 27 mikron. Kelas baja G300 dan G550 mendukung roll forming. G300 lebih sesuai untuk proses tekuk.</p><p>Ketebalan 0,30 / 0,35 / 0,40 / 0,45 / 0,60 / 0,70 mm. Lebar 914–1.219 mm. Ukuran lain sesuai permintaan. Cek cetakan KIRANA® dan NS BlueScope Indonesia di tepi belakang coil serta penanda SNI 8305:2019.</p></details>
 <details><summary>14 warna Nusantara</summary><p>Hitam Riam, Coklat Naha, Merah Martapura, Merah Memberamo, Hijau Lematang, Hijau Haruan, Biru Bogowonto, Biru Belawan, Abu Asahan, Perak Wamena, Abu Angkola, Coklat Konoweha, Putih Patanu dan Putih Ampana. Gunakan sampel fisik untuk persetujuan warna.</p></details></section>
-<footer>NS BlueScope Indonesia · Panduan awal berdasarkan lima brosur Zacs, KIRANA®, ZINCALUME®, COLORBOND® dan COLORBOND® Matt. Semua durasi tunduk pada syarat dan kelayakan proyek. Verifikasi melalui simulasi garansi, permohonan pra-garansi dan registrasi.</footer></div></main>
+<footer>NS BlueScope Indonesia · Panduan awal berdasarkan lima brosur Zacs, KIRANA®, ZINCALUME®, COLORBOND® dan COLORBOND® Matt. Semua durasi tunduk pada syarat dan kelayakan proyek. Verifikasi melalui simulasi garansi, permohonan pra-garansi dan registrasi.</footer></div><div id=estimate hidden></div></main>
 <script>
 const $=id=>document.getElementById(id),icons=['M3 10L12 3L21 10V21H3Z M9 21V13H15V21','M3 21V10L10 6V11L17 7V3H21V21Z M6 16H9M12 16H15','M4 21V3H16V21M16 10H21V21H2M8 7H12M8 11H12M8 15H12','M2 16H22M6 21V4M18 21V4M2 14L6 5Q12 22 18 5L22 14','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 11L11 14L16 9','M3 4H21V17H10L4 21V17H3Z M7 9H17M7 13H13','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17']
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
 $('logo').innerHTML=icon(6)
 icons.push('M4 21V18Q4 13 12 13Q20 13 20 18V21ZM16 6A4 4 0 1 1 8 6A4 4 0 1 1 16 6');
-const panels=['home','durabilitas','alur','contact','produk']
-$('menu').innerHTML=['Beranda','Durabilitas','Alur CS','Contact Person','Produk'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+icon([0,4,5,7,6][i])+x+'</a>').join('')
+const panels=['home','durabilitas','alur','contact','produk','estimate']
+$('menu').innerHTML=['Beranda','Durabilitas','Alur CS','Contact Person','Produk','Estimasi Calculator'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+(i===5?'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 7h10M7 11h2m2 0h2m2 0h2M7 15h2m2 0h2m2 0h2M7 19h2m2 0h6"/></svg>':icon([0,4,5,7,6][i]))+x+'</a>').join('')
 const links=document.querySelectorAll('#menu a')
 function openPanel(index){
  active=index
@@ -318,11 +318,13 @@ function toggleResult(){
  if(show)$('output').scrollIntoView({block:'start'})
 }
 function render(){
+$('profiles').textContent=""
 updateBuilding()
 $('quick').textContent='Periksa target tahun'
 let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],k=$('kind').selectedIndex,y=Number($('years').value),w=/Gudang|pendukung|Pertanian|Usaha kecil/.test($('use').value),e=$('env').selectedIndex
 if(!$('years').validity.valid){$('output').textContent='Masukkan jumlah tahun bulat antara 1 dan 99.';return}
 let i=decide(base,w,k,y),d=data[i],limit=d[k+2],bad=limit===0||limit&&y>limit,topic=$('kind').value.toLowerCase(),status=bad?'Target belum terpenuhi':!limit?'Durasi belum terverifikasi':!y?'Target belum ditentukan':e>1?'Perlu kajian lokasi':'Dalam batas brosur',alt=i!==base&&i!==7?'Pilihan awal untuk kebutuhan ini adalah '+name(base)+'. Konfirmasikan perubahan tampilan atau aplikasi sebelum mengganti produk. ':'',note=bad?'Jangan menjanjikan durasi ini. Untuk aplikasi berwarna, pertimbangkan COLORBOND® jika target sesuai dengan batas 30 tahun untuk perforasi korosi atau 12 tahun untuk warna. ':i===8?'Batas 20 tahun berlaku untuk perforasi akibat korosi sesuai syarat proyek. ':i===7?'Brosur KIRANA® mencantumkan perforasi akibat korosi hingga 10 tahun dan ketahanan warna hingga 5 tahun.  ':y>10?'COLORBOND® dan COLORBOND® Matt memiliki garansi perforasi korosi hingga 30 tahun dan garansi warna hingga 12 tahun. ':i<5?'Cek kelayakan varian Zacs untuk proyek ini. ':'Cek syarat spesifik produk. '
+window.profileContext={s,base,i,k,y,e,bad};window.drawProfiles?.()
 if(e>1||s||i===4||i===7||i===8||!limit||bad)note+='Teruskan ke Technical Marketing untuk verifikasi aplikasi dan lokasi.'
 else note+='Pastikan lokasi dan spesifikasi disetujui sebelum menyebut durasi final.'
 $('ask').textContent=e>1?'Seberapa dekat bangunan dengan pantai atau sumber bahan kimia? Bisakah kami memeriksa spesifikasi proyeknya?':i===4?'Untuk '+$('need').value.toLowerCase()+', apakah tersedia gambar dan perhitungan beban?':'Di mana lokasi proyek dan berapa jaraknya dari pantai? Apakah target garansi mencakup korosi atau perubahan warna?'
@@ -371,7 +373,7 @@ $('channel').onchange=route;route();segment(0);for(let id of ['use','need','kind
 const fields=['use','need','kind','env','years','coverage','goal','channel','search']
 function language(code){
  if(code===document.documentElement.lang)return
- const state={s,active,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
+ window.saveEstimate?.();const state={s,active,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
  try{sessionStorage.setItem('nsbi-state',JSON.stringify(state));localStorage.setItem('nsbi-lang',code)}catch{}
  location.replace(code==='en'?'en.html':'index.html')
 }
@@ -394,4 +396,4 @@ for(const id of ['use','need','kind','env','coverage','channel']){
  new MutationObserver(update).observe(el,{childList:true});update()
  if(id==='channel')document.addEventListener('input',update)
 }
-</script></html>
+</script><script src="estimate.js"></script></html>
