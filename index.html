@@ -1,4 +1,4 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Steel Solutions | Terminal CS</title>
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Steel Solutions | Terminal CS</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#060c18;color:#e5edf9;font:15px/1.5 Arial,sans-serif;padding-left:106px;--c:#13dff5;--g:#21dfac;--b:#213452;--m:#98acc9}
 header,nav,button,.row,.rail,a{display:flex;align-items:center}header{padding:13px 2%;gap:14px;background:#070d19}strong{font-size:21px}i{display:block;width:40px;height:40px;padding:7px;background:#0b2136;color:var(--c);border-radius:11px;box-shadow:0 0 22px #00dfff30}time,code{display:block;color:var(--m);font:14px/1.6 monospace}time:before{content:'● ';color:var(--g)}button,select,input{font:inherit;background:#0a1325;border:1px solid var(--b);border-radius:10px;color:inherit;padding:11px;min-width:0}button,select{cursor:pointer}button{justify-content:center;gap:6px}button:hover,a:hover,.on{color:var(--c);border-color:#0dbedb;background:#09283d}header button{margin-left:auto}nav{position:fixed;inset:0 auto 0 0;width:106px;border-right:1px solid var(--b);background:#090f1e;flex-direction:column;padding-top:78px;z-index:3}a{color:var(--m);text-decoration:none;flex-direction:column;gap:6px;width:100%;font-weight:bold;font-size:13px;padding:21px 0;border:1px solid transparent}svg{width:25px;height:25px}.rail{gap:38px;overflow:auto;white-space:nowrap;padding:12px 2%;border-block:1px solid var(--b);background:#0a1121;color:var(--m);font:14px monospace}.rail b{color:white}.rail b:before{content:'◆ ';color:var(--c)}main{width:96%;max-width:1570px;margin:20px auto}.grid,#cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,section{background:linear-gradient(125deg,#111d33,#0d172a);border:1px solid var(--b);border-radius:21px;padding:21px;min-width:0}article:first-child{border-color:#0c667f;box-shadow:0 12px 38px #0cbde113}small,label{display:block;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:1.3px;color:var(--m)}h2{font-size:21px;margin:24px 0 12px}h3{margin:4px 0;font-size:19px}.row{gap:12px;justify-content:space-between}.box,#cards div{border-radius:14px;border:1px solid var(--b);background:#091223;padding:16px;margin-top:14px}p{color:#c1cfe3;margin:6px 0 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 18px}.choices button{font-size:14px;justify-content:flex-start;padding:14px;gap:11px}.choices svg{color:#73b6ef}select,input{width:100%;margin:7px 0 16px}label{min-width:0;flex:1;letter-spacing:1px}select,input{letter-spacing:normal;text-transform:none;font-weight:normal;font-size:15px}em{font-style:normal;color:var(--c)}.green{color:var(--g)}.gold{color:#ffc34b}.hero{font-size:clamp(23px,2vw,34px);line-height:1.2;letter-spacing:-.6px;margin:8px 0}.gauge{width:38%;max-width:200px;height:auto;flex-shrink:0}.stats{display:flex;gap:10px}.stats div{flex:1}.stats b{font: bold 21px monospace;display:block;margin-top:8px}.line{height:7px;background:#20314b;border-radius:6px;margin:12px 0 4px;overflow:hidden}.line div{background:linear-gradient(90deg,#137afe,#13e1dc);height:100%}#cards{gap:10px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}#cards div{margin:0}footer{padding:20px 0;color:var(--m)}#channel{max-width:390px;margin:0}ol{padding-left:24px}li{padding:6px}li::marker{color:var(--c)}summary{cursor:pointer;color:var(--c)}button:focus-visible{outline:2px solid white}
@@ -43,17 +43,140 @@ dialog::backdrop{background:#020817cf;backdrop-filter:blur(5px)}
 [hidden]{display:none!important}
 #menu{overflow:auto}#menu a{flex-shrink:0}#limits .line{margin:5px 0 0}#limits .row{margin-top:13px}#limits b{font-size:14px}#limits code{white-space:nowrap}
 @media(max-width:1040px){#menu a{width:20%}}
+html{color-scheme:dark}
+#lang{display:flex;margin:0;gap:2px;padding:3px;background:#101e34;border:1px solid #29415f;border-radius:12px}
+#lang button{margin:0;padding:0;width:39px;height:36px;font:bold 13px Arial;border:0;background:transparent}
+#lang [aria-pressed=true]{background:#12d5e9;color:#051322;border-radius:8px}
+#quick{display:none}
+.custom{position:relative;display:block;font-weight:400;font-size:16px;letter-spacing:0;text-transform:none;margin:6px 0 12px}
+.custom select{position:absolute;inset:0;opacity:0;margin:0;height:100%;width:100%;font-size:16px}
+.custom span{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:7px 11px;gap:6px;border:1px solid var(--b);border-radius:10px;background:#0a1325;color:#edf4ff;line-height:1.25}
+.custom span:after{content:'⌄';font-size:18px;color:var(--c);line-height:1}
+.custom:focus-within span{outline:2px solid var(--c)}
+select,input{font-size:16px}#sop .custom{width:min(380px,100%)}.row>*,.stats>*,.grid>*,.feature span{min-width:0}
+#menu a{overflow-wrap:normal}#cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#cards>div,.flow div,.box,article,section,dialog{overflow-wrap:anywhere}
+#chips{grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr))}
+#segments button{min-height:44px}#copy,summary{min-height:44px}summary{padding:10px 0}
+@media(max-width:1040px){
+body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:calc(6px + env(safe-area-inset-top)) 12px 6px;gap:9px}
+#menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));top:0;overflow:visible;z-index:5;border-bottom:1px solid var(--b)}
+#menu a{width:auto;font-size:12px;gap:4px;line-height:16px;justify-content:center;padding:8px 0;min-height:56px}
+#menu a.on{border-color:transparent;border-bottom:2px solid var(--c)}
+main{margin:12px auto;width:calc(100% - 24px)}
+#home>.grid{gap:12px}
+article,section{padding:14px;border-radius:16px}
+.choices button{padding:9px 6px;gap:6px;font-size:14px}
+#segments svg{width:21px;height:21px;flex-shrink:0}
+#sop>.row{display:block}
+#sop .custom{width:100%}
+#home .row label:first-child,#durabilitas label:first-child{flex:1.45}
+#kind,#years,#goal{min-height:44px}#years,#goal{margin:6px 0 12px}
+#home article:first-child>.row,#durabilitas .row{align-items:flex-start}
+#home article:first-child>.row:first-child{display:none}
+#home h3:first-of-type{margin-top:0!important}
+#home .choices{margin:8px 0 12px}
+#home article:first-child>h3{font-size:16px}
+#home article:first-child .row label{align-self:flex-end}
+#output>.row{margin:10px 0!important}
+#output .stats b{font-size:18px}
+#output .box{padding:12px}
+.flow{gap:18px}.flow div:not(:last-child):after{right:-18px;font-size:17px}
+}
+@media(min-width:700px) and (max-width:1040px){
+#home>.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+#output .gauge{width:31%}.hero{font-size:22px}#output h3{font-size:18px}
+#output .hero{font-size:23px}
+#output small,.stats small{font-size:11px;letter-spacing:.6px}
+#output .feature{font-size:13px}
+}
+@media(max-width:699px){
+header i,header time,header em{display:none}header strong{font-size:17px;letter-spacing:-.6px}
+header{gap:6px;padding-inline:10px}header>button{font-size:0;width:40px;height:42px;padding:0}
+header>button:before{content:'↻';font-size:22px}
+#menu a{font-size:11px;gap:3px;line-height:13px;padding:5px 0}
+#menu a svg{height:20px}
+#home>.grid{grid-template-columns:minmax(0,1fr)}
+main{width:calc(100% - 16px);margin:8px auto}
+article,section{padding:12px}
+label,small{font-size:11px;letter-spacing:.65px}
+#home article:first-child>.box{display:none}
+#quick{display:flex;flex-direction:column;align-items:stretch;margin:2px 0 0;width:100%;padding:11px 12px;text-align:left;border-color:#1d788d;background:#08273a;gap:3px}
+#quick b{font-size:17px;color:#61ebfa}
+#quick span{font-size:13px}
+#quick b:after{content:'↓';float:right}
+#output{scroll-margin-top:70px}
+#home .custom{margin:4px 0 10px}
+#home .choices{gap:6px;margin:6px 0 10px}
+#years{margin:4px 0 10px}
+#contacts .grid{gap:10px}
+#contacts td+td:before{width:85px}
+#limits .row{gap:5px;align-items:center}
+#limits code{font-size:12px}
+dialog{padding:13px}
+#chips button{min-height:96px}
+#chips code{white-space:normal}
+#output .gauge{width:30%}
+#output h3{font-size:18px}
+#output .hero{font-size:22px}
+#output .stats .box{padding:9px}
+#output .stats b{font-size:16px}
+}
+@media(max-width:365px){
+#menu a{font-size:10px}
+#segments button{font-size:12px;gap:4px}
+#segments svg{width:17px}
+#home .custom span{padding-inline:8px}
+header strong{font-size:16px}
+#lang button{width:35px}
+label{letter-spacing:.25px}
+}
+@media(max-height:430px){#menu{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#segments .building{width:clamp(45px,5vw,68px);height:auto;flex:none}
+.useWrap{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.useWrap .custom{flex:1;min-width:0;margin:0!important}
+#useArt{display:flex;width:66px;flex:none}#useArt svg{width:100%;height:auto}
+@media(max-width:1040px){
+#segments .building{width:42px}#segments button{gap:5px;padding:6px;font-size:13px}
+#useArt{width:52px}.useWrap{gap:6px;margin-bottom:10px}
+}
+@media(max-width:375px),(min-width:700px) and (max-width:800px){
+#segments .building{width:34px}#segments button{padding:4px;font-size:12px}
+}
+@media(max-width:760px){
+.flow div:not(:last-child):after{left:50%;right:auto;transform:translateX(-50%);line-height:18px}
+}
+@media(max-width:699px){
+#quick[aria-expanded=false]+.box{display:none}
+#home article:has(#quick[aria-expanded=false])+#output{display:none}
+#quick[aria-expanded=true] b:after{content:'↑'}
+#quick[aria-expanded=true] span:last-child{display:none}
+#quick[aria-expanded=true]:after{content:'Sembunyikan detail';font-size:13px}
+html[lang=en] #quick[aria-expanded=true]:after{content:'Hide details'}
+#home .custom span{font-size:15px}
+#home .custom,.useWrap,#years{margin-bottom:7px}
+#quick{padding:8px 10px;gap:0}
+}
+@media(max-width:699px) and (max-height:700px){
+#home article{padding:9px}
+#home .custom,.useWrap,#years{margin-bottom:4px;margin-top:2px}
+header{padding-block:3px}
+#menu a{min-height:48px;gap:2px;padding-block:3px}
+#home .choices{margin-bottom:5px}
+}
 </style>
-<header><i id=logo></i><div><strong>Steel Solutions <em>Terminal</em></strong><time id=clock></time></div><button onclick="location.reload()">↻ Mulai ulang</button></header>
+<header><i id=logo></i><div><strong>Steel Solutions <em>Terminal</em></strong><time id=clock></time></div><button aria-label="Mulai ulang" onclick="location.reload()">↻ Mulai ulang</button><div id=lang role=group aria-label="Bahasa"><button onclick="language('en')" aria-pressed=false>EN</button><button onclick="language('id')" aria-pressed=true>ID</button></div></header>
 <nav id=menu></nav>
 
 <dialog id=palette aria-labelledby=ptitle><div class=row><h3 id=ptitle>Palet warna</h3><button onclick="$('palette').close()">Tutup ×</button></div><select aria-label="Palet produk" id=pickbrand onchange="showColors(+this.value)"></select><div id=sample></div><h3 id=chosen aria-live=polite></h3><p>Warna layar hanya sebagai referensi. Cocokkan dengan sampel fisik sebelum memesan.</p><div id=chips></div><p id=colornote></p><details id=book><summary>Lihat palet asli di brosur</summary><div id=scan></div></details></dialog><main><div id=home><div class=grid><article><div class=row><small>Identifikasi kebutuhan</small><code class=green>● Konsultasi CS</code></div>
 <h3 style="margin-top:18px"><em>01</em> &nbsp; Jenis bangunan</h3><div id=segments class=choices></div>
-<label>02 · Fungsi bangunan<select id=use></select></label>
+<label>02 · Fungsi bangunan<span class="useWrap"><span id=useArt></span><select id=use></select></span></label>
 <label>03 · Aplikasi dan prioritas<select id=need></select></label>
-<div class=row><label>04 · Durabilitas<select id=kind><option>Perforasi korosi (ketahanan karat)</option><option>Warna</option></select></label><label>Target (tahun)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="Belum tahu"></label></div>
+<div class=row><label>04 · Durabilitas<select id=kind><option>Perforasi korosi</option><option>Warna</option></select></label><label>Target (tahun)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="—"></label></div>
 <label>05 · Lingkungan proyek<select id=env><option>Belum diketahui</option><option>Umum / nonagresif</option><option>Pesisir atau paparan garam</option><option>Polusi industri atau bahan kimia</option></select></label>
-<div class=box style="margin-top:0"><small>Pertanyaan CS</small><p id=ask></p></div></article>
+<button id=quick aria-controls=output aria-expanded=false onclick="toggleResult()"></button><div class=box style="margin-top:0"><small>Pertanyaan CS</small><p id=ask></p></div></article>
 <article aria-live=polite id=output></article></div>
 </div>
 <div id=durabilitas hidden><h2>Durabilitas</h2><section>
@@ -85,6 +208,7 @@ const panels=['home','durabilitas','alur','contact','produk']
 $('menu').innerHTML=['Beranda','Durabilitas','Alur CS','Contact Person','Produk'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+icon([0,4,5,7,6][i])+x+'</a>').join('')
 const links=document.querySelectorAll('#menu a')
 function openPanel(index){
+ active=index
  panels.forEach((id,n)=>{
   $(id).hidden=n!==index
   links[n].className=n===index?'on':''
@@ -155,9 +279,29 @@ function compareLimits(){
 $('coverage').onchange=$('goal').oninput=compareLimits
 compareLimits()
 $('cards').innerHTML=data.map((d,i)=>'<div id=p'+i+'><h3>'+name(i)+'</h3><p>'+d[1]+'</p>'+tech(i)+palbutton(i)+'<hr style="border:1px solid #1c3049"><code>'+('Perforasi korosi')+' · '+dur(d[2])+'<br>Warna · '+dur(d[3])+'</code></div>').join('')
-let s=0
+let s=0,active=0
 function options(id,list){$(id).innerHTML=list.map(x=>'<option>'+x+'</option>').join('')}
-function segment(i){s=i;$('segments').innerHTML=['Residential','Industrial','Commercial','Infrastructure'].map((x,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="segment('+j+')">'+icon(j)+x+'</button>').join('')
+function building(key){
+ const windows=(x,y,n,m)=>Array.from({length:n*m},(_,j)=>'<rect x="'+(x+j%n*9)+'" y="'+(y+Math.floor(j/n)*9)+'" width="6" height="6" fill="'+(j%4?'#285e89':'#ffda84')+'"/>').join('')
+ const house='<path fill="#fff1d2" d="M18 64V35L39 16L60 35V64Z"/><path fill="#b8d9e8" d="M60 35H83V64H60Z"/><path fill="#ec7155" d="M10 37L38 10H67L91 37H58L38 19L18 37Z"/><path fill="#994047" d="M10 37L38 10L65 37H56L38 20L19 37Z"/><path fill="#215783" d="M26 43H38V64H26ZM43 43H54V54H43ZM65 43H78V54H65Z"/>'
+ const shed='<path fill="#e0edfc" d="M10 64V31L40 14L70 31V64Z"/><path fill="#91b8d4" d="M70 31H91V64H70Z"/><path fill="#2297c8" d="M4 32L40 10H64L97 32H67L40 17L14 32Z"/><path fill="#25496e" d="M23 64V37H56V64"/><path stroke="#86a9c8" stroke-width="3" d="M25 42H54M25 48H54M25 54H54"/>'
+ const shop='<path fill="#ffe3ad" d="M13 64V20H87V64Z"/><path fill="#285078" d="M19 43H53V59H19ZM61 43H79V64H61Z"/><path fill="#fd8757" d="M12 19H88L96 37H4Z"/><path fill="#fff5dc" d="M22 19H31L27 37H15ZM44 19H56V37H44ZM68 19H78L85 37H73Z"/>'
+ const art={
+ home:house,estate:'<g transform="translate(0 10) scale(.67)">'+house+'</g><g transform="translate(32 17) scale(.74)">'+house+'</g>',
+ factory:'<path fill="#a8bdd2" d="M68 52L71 7H80L83 52Z"/><path stroke="#ff8654" stroke-width="5" d="M70 12H81M70 21H81"/><path fill="#b5e6f1" d="M8 64V36L35 20V36L62 20V36L89 20V64Z"/><path fill="#438eba" d="M8 36L35 20V36ZM35 36L62 20V36ZM62 36L89 20V36Z"/>'+windows(14,42,5,2)+'<path fill="#264970" d="M65 43H83V64H65Z"/>',
+ shed,service:shed+'<circle cx="73" cy="49" r="15" fill="#ffab44"/><path stroke="#163b64" stroke-width="5" d="M73 40V58M64 49H82"/>',
+ farm:'<rect x="63" y="13" width="21" height="49" rx="10" fill="#badbec"/><g transform="translate(0 10) scale(.84)">'+shed+'</g><path fill="#76d77f" d="M0 69Q48 48 100 64V73H0Z"/>',
+ office:'<path fill="#b5e2f7" d="M15 63V17L55 4V63Z"/><path fill="#4999c1" d="M55 4L74 15V63H55Z"/>'+windows(22,21,3,4)+'<g transform="translate(45 33) scale(.5)">'+shop+'</g>',
+ mall:'<path fill="#9cddf4" d="M8 64V13H92V64Z"/>'+windows(17,19,8,2)+'<g transform="translate(0 20) scale(1 .7)">'+shop+'</g>',shop,
+ station:'<path stroke="#aed7e5" stroke-width="5" d="M14 29V65M85 29V65"/><path fill="#20bbd6" d="M2 30Q50 -16 98 30Z"/><rect x="27" y="23" width="46" height="38" rx="10" fill="#f3f8ff"/><path fill="#254669" d="M32 30H68V44H32ZM34 61H42L37 69H26ZM58 61H66L74 69H63Z"/><path stroke="#fc7144" stroke-width="5" d="M32 52H41M59 52H68"/>',
+ public:'<path fill="#7dc8ee" d="M4 26L50 4L96 26Z"/><path stroke="#eff8ff" stroke-width="9" d="M20 28V60M40 28V60M60 28V60M80 28V60M9 62H91"/>'}
+ return '<svg class="building" viewBox="0 0 100 74" aria-hidden="true"><ellipse cx="50" cy="64" rx="48" ry="6" fill="#326483"/>'+art[key]+'</svg>'
+}
+function updateBuilding(){
+ const keys=[['home','estate'],['factory','shed','service','farm'],['office','mall','shed','shop'],['station','public']]
+ $('useArt').innerHTML=building(keys[s][$('use').selectedIndex])
+}
+function segment(i){s=i;$('segments').innerHTML=['Residential','Industrial','Commercial','Infrastructure'].map((x,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="segment('+j+')">'+building(['estate','factory','office','station'][j])+x+'</button>').join('')
 options('use',[['Rumah tinggal','Perumahan'],['Pabrik','Gudang','Fasilitas pendukung industri','Pertanian / perkebunan / peternakan'],['Ruko / perkantoran','Pusat belanja','Gudang','Usaha kecil dan menengah'],['Stasiun / terminal','Fasilitas publik']][i])
 options('need',i?['Atap / fasad berwarna','Permukaan doff','Metalik tanpa cat','Rangka atap','Rangka dinding','Interior / partisi']:['Atap lebih sejuk','Tekstur alami','Gaya minimalis','Atap / dinding perak','Rangka atap','Rangka dinding','Permukaan doff','Interior / partisi','Metalik ZINCALUME®']);render()}
 function decide(base,w,k,y){
@@ -168,7 +312,14 @@ if(y>10||k&&y>data[base][3])return 6
 if(!k&&y===10&&base===6)return 2
 
 return base}
+function toggleResult(){
+ const show=$('quick').getAttribute('aria-expanded')==='false'
+ $('quick').setAttribute('aria-expanded',String(show))
+ if(show)$('output').scrollIntoView({block:'start'})
+}
 function render(){
+updateBuilding()
+$('quick').textContent='Periksa target tahun'
 let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],k=$('kind').selectedIndex,y=Number($('years').value),w=/Gudang|pendukung|Pertanian|Usaha kecil/.test($('use').value),e=$('env').selectedIndex
 if(!$('years').validity.valid){$('output').textContent='Masukkan jumlah tahun bulat antara 1 dan 99.';return}
 let i=decide(base,w,k,y),d=data[i],limit=d[k+2],bad=limit===0||limit&&y>limit,topic=$('kind').value.toLowerCase(),status=bad?'Target belum terpenuhi':!limit?'Durasi belum terverifikasi':!y?'Target belum ditentukan':e>1?'Perlu kajian lokasi':'Dalam batas brosur',alt=i!==base&&i!==7?'Pilihan awal untuk kebutuhan ini adalah '+name(base)+'. Konfirmasikan perubahan tampilan atau aplikasi sebelum mengganti produk. ':'',note=bad?'Jangan menjanjikan durasi ini. Untuk aplikasi berwarna, pertimbangkan COLORBOND® jika target sesuai dengan batas 30 tahun untuk perforasi korosi atau 12 tahun untuk warna. ':i===8?'Batas 20 tahun berlaku untuk perforasi akibat korosi sesuai syarat proyek. ':i===7?'Brosur KIRANA® mencantumkan perforasi akibat korosi hingga 10 tahun dan ketahanan warna hingga 5 tahun.  ':y>10?'COLORBOND® dan COLORBOND® Matt memiliki garansi perforasi korosi hingga 30 tahun dan garansi warna hingga 12 tahun. ':i<5?'Cek kelayakan varian Zacs untuk proyek ini. ':'Cek syarat spesifik produk. '
@@ -177,6 +328,7 @@ else note+='Pastikan lokasi dan spesifikasi disetujui sebelum menyebut durasi fi
 $('ask').textContent=e>1?'Seberapa dekat bangunan dengan pantai atau sumber bahan kimia? Bisakah kami memeriksa spesifikasi proyeknya?':i===4?'Untuk '+$('need').value.toLowerCase()+', apakah tersedia gambar dan perhitungan beban?':'Di mana lokasi proyek dan berapa jaraknya dari pantai? Apakah target garansi mencakup korosi atau perubahan warna?'
 if(document.getElementById("channel").selectedIndex<2){$("channel").selectedIndex=(e>1||s||i===4||i===7||i===8||!limit||bad||i===5)?1:0;route()}
 topic=k?"ketahanan warna":"perforasi akibat korosi";let angle=Math.PI*Math.min(y/30,1)
+$('quick').innerHTML='<b>'+name(i)+'</b><span class="gold">'+status+'</span><span>Lihat detail dan balasan CS</span>'
 $('output').innerHTML=`<small>Rekomendasi awal · ${$('use').value}</small><div class=row style="margin:20px 0"><svg class=gauge viewBox="0 0 210 129"><path d="M15 102A90 90 0 0 1 195 102" stroke="#233958" stroke-width="14" fill="none"/>${['#1adab3','#f7b64d','#20ceff'].map((c,j)=>'<path d="M15 102A90 90 0 0 1 195 102" pathLength="300" stroke="'+c+'" stroke-width="14" fill="none" stroke-dasharray="98 300" stroke-dashoffset="-'+j*100+'"/>').join('')}<path d="M105 102L${105-76*Math.cos(angle)} ${102-76*Math.sin(angle)}" stroke="white" stroke-width="3"/><circle cx="105" cy="102" r="6" fill="white"/><g fill="#a3b5d1" font-size="13"><text x="8" y="124">0</text><text x="180" y="124">30+</text></g></svg><div style="flex:1"><small>Target ${topic}</small><h3 class="hero green">${y?y+' tahun':'Belum diisi'}</h3><h3>${name(i)}</h3></div></div>
 <div class=box><small>Keunggulan produk</small>${i===4?feature($('need').value==='Rangka atap'?11:12,$('need').value,d[1]):'<p>'+d[1]+'</p>'+tech(i)}</div>
 ${palbutton(i)}<div class=stats>${['Perforasi korosi','Warna'].map((x,j)=>'<div class=box><small>'+x+' · Maks.</small><b class="'+(k===j?'green':'')+'">'+dur(d[j+2])+'</b></div>').join('')}</div>
@@ -211,9 +363,35 @@ function flow(j){
 let owner=['CS','Technical Marketing','Sales','Business Development','CS dan mitra','CS dan tim terkait','CS'][j]
 let steps=[[5,'Respons CS','Maks. 3 menit'],[13,'Barantum CRM System','Catat semua informasi'],[6,owner,['Cek FAQ','Cek teknis','Harga dan termin','Proyek baru','Cek operasional','Pisahkan topik','Playbook 4.2'][j]],[14,j===4?'CS memberi kabar':j===6?'CS menangani klaim':j?'Kontak pelanggan':'Jawab langsung',['Informasi dasar','2 jam kerja','2 jam kerja','2 jam kerja','Melalui CS','Internal 2 jam kerja','Sesuai prosedur'][j]],[4,'Konfirmasi CS','Perbarui status di CRM']]
 if([1,2,3,5].includes(j))steps[3]=[14,'Kontak ≤ 2 jam kerja','Lapor ke CS hari kerja yang sama'];return '<div class="flow">'+steps.map(([n,t,d])=>'<div>'+icon(n)+'<b>'+t+'</b><span>'+d+'</span></div>').join('')+'</div>'}
-function route(){let j=$('channel').selectedIndex,t=topics[j];$('route').innerHTML=flow(j)+'<div class=box><h3 class=green>'+t[1]+'</h3><p>'+t[2]+'</p></div>'+
+function route(){if($('channel').parentElement.className==='custom')$('channel').nextElementSibling.textContent=$('channel').selectedOptions[0].textContent;let j=$('channel').selectedIndex,t=topics[j];$('route').innerHTML=flow(j)+'<div class=box><h3 class=green>'+t[1]+'</h3><p>'+t[2]+'</p></div>'+
 '<ol><li>Respons dalam <em>3 menit</em>. Sapa pelanggan dan tanyakan kebutuhannya.</li><li>Catat seluruh informasi di <em>Barantum CRM System</em> sebelum meneruskan. Masukkan nama, perusahaan, kontak, lokasi, kebutuhan dan nomor order bila ada.</li><li>'+
 (j===6?'Ikuti Playbook 4.2. CS menjaga komunikasi dengan pelanggan dan mencatat setiap perkembangan klaim.':'Jawab atau kirim ringkasan ke PIC setelah kebutuhan jelas. Beri tahu pelanggan siapa yang akan menghubungi.')+
 '</li><li>CS tetap mengelola lead. Jika dilibatkan, Technical Marketing dan Sales/BD wajib melaporkan hasil serta tindak lanjut kepada CS <em>pada hari kerja yang sama</em>.</li><li>Catat seluruh percakapan, penugasan, laporan PIC dan perubahan status di Barantum CRM System. Pastikan kebutuhan terjawab sebelum menutup lead.</li></ol>'}
 $('channel').onchange=route;route();segment(0);for(let id of ['use','need','kind','env','years'])$(id).oninput=render
+const fields=['use','need','kind','env','years','coverage','goal','channel','search']
+function language(code){
+ if(code===document.documentElement.lang)return
+ const state={s,active,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
+ try{sessionStorage.setItem('nsbi-state',JSON.stringify(state));localStorage.setItem('nsbi-lang',code)}catch{}
+ location.replace(code==='en'?'en.html':'index.html')
+}
+try{
+ const stored=sessionStorage.getItem('nsbi-state')
+ if(stored){
+  sessionStorage.removeItem('nsbi-state')
+  const state=JSON.parse(stored)
+  segment(state.s);$('quick').setAttribute('aria-expanded',state.expanded)
+  fields.forEach((id,i)=>{const el=$(id);el[el.tagName==='SELECT'?'selectedIndex':'value']=state.values[i]})
+  render();$('channel').selectedIndex=state.values[7];route();compareLimits();findPic($('search').value);openPanel(state.active)
+ }else if(document.documentElement.lang==='id'&&localStorage.getItem('nsbi-lang')==='en')location.replace('en.html')
+}catch{}
+for(const id of ['use','need','kind','env','coverage','channel']){
+ const el=$(id),wrap=document.createElement('span'),display=document.createElement('span')
+ wrap.className='custom';display.setAttribute('aria-hidden','true')
+ el.before(wrap);wrap.append(el,display)
+ const update=()=>{display.textContent=el.selectedOptions[0]?.textContent||''}
+ el.addEventListener('input',update);el.addEventListener('change',update)
+ new MutationObserver(update).observe(el,{childList:true});update()
+ if(id==='channel')document.addEventListener('input',update)
+}
 </script></html>

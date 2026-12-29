@@ -1,0 +1,397 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Steel Solutions | CS Terminal</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#060c18;color:#e5edf9;font:15px/1.5 Arial,sans-serif;padding-left:106px;--c:#13dff5;--g:#21dfac;--b:#213452;--m:#98acc9}
+header,nav,button,.row,.rail,a{display:flex;align-items:center}header{padding:13px 2%;gap:14px;background:#070d19}strong{font-size:21px}i{display:block;width:40px;height:40px;padding:7px;background:#0b2136;color:var(--c);border-radius:11px;box-shadow:0 0 22px #00dfff30}time,code{display:block;color:var(--m);font:14px/1.6 monospace}time:before{content:'● ';color:var(--g)}button,select,input{font:inherit;background:#0a1325;border:1px solid var(--b);border-radius:10px;color:inherit;padding:11px;min-width:0}button,select{cursor:pointer}button{justify-content:center;gap:6px}button:hover,a:hover,.on{color:var(--c);border-color:#0dbedb;background:#09283d}header button{margin-left:auto}nav{position:fixed;inset:0 auto 0 0;width:106px;border-right:1px solid var(--b);background:#090f1e;flex-direction:column;padding-top:78px;z-index:3}a{color:var(--m);text-decoration:none;flex-direction:column;gap:6px;width:100%;font-weight:bold;font-size:13px;padding:21px 0;border:1px solid transparent}svg{width:25px;height:25px}.rail{gap:38px;overflow:auto;white-space:nowrap;padding:12px 2%;border-block:1px solid var(--b);background:#0a1121;color:var(--m);font:14px monospace}.rail b{color:white}.rail b:before{content:'◆ ';color:var(--c)}main{width:96%;max-width:1570px;margin:20px auto}.grid,#cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,section{background:linear-gradient(125deg,#111d33,#0d172a);border:1px solid var(--b);border-radius:21px;padding:21px;min-width:0}article:first-child{border-color:#0c667f;box-shadow:0 12px 38px #0cbde113}small,label{display:block;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:1.3px;color:var(--m)}h2{font-size:21px;margin:24px 0 12px}h3{margin:4px 0;font-size:19px}.row{gap:12px;justify-content:space-between}.box,#cards div{border-radius:14px;border:1px solid var(--b);background:#091223;padding:16px;margin-top:14px}p{color:#c1cfe3;margin:6px 0 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 18px}.choices button{font-size:14px;justify-content:flex-start;padding:14px;gap:11px}.choices svg{color:#73b6ef}select,input{width:100%;margin:7px 0 16px}label{min-width:0;flex:1;letter-spacing:1px}select,input{letter-spacing:normal;text-transform:none;font-weight:normal;font-size:15px}em{font-style:normal;color:var(--c)}.green{color:var(--g)}.gold{color:#ffc34b}.hero{font-size:clamp(23px,2vw,34px);line-height:1.2;letter-spacing:-.6px;margin:8px 0}.gauge{width:38%;max-width:200px;height:auto;flex-shrink:0}.stats{display:flex;gap:10px}.stats div{flex:1}.stats b{font: bold 21px monospace;display:block;margin-top:8px}.line{height:7px;background:#20314b;border-radius:6px;margin:12px 0 4px;overflow:hidden}.line div{background:linear-gradient(90deg,#137afe,#13e1dc);height:100%}#cards{gap:10px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}#cards div{margin:0}footer{padding:20px 0;color:var(--m)}#channel{max-width:390px;margin:0}ol{padding-left:24px}li{padding:6px}li::marker{color:var(--c)}summary{cursor:pointer;color:var(--c)}button:focus-visible{outline:2px solid white}
+@media(max-width:1040px){body{padding:0}nav{position:sticky;top:0;width:auto;flex-direction:row;padding:0}a{padding:9px 0;font-size:12px}a svg{height:20px}html{scroll-padding-top:78px}.grid{grid-template-columns:1fr}}@media(max-width:550px){article,section{padding:13px}strong{font-size:16px}header{gap:7px}time{font-size:11px}button{font-size:12px}.choices button{padding:11px 6px;gap:5px;font-size:13px}.row{gap:7px}small,label{font-size:11px}.box{padding:12px}.stats b{font-size:17px}#sop>.row{display:block}#channel{margin-top:10px}i{display:none}.gauge{width:34%}}
+
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;white-space:normal}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;flex-direction:row;padding:9px;border-radius:12px;background:#101d33;border-color:#243753;font:14px Arial;color:white}
+.brand img,.mark{width:112px;height:40px;border-radius:6px;object-fit:contain;background:white}
+.brand:nth-child(2) img{background:#bac0ea}.brand:nth-child(3) img{background:#2162b4}
+.mark{display:grid;place-items:center;color:#163658;background:linear-gradient(125deg,#fff,#bfd4e3);font:bold italic 14px Arial}
+.feature{display:flex;align-items:center;gap:12px;margin:12px 0;color:#c6d8ee;font-size:14px}
+.feature svg,.feature img,.flow svg{flex:none;background:#0b3047;color:var(--c);border-radius:50%;width:42px;height:42px;padding:8px}
+.feature img{padding:0}.feature b{display:block;color:#ecf7ff}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin:22px 0}
+.flow div{position:relative;text-align:center;border:1px solid #2c4965;border-radius:14px;padding:14px 6px;background:#091426}
+.flow div:not(:last-child):after{content:'→';position:absolute;color:#28deed;font-size:23px;right:-24px;top:40%}
+.flow div:last-child{border-color:#1e927c}.flow b,.flow span{display:block}.flow span{font-size:13px;color:#adc2dc}.flow svg{margin-bottom:6px}
+#cards .feature{padding:0;border:0}#cards>div:target,#kirana:target{border-color:#10d9ee}
+#kirana{margin-top:16px}#kirana .grid{gap:0 24px}#kirana summary{margin-top:12px}
+@media(max-width:1150px){.brand{flex-direction:column;gap:3px;font-size:12px}}
+@media(max-width:760px){.rail{grid-template-columns:1fr 1fr;gap:6px}.brand{flex-direction:row;font-size:11px;gap:6px}.brand img,.mark{width:82px;height:30px;font-size:11px}.flow{grid-template-columns:1fr}.flow div{text-align:left;padding:10px 16px}.flow svg{float:left;margin:0 14px 0 0}.flow div:not(:last-child):after{content:'↓';top:100%;left:48%;line-height:26px}}
+ .rail .brand img{background:white;padding:6px;width:132px;height:52px}.rail .brand:first-child img{padding:2px;filter:saturate(1.25) brightness(1.12)}
+#contacts table{border-collapse:collapse;width:100%;text-align:left;margin-top:16px}
+#contacts td,#contacts th{padding:14px;border-bottom:1px solid #273956}
+#contacts th{background:#081428;color:#9db7d6;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+#contacts tr:hover{background:#102c44}#contacts td:first-child{font-weight:bold}#contacts td:nth-child(2){color:var(--g)}
+#contacts td svg{vertical-align:middle;margin-right:10px;color:var(--c)}
+#contacts .row input{margin:0;width:min(100%,340px)}
+#contacts .box{margin:0}#contacts .grid{margin-bottom:18px}
+#contacts .tag{display:block;color:var(--m);font-size:12px}
+@media(max-width:760px){.rail .brand img{width:100%;max-width:122px;height:42px}.rail .brand{flex-direction:column}nav a{font-size:11px;line-height:14px;text-align:center;align-self:stretch;justify-content:start}#contacts .row{display:block}#contacts .row input{margin-top:10px}#contacts thead{display:none}#contacts tr:not([hidden]){display:block;border:1px solid var(--b);border-radius:12px;margin:10px 0;padding:10px}#contacts td{display:block;border:none;padding:6px}#contacts td+td:before{content:attr(data-col);display:inline-block;width:90px;color:var(--m);font-size:12px}}
+
+.palbtn{color:var(--c);font-weight:bold;width:100%;margin-top:12px;background:#102941;border-color:#1c5370}
+.palbtn span{display:flex;margin-right:6px}.palbtn u{border:1px solid #8295a9;width:17px;height:17px;border-radius:50%;margin-left:-4px}
+dialog{background:#0f1c32;color:white;border:1px solid #297091;border-radius:20px;width:min(810px,95%);max-height:90dvh;padding:20px}
+dialog::backdrop{background:#020817cf;backdrop-filter:blur(5px)}
+#chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:12px 0}
+#chips button{display:block;font-size:13px;text-align:left;padding:6px;line-height:1.35}
+#chips span{display:block;height:56px;border-radius:6px;margin-bottom:5px}
+#chips button[aria-pressed=true]{border-color:#14e7fa;color:#14e7fa}#chips code{font-size:11px}#sample{height:100px;border-radius:12px;border:1px solid #65768c}
+#book img{width:100%;display:block;margin:10px auto}#book{margin-top:12px}
+.warranty{font-size:14px;border-left:3px solid #13dff5;padding-left:12px;margin-top:14px}
+[hidden]{display:none!important}
+#menu{overflow:auto}#menu a{flex-shrink:0}#limits .line{margin:5px 0 0}#limits .row{margin-top:13px}#limits b{font-size:14px}#limits code{white-space:nowrap}
+@media(max-width:1040px){#menu a{width:20%}}
+html{color-scheme:dark}
+#lang{display:flex;margin:0;gap:2px;padding:3px;background:#101e34;border:1px solid #29415f;border-radius:12px}
+#lang button{margin:0;padding:0;width:39px;height:36px;font:bold 13px Arial;border:0;background:transparent}
+#lang [aria-pressed=true]{background:#12d5e9;color:#051322;border-radius:8px}
+#quick{display:none}
+.custom{position:relative;display:block;font-weight:400;font-size:16px;letter-spacing:0;text-transform:none;margin:6px 0 12px}
+.custom select{position:absolute;inset:0;opacity:0;margin:0;height:100%;width:100%;font-size:16px}
+.custom span{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:7px 11px;gap:6px;border:1px solid var(--b);border-radius:10px;background:#0a1325;color:#edf4ff;line-height:1.25}
+.custom span:after{content:'⌄';font-size:18px;color:var(--c);line-height:1}
+.custom:focus-within span{outline:2px solid var(--c)}
+select,input{font-size:16px}#sop .custom{width:min(380px,100%)}.row>*,.stats>*,.grid>*,.feature span{min-width:0}
+#menu a{overflow-wrap:normal}#cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#cards>div,.flow div,.box,article,section,dialog{overflow-wrap:anywhere}
+#chips{grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr))}
+#segments button{min-height:44px}#copy,summary{min-height:44px}summary{padding:10px 0}
+@media(max-width:1040px){
+body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:calc(6px + env(safe-area-inset-top)) 12px 6px;gap:9px}
+#menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));top:0;overflow:visible;z-index:5;border-bottom:1px solid var(--b)}
+#menu a{width:auto;font-size:12px;gap:4px;line-height:16px;justify-content:center;padding:8px 0;min-height:56px}
+#menu a.on{border-color:transparent;border-bottom:2px solid var(--c)}
+main{margin:12px auto;width:calc(100% - 24px)}
+#home>.grid{gap:12px}
+article,section{padding:14px;border-radius:16px}
+.choices button{padding:9px 6px;gap:6px;font-size:14px}
+#segments svg{width:21px;height:21px;flex-shrink:0}
+#sop>.row{display:block}
+#sop .custom{width:100%}
+#home .row label:first-child,#durabilitas label:first-child{flex:1.45}
+#kind,#years,#goal{min-height:44px}#years,#goal{margin:6px 0 12px}
+#home article:first-child>.row,#durabilitas .row{align-items:flex-start}
+#home article:first-child>.row:first-child{display:none}
+#home h3:first-of-type{margin-top:0!important}
+#home .choices{margin:8px 0 12px}
+#home article:first-child>h3{font-size:16px}
+#home article:first-child .row label{align-self:flex-end}
+#output>.row{margin:10px 0!important}
+#output .stats b{font-size:18px}
+#output .box{padding:12px}
+.flow{gap:18px}.flow div:not(:last-child):after{right:-18px;font-size:17px}
+}
+@media(min-width:700px) and (max-width:1040px){
+#home>.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+#output .gauge{width:31%}.hero{font-size:22px}#output h3{font-size:18px}
+#output .hero{font-size:23px}
+#output small,.stats small{font-size:11px;letter-spacing:.6px}
+#output .feature{font-size:13px}
+}
+@media(max-width:699px){
+header i,header time,header em{display:none}header strong{font-size:17px;letter-spacing:-.6px}
+header{gap:6px;padding-inline:10px}header>button{font-size:0;width:40px;height:42px;padding:0}
+header>button:before{content:'↻';font-size:22px}
+#menu a{font-size:11px;gap:3px;line-height:13px;padding:5px 0}
+#menu a svg{height:20px}
+#home>.grid{grid-template-columns:minmax(0,1fr)}
+main{width:calc(100% - 16px);margin:8px auto}
+article,section{padding:12px}
+label,small{font-size:11px;letter-spacing:.65px}
+#home article:first-child>.box{display:none}
+#quick{display:flex;flex-direction:column;align-items:stretch;margin:2px 0 0;width:100%;padding:11px 12px;text-align:left;border-color:#1d788d;background:#08273a;gap:3px}
+#quick b{font-size:17px;color:#61ebfa}
+#quick span{font-size:13px}
+#quick b:after{content:'↓';float:right}
+#output{scroll-margin-top:70px}
+#home .custom{margin:4px 0 10px}
+#home .choices{gap:6px;margin:6px 0 10px}
+#years{margin:4px 0 10px}
+#contacts .grid{gap:10px}
+#contacts td+td:before{width:85px}
+#limits .row{gap:5px;align-items:center}
+#limits code{font-size:12px}
+dialog{padding:13px}
+#chips button{min-height:96px}
+#chips code{white-space:normal}
+#output .gauge{width:30%}
+#output h3{font-size:18px}
+#output .hero{font-size:22px}
+#output .stats .box{padding:9px}
+#output .stats b{font-size:16px}
+}
+@media(max-width:365px){
+#menu a{font-size:10px}
+#segments button{font-size:12px;gap:4px}
+#segments svg{width:17px}
+#home .custom span{padding-inline:8px}
+header strong{font-size:16px}
+#lang button{width:35px}
+label{letter-spacing:.25px}
+}
+@media(max-height:430px){#menu{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#segments .building{width:clamp(45px,5vw,68px);height:auto;flex:none}
+.useWrap{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.useWrap .custom{flex:1;min-width:0;margin:0!important}
+#useArt{display:flex;width:66px;flex:none}#useArt svg{width:100%;height:auto}
+@media(max-width:1040px){
+#segments .building{width:42px}#segments button{gap:5px;padding:6px;font-size:13px}
+#useArt{width:52px}.useWrap{gap:6px;margin-bottom:10px}
+}
+@media(max-width:375px),(min-width:700px) and (max-width:800px){
+#segments .building{width:34px}#segments button{padding:4px;font-size:12px}
+}
+@media(max-width:760px){
+.flow div:not(:last-child):after{left:50%;right:auto;transform:translateX(-50%);line-height:18px}
+}
+@media(max-width:699px){
+#quick[aria-expanded=false]+.box{display:none}
+#home article:has(#quick[aria-expanded=false])+#output{display:none}
+#quick[aria-expanded=true] b:after{content:'↑'}
+#quick[aria-expanded=true] span:last-child{display:none}
+#quick[aria-expanded=true]:after{content:'Sembunyikan detail';font-size:13px}
+html[lang=en] #quick[aria-expanded=true]:after{content:'Hide details'}
+#home .custom span{font-size:15px}
+#home .custom,.useWrap,#years{margin-bottom:7px}
+#quick{padding:8px 10px;gap:0}
+}
+@media(max-width:699px) and (max-height:700px){
+#home article{padding:9px}
+#home .custom,.useWrap,#years{margin-bottom:4px;margin-top:2px}
+header{padding-block:3px}
+#menu a{min-height:48px;gap:2px;padding-block:3px}
+#home .choices{margin-bottom:5px}
+}
+</style>
+<header><i id=logo></i><div><strong>Steel Solutions <em>Terminal</em></strong><time id=clock></time></div><button aria-label="Reset" onclick="location.reload()">↻ Reset</button><div id=lang role=group aria-label="Language"><button onclick="language('en')" aria-pressed=true>EN</button><button onclick="language('id')" aria-pressed=false>ID</button></div></header>
+<nav id=menu></nav>
+
+<dialog id=palette aria-labelledby=ptitle><div class=row><h3 id=ptitle>Colour palette</h3><button onclick="$('palette').close()">Close ×</button></div><select aria-label="Product palette" id=pickbrand onchange="showColors(+this.value)"></select><div id=sample></div><h3 id=chosen aria-live=polite></h3><p>Screen colours are approximate. Check a physical sample before ordering.</p><div id=chips></div><p id=colornote></p><details id=book><summary>View original brochure palette</summary><div id=scan></div></details></dialog><main><div id=home><div class=grid><article><div class=row><small>Customer needs</small><code class=green>● CS consultation</code></div>
+<h3 style="margin-top:18px"><em>01</em> &nbsp; Building type</h3><div id=segments class=choices></div>
+<label>02 · Building use<span class="useWrap"><span id=useArt></span><select id=use></select></span></label>
+<label>03 · Application and priority<select id=need></select></label>
+<div class=row><label>04 · Durability<select id=kind><option>Corrosion perforation</option><option>Colour</option></select></label><label>Target (years)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="—"></label></div>
+<label>05 · Site conditions<select id=env><option>Unknown</option><option>General / non-aggressive</option><option>Coastal or salt exposure</option><option>Industrial pollution or chemicals</option></select></label>
+<button id=quick aria-controls=output aria-expanded=false onclick="toggleResult()"></button><div class=box style="margin-top:0"><small>Ask the customer</small><p id=ask></p></div></article>
+<article aria-live=polite id=output></article></div>
+</div>
+<div id=durabilitas hidden><h2>Durability</h2><section>
+<h3>BlueScope warranty by product</h3><p>Corrosion perforation means rust has created a hole through the steel. Colour warranties cover painted products. Service life can be much longer depending on location, installation and care.</p>
+<div class=row style="margin-top:20px"><label>Warranty type<select id=coverage><option>Corrosion perforation</option><option>Colour</option></select></label><label>Target (years)<input id=goal type=number min=1 max=99 placeholder="All"></label></div>
+<div id=limits aria-live=polite></div><p>Check the terms and project eligibility before confirming coverage.</p></section></div>
+<div id=alur hidden><h2>Customer service workflow</h2>
+<section id=sop><div class=row><small>Steel Solutions · SOP v1.0 · Updated workflow</small><select aria-label="Customer enquiry" id=channel></select></div><div id=route></div>
+<details><summary>Contact rules, working hours & escalation</summary><p>Monday–Friday, Jakarta time • CS 09:00–18:00 • Internal teams 08:00–17:00. A lead referred at 16:00 must be contacted by 09:00 the next business day.</p><p>Once CS refers a lead, internal staff may contact the customer by phone, WhatsApp or email. CS may share the internal contact details. If contacted directly, respond and notify CS. Return unrelated questions to CS.</p><p>Do not exchange contact details between customers and external partners. Roll formers, RF sales, logistics and installers communicate through CS. Direct customers back to CS if they contact a partner.</p><p class=gold>Pending approval • After two working hours without a response, contact the backup. Escalate unresolved cases to Customer Experience at close of business. The technical backup is unassigned. Sales and BD routing and Sales backup arrangements are pending approval.</p></details></section>
+</div><div id=contact hidden><h2>Contact Person</h2>
+<section id=contacts>
+<div class=grid><div class=box><small class=green>Internal · Direct contact</small><h3>CS → Technical Marketing or Sales/BD</h3><p>After CS refers the request, the assigned person may contact the customer by phone, WhatsApp or email. CS may share internal contact details. Make initial contact within two working hours.</p><p>If contacted directly, respond and notify CS for logging in Barantum CRM System. Return unrelated topics to CS. Report outcomes and follow-up to CS on the same business day.</p></div>
+
+<div class=box><small class=gold>External · Via CS only</small><h3>Customer ↔ CS ↔ Partner</h3><p>Roll formers, RF sales, logistics and installation partners report only to CS. CS responds to customers and logs each update in Barantum CRM System.</p><p>Do not share customer and partner contact details with each other. Partners must redirect direct enquiries to CS without answering them.</p></div></div>
+<div class=row><div><small>SOP · Table 5</small><h3>Primary and backup contacts</h3></div><input id=search type=search aria-label="Search contacts" placeholder="Search name or role…"></div>
+<table><thead><tr><th>Role</th><th>Primary</th><th>Backup</th></tr></thead><tbody id=people></tbody></table><p hidden id=empty>No match. Try a different name or role.</p>
+<p>CS owns each lead through closure. Log all information, communications, decisions and status changes in Barantum CRM System.</p></section>
+</div><div id=produk hidden><div class=rail><a class=brand href="#p0"><img src="zacs.png" alt="BlueScope Zacs">5 variants</a><a class=brand href="#p5"><img src="Colorbond.svg" alt="COLORBOND">Matt & colours</a><a class=brand href="#kirana"><img src="Kirana.svg" alt="KIRANA">14 colours</a><a class=brand href="#p8"><img src="Zincalume.svg" alt="ZINCALUME">Metallic</a></div><h2>Product comparison</h2><p>BlueScope warranty periods cover corrosion perforation and colour retention where applicable. Actual product life can be much longer.</p><button class=palbtn onclick="showColors(0)">Browse all colour palettes</button><div id=cards></div>
+<section id=kirana><small>KIRANA® brochure · 6 July 2026</small><h2>KIRANA® for business premises and interiors</h2><div class=grid id=apps></div>
+<details><summary>Composition, dimensions and authenticity</summary><p>The alloy contains 55% aluminium, 43.5% zinc and 1.5% silicon. AZ100 coating is approximately 27 microns thick. Both G300 and G550 support roll forming. G300 is better for bending.</p><p>Thicknesses in mm • 0.30 / 0.35 / 0.40 / 0.45 / 0.60 / 0.70. Width 914–1,219 mm. Other sizes on request. Check the KIRANA® and NS BlueScope Indonesia markings on the back edge of the coil and the SNI 8305:2019 mark.</p></details>
+<details><summary>14 Indonesian colours</summary><p>Hitam Riam, Coklat Naha, Merah Martapura, Merah Memberamo, Hijau Lematang, Hijau Haruan, Biru Bogowonto, Biru Belawan, Abu Asahan, Perak Wamena, Abu Angkola, Coklat Konoweha, Putih Patanu and Putih Ampana. Approve colours with physical samples.</p></details></section>
+<footer>NS BlueScope Indonesia · Initial guidance based on the five Zacs brochures, KIRANA®, ZINCALUME®, COLORBOND® and COLORBOND® Matt. Coverage depends on project eligibility and terms. Check via warranty simulation, pre-warranty application and registration.</footer></div></main>
+<script>
+const $=id=>document.getElementById(id),icons=['M3 10L12 3L21 10V21H3Z M9 21V13H15V21','M3 21V10L10 6V11L17 7V3H21V21Z M6 16H9M12 16H15','M4 21V3H16V21M16 10H21V21H2M8 7H12M8 11H12M8 15H12','M2 16H22M6 21V4M18 21V4M2 14L6 5Q12 22 18 5L22 14','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 11L11 14L16 9','M3 4H21V17H10L4 21V17H3Z M7 9H17M7 13H13','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17']
+const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
+$('logo').innerHTML=icon(6)
+icons.push('M4 21V18Q4 13 12 13Q20 13 20 18V21ZM16 6A4 4 0 1 1 8 6A4 4 0 1 1 16 6');
+const panels=['home','durabilitas','alur','contact','produk']
+$('menu').innerHTML=['Home','Durability','CS flow','Contact Person','Products'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+icon([0,4,5,7,6][i])+x+'</a>').join('')
+const links=document.querySelectorAll('#menu a')
+function openPanel(index){
+ active=index
+ panels.forEach((id,n)=>{
+  $(id).hidden=n!==index
+  links[n].className=n===index?'on':''
+  links[n].setAttribute('aria-current',n===index?'page':'false')
+ })
+ window.scrollTo({top:0,behavior:'instant'})
+}
+links.forEach((link,i)=>link.onclick=event=>{
+ event.preventDefault()
+ openPanel(i)
+})
+function tick(){$('clock').textContent=new Date().toLocaleString('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB'}tick();setInterval(tick,1000)
+icons.push('M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12','M12 2Q5 11 5 15A7 7 0 0 0 19 15Q19 11 12 2M8 15Q8 18 12 19','M3 4H17V10H3ZM17 7H21V13H11V21H8V13H11','M3 20L20 3Q24 20 3 20ZM3 20L14 12','M2 20L12 4L22 20H2L8 12L12 20L16 12','M4 3H20V21H4ZM12 3V21M4 11H20','M4 6H20V21H4ZM8 3H16V8H8ZM8 14L11 17L17 11','M3 12H21M14 5L21 12L14 19')
+icons.splice(7,1);
+const feature=(n,t,d)=>'<div class="feature">'+(n===-1?'<img src="cool.png" alt="Cool">':icon(n))+'<span><b>'+t+'</b>'+d+'</span></div>'
+function tech(i){
+let painted=feature(9,'Clean Technology','Helps resist dirt buildup.')+feature(7,'Thermatech®','Reflects sunlight to reduce heat absorption.')
+return [feature(-1,'Cool Technology','In tests, roof surface temperatures were up to 6°C lower than standard metal roofing.'),
+feature(10,'Natural texture','Textured finish with AZ100 protection.'),
+feature(9,'Colour coating','A versatile minimalist palette.'),
+feature(4,'Corrosion protection','Unpainted metallic finish.'),
+feature(11,'Roof framing','Confirm roof spans and loads.')+feature(12,'Wall framing','Confirm height and stud spacing.'),
+painted+feature(6,'Matt','Reduces glare.'),
+painted+feature(9,'Super Polyester','Paint system for colour stability.'),
+feature(6,'AZ100','100 g/m² total metallic coating across both sides.')+feature(9,'Low gloss','Reduces indoor glare.'),
+feature(4,'Zn/Al technology','55% aluminium, 43.5% zinc and 1.5% silicon. Aluminium creates a barrier and zinc protects exposed steel at scratches.')+feature(6,'Corrosion perforation','Up to 20 years subject to terms. Verify the location and variant with the technical team.')][i]}
+const data=[
+['Cool','Cool technology helps reduce roof surface temperatures.',10,5],
+['Natural','Nature-inspired textured prepainted steel with AZ100 protection.',10,3],
+['Minimalist','Elegant colours and textures for contemporary homes with clean lines.',10,5],
+['Bare','Bright silver finish for metallic roofs and walls.',10,0],
+['Truss','Precision steel for building frames. Confirm structural loads and design.',10,0],
+['COLORBOND® Matt','A matt finish reduces glare on roofs and façades.',30,12],
+['COLORBOND®','Thermatech® helps reflect sunlight. Clean Technology helps resist dirt buildup.',30,12],
+['KIRANA®','AZ100 prepainted steel in 14 Indonesian colours for interiors, warehouses, industrial facilities and small businesses.',10,5],
+['ZINCALUME®','Unpainted metallic steel. ZINCALUME® uses AZ150 (150 g/m²) and ZINCALUME® Ultra AZ200 (200 g/m²). Check the brand and SNI 4096:2019 markings.',20,0]]
+const shades={
+0:['Biru Bromo Cool|Hijau Borneo Cool|Merah Merapi Cool|Merah Carita Cool','3475bc 1d4323 851a1d 671b19'],
+1:['Hijau Rasamala|Coklat Amara|Merah Gaharu|Hitam Rokan','516348 382820 9d3e39 454546'],
+2:['Wampu Black|Natural Brown|Nuvo Blue|Shutter Grey|Asian White|Peanut Butter|BangChak Green','262727 472116 293676 808182 eeece3 cfb685 4ca393','BangChak Green can vary between production batches.'],
+5:['Granite|Monument|Winter|Dune|Iron','373a40 292e2a eef4f4 b8afa4 666c6f'],
+6:['Off-White|Gull Grey|Armour Grey|Angsana Stone|Tobac Brown|Mist Green|Caulfield Green|Sonata Blue|Heritage Red|Cape Charcoal|Mintsea Green|Pine Green|Beach Blue|Lazurite Blue|Night Sky|Kiama Blow|Imperial Orange|Fall Red|Tindal Grey|Bright Silver|Coopper Penny|Sky Gold','f4f4e8 c7cab8 919a93 aea28e 442e26 7fa287 356a50 518cbd 77181a 272826 65ab8d 285c30 34687c 4a60b1 171615 4b91b9 ef3922 a3341f c9c8c6 cbcbc8 c06f27 d99e15','Confirm availability of non-standard colours and XMA or XPD variants before offering them.'],
+7:['Hitam Riam|Coklat Naha|Merah Martapura|Merah Memberamo|Hijau Lematang|Hijau Haruan|Biru Bogowonto|Biru Belawan|Abu Asahan|Perak Wamena|Abu Angkola|Coklat Konoweha|Putih Patanu|Putih Ampana','23282b 403b36 781f19 a2231d 193c28 015d52 005498 0e6aba 9ca4aa bdc3c4 b9b9ab d9d6b5 f5f7e8 f4f4f4']}
+function palbutton(i){if(!shades[i])return '';let c=shades[i][1].split(' ');return '<button class=palbtn onclick="showColors('+i+')"><span>'+c.slice(0,5).map(v=>'<u style="background:#'+v+'"></u>').join('')+'</span>View '+c.length+' colours</button>'}
+function highlightColor(i,n){
+$('sample').style.backgroundColor='#'+shades[i][1].split(' ')[n]
+$('chosen').textContent=shades[i][0].split('|')[n]
+Array.from($('chips').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(n===j)))}
+function showColors(i){
+$('pickbrand').innerHTML=Object.keys(shades).map(n=>'<option value="'+n+'" '+(+n===i?'selected':'')+'>'+name(+n)+'</option>').join('')
+let [names,codes,info]=shades[i]
+$('chips').innerHTML=names.split('|').map((t,j)=>{
+let tag=i===2&&j>=5||i===6&&j>=10?'Non-standard':''
+if(i===6&&[12,13,16].includes(j))tag+=' · XMA'
+if(i===6&&[15,18,20,21].includes(j))tag+=' · XPD'
+return '<button onclick="highlightColor('+i+','+j+')"><span style="background:#'+codes.split(' ')[j]+'"></span>'+t+'<code>'+tag+'</code></button>'}).join('')
+$('colornote').textContent=info||''
+$('book').open=false;$('scan').innerHTML='<img alt="Brochure palette '+name(i)+'" src="p'+i+'.png">'
+highlightColor(i,0);if(!$('palette').open)$('palette').showModal();$('palette').scrollTop=0}
+const name=i=>(i<5?'BlueScope Zacs® ':'')+data[i][0],dur=v=>v===null?'Technical review':v?v+' years':'N/A'
+function compareLimits(){
+ const k=$('coverage').selectedIndex+2,y=Number($('goal').value)
+ $('limits').innerHTML=!$('goal').validity.valid?'Enter a whole number from 1 to 99.':data.map((row,i)=>{
+ const years=row[k],ok=years&&years>=y
+ return '<div class=row><b>'+name(i)+'</b><code class="'+(ok?'green':'gold')+'">'+(years?'Up to '+dur(years):dur(years))+'</code></div><div class=line><div style="width:'+100*years/(k===2?30:12)+'%;'+(ok?'':'background:#b58038')+'"></div></div>'+(years&&!ok?'<small class=gold>Below target</small>':'')
+ }).join('')
+}
+$('coverage').onchange=$('goal').oninput=compareLimits
+compareLimits()
+$('cards').innerHTML=data.map((d,i)=>'<div id=p'+i+'><h3>'+name(i)+'</h3><p>'+d[1]+'</p>'+tech(i)+palbutton(i)+'<hr style="border:1px solid #1c3049"><code>'+('Corrosion perforation')+' · '+dur(d[2])+'<br>Colour · '+dur(d[3])+'</code></div>').join('')
+let s=0,active=0
+function options(id,list){$(id).innerHTML=list.map(x=>'<option>'+x+'</option>').join('')}
+function building(key){
+ const windows=(x,y,n,m)=>Array.from({length:n*m},(_,j)=>'<rect x="'+(x+j%n*9)+'" y="'+(y+Math.floor(j/n)*9)+'" width="6" height="6" fill="'+(j%4?'#285e89':'#ffda84')+'"/>').join('')
+ const house='<path fill="#fff1d2" d="M18 64V35L39 16L60 35V64Z"/><path fill="#b8d9e8" d="M60 35H83V64H60Z"/><path fill="#ec7155" d="M10 37L38 10H67L91 37H58L38 19L18 37Z"/><path fill="#994047" d="M10 37L38 10L65 37H56L38 20L19 37Z"/><path fill="#215783" d="M26 43H38V64H26ZM43 43H54V54H43ZM65 43H78V54H65Z"/>'
+ const shed='<path fill="#e0edfc" d="M10 64V31L40 14L70 31V64Z"/><path fill="#91b8d4" d="M70 31H91V64H70Z"/><path fill="#2297c8" d="M4 32L40 10H64L97 32H67L40 17L14 32Z"/><path fill="#25496e" d="M23 64V37H56V64"/><path stroke="#86a9c8" stroke-width="3" d="M25 42H54M25 48H54M25 54H54"/>'
+ const shop='<path fill="#ffe3ad" d="M13 64V20H87V64Z"/><path fill="#285078" d="M19 43H53V59H19ZM61 43H79V64H61Z"/><path fill="#fd8757" d="M12 19H88L96 37H4Z"/><path fill="#fff5dc" d="M22 19H31L27 37H15ZM44 19H56V37H44ZM68 19H78L85 37H73Z"/>'
+ const art={
+ home:house,estate:'<g transform="translate(0 10) scale(.67)">'+house+'</g><g transform="translate(32 17) scale(.74)">'+house+'</g>',
+ factory:'<path fill="#a8bdd2" d="M68 52L71 7H80L83 52Z"/><path stroke="#ff8654" stroke-width="5" d="M70 12H81M70 21H81"/><path fill="#b5e6f1" d="M8 64V36L35 20V36L62 20V36L89 20V64Z"/><path fill="#438eba" d="M8 36L35 20V36ZM35 36L62 20V36ZM62 36L89 20V36Z"/>'+windows(14,42,5,2)+'<path fill="#264970" d="M65 43H83V64H65Z"/>',
+ shed,service:shed+'<circle cx="73" cy="49" r="15" fill="#ffab44"/><path stroke="#163b64" stroke-width="5" d="M73 40V58M64 49H82"/>',
+ farm:'<rect x="63" y="13" width="21" height="49" rx="10" fill="#badbec"/><g transform="translate(0 10) scale(.84)">'+shed+'</g><path fill="#76d77f" d="M0 69Q48 48 100 64V73H0Z"/>',
+ office:'<path fill="#b5e2f7" d="M15 63V17L55 4V63Z"/><path fill="#4999c1" d="M55 4L74 15V63H55Z"/>'+windows(22,21,3,4)+'<g transform="translate(45 33) scale(.5)">'+shop+'</g>',
+ mall:'<path fill="#9cddf4" d="M8 64V13H92V64Z"/>'+windows(17,19,8,2)+'<g transform="translate(0 20) scale(1 .7)">'+shop+'</g>',shop,
+ station:'<path stroke="#aed7e5" stroke-width="5" d="M14 29V65M85 29V65"/><path fill="#20bbd6" d="M2 30Q50 -16 98 30Z"/><rect x="27" y="23" width="46" height="38" rx="10" fill="#f3f8ff"/><path fill="#254669" d="M32 30H68V44H32ZM34 61H42L37 69H26ZM58 61H66L74 69H63Z"/><path stroke="#fc7144" stroke-width="5" d="M32 52H41M59 52H68"/>',
+ public:'<path fill="#7dc8ee" d="M4 26L50 4L96 26Z"/><path stroke="#eff8ff" stroke-width="9" d="M20 28V60M40 28V60M60 28V60M80 28V60M9 62H91"/>'}
+ return '<svg class="building" viewBox="0 0 100 74" aria-hidden="true"><ellipse cx="50" cy="64" rx="48" ry="6" fill="#326483"/>'+art[key]+'</svg>'
+}
+function updateBuilding(){
+ const keys=[['home','estate'],['factory','shed','service','farm'],['office','mall','shed','shop'],['station','public']]
+ $('useArt').innerHTML=building(keys[s][$('use').selectedIndex])
+}
+function segment(i){s=i;$('segments').innerHTML=['Residential','Industrial','Commercial','Infrastructure'].map((x,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="segment('+j+')">'+building(['estate','factory','office','station'][j])+x+'</button>').join('')
+options('use',[['House','Housing development'],['Factory','Warehouse','Industrial support facilities','Farming / plantations / livestock'],['Retail / offices','Shopping centre','Warehouse','Small business / SME'],['Station / terminal','Public facility']][i])
+options('need',i?['Coloured roof / façade','Matt finish','Unpainted metal','Roof framing','Wall framing','Interior / partition']:['Cooler roof','Natural texture','Minimalist design','Silver roof / wall','Roof framing','Wall framing','Matt finish','Interior / partition','Metallic ZINCALUME®']);render()}
+function decide(base,w,k,y){
+if(base===4||base===7||base===8)return base
+if(w&&base===6&&(!y||y<=(k?5:10)))return 7
+if(base===5)return 5
+if(y>10||k&&y>data[base][3])return 6
+if(!k&&y===10&&base===6)return 2
+
+return base}
+function toggleResult(){
+ const show=$('quick').getAttribute('aria-expanded')==='false'
+ $('quick').setAttribute('aria-expanded',String(show))
+ if(show)$('output').scrollIntoView({block:'start'})
+}
+function render(){
+updateBuilding()
+$('quick').textContent='Check target years'
+let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],k=$('kind').selectedIndex,y=Number($('years').value),w=/Warehouse|support|Farming|Small business/.test($('use').value),e=$('env').selectedIndex
+if(!$('years').validity.valid){$('output').textContent='Enter a whole number from 1 to 99.';return}
+let i=decide(base,w,k,y),d=data[i],limit=d[k+2],bad=limit===0||limit&&y>limit,topic=$('kind').value.toLowerCase(),status=bad?'Target not met':!limit?'Coverage unverified':!y?'Target not set':e>1?'Site review needed':'Within warranty limits',alt=i!==base&&i!==7?'Initial choice for this application is '+name(base)+'. Confirm any change in finish or application before switching products. ':'',note=bad?'Do not promise this duration. For coloured finishes, consider COLORBOND® within its limits of 30 years for corrosion perforation or 12 years for colour. ':i===8?'The 20-year limit covers corrosion perforation subject to project eligibility. ':i===7?'The KIRANA® brochure lists up to 10 years for corrosion perforation and 5 years for colour. ':y>10?'COLORBOND® and COLORBOND® Matt offer up to 30 years for corrosion perforation and 12 years for colour. ':i<5?'Check Zacs eligibility for this project. ':'Check product terms. '
+if(e>1||s||i===4||i===7||i===8||!limit||bad)note+='Refer to Technical Marketing to verify the application and location.'
+else note+='Confirm approval of the site and specifications before quoting a final duration.'
+$('ask').textContent=e>1?'How close is the building to the coast or chemical sources? May we review the project specifications?':i===4?'For '+$('need').value.toLowerCase()+', are drawings and load calculations available?':'Where is the project and how far is it from the coast? Do you need corrosion or colour coverage?'
+if(document.getElementById("channel").selectedIndex<2){$("channel").selectedIndex=(e>1||s||i===4||i===7||i===8||!limit||bad||i===5)?1:0;route()}
+topic=k?"colour retention":"corrosion perforation";let angle=Math.PI*Math.min(y/30,1)
+$('quick').innerHTML='<b>'+name(i)+'</b><span class="gold">'+status+'</span><span>View details and CS reply</span>'
+$('output').innerHTML=`<small>Initial recommendation · ${$('use').value}</small><div class=row style="margin:20px 0"><svg class=gauge viewBox="0 0 210 129"><path d="M15 102A90 90 0 0 1 195 102" stroke="#233958" stroke-width="14" fill="none"/>${['#1adab3','#f7b64d','#20ceff'].map((c,j)=>'<path d="M15 102A90 90 0 0 1 195 102" pathLength="300" stroke="'+c+'" stroke-width="14" fill="none" stroke-dasharray="98 300" stroke-dashoffset="-'+j*100+'"/>').join('')}<path d="M105 102L${105-76*Math.cos(angle)} ${102-76*Math.sin(angle)}" stroke="white" stroke-width="3"/><circle cx="105" cy="102" r="6" fill="white"/><g fill="#a3b5d1" font-size="13"><text x="8" y="124">0</text><text x="180" y="124">30+</text></g></svg><div style="flex:1"><small>Target ${topic}</small><h3 class="hero green">${y?y+' years':'Not set'}</h3><h3>${name(i)}</h3></div></div>
+<div class=box><small>Product benefits</small>${i===4?feature($('need').value==='Roof framing'?11:12,$('need').value,d[1]):'<p>'+d[1]+'</p>'+tech(i)}</div>
+${palbutton(i)}<div class=stats>${['Corrosion perforation','Colour'].map((x,j)=>'<div class=box><small>'+x+' · Max.</small><b class="'+(k===j?'green':'')+'">'+dur(d[j+2])+'</b></div>').join('')}</div>
+<p class=warranty><b>BlueScope warranty and service life</b><br>These figures are the maximum BlueScope warranty periods for corrosion perforation (rust through the steel) and colour retention where applicable. Actual service life can be much longer depending on the environment, installation and maintenance. Terms apply.</p>
+<div class=box><small class=gold>${status}</small>${limit&&y?'<div class=line><div style="width:'+Math.min(100,y/limit*100)+'%"></div></div><code>Target '+y+' / maximum '+limit+' years</code>':''}<p>${alt+note}</p></div>
+<div class=box><div class=row><small>Suggested reply</small><button id=copy onclick="salin()">Copy</button></div><p id=reply>Thank you for your enquiry. ${bad?'We need to check other options for that target.':'We can consider '+name(i)+'. '}${limit?name(i)+' has a BlueScope warranty for '+topic+' of up to '+limit+' years, subject to project eligibility and terms. ':'This variant has no colour warranty. '}Actual service life can be much longer than the warranty period. We will check the BlueScope terms for ${topic} for your site. ${$('ask').textContent}</p></div>`}
+async function salin(){try{await navigator.clipboard.writeText($('reply').textContent);$('copy').textContent='Copied'}catch{window.getSelection().selectAllChildren($('reply'));$('copy').textContent='Copy manually'}}
+$('apps').innerHTML=feature(12,'Interior','Doors, partitions, ceilings and walls with a low-gloss finish.')+feature(1,'Warehousing and industry','Warehouses, garages, security posts and equipment rooms.')+feature(10,'Agriculture, plantations and livestock','Feed storage, livestock housing and partitions. Consult the technical team about environmental exposure.')+feature(2,'Small businesses','Shopfronts, garage doors, awnings and workspaces in brand colours.')
+const directory=[
+[5,'Customer Service','Masha','Dede'],
+[6,'Technical Marketing','Jaka Prakasha','Unassigned'],
+[1,'Business Development','Ronald Siahaan','Domi, Tedjo, Krisna'],
+[13,'Sales','Arief, Helen','Cover each other<span class=tag>Pending approval</span>'],
+[11,'RF coordination','Sarsa Surya Rizkita','Not listed'],
+[14,'Logistics (Shipper)','Ryan Wiranto','Not listed'],
+[0,'Installation (Tukang.com)','Dhini','Dhira']]
+function findPic(q){
+const hits=directory.filter(d=>d.slice(1).join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+$('people').innerHTML=hits.map(([n,f,a,b])=>'<tr><td>'+icon(n)+f+'</td><td data-col="Primary">'+a+'</td><td data-col="Backup">'+b+'</td></tr>').join('')
+$('empty').hidden=hits.length>0}
+findPic('');$('search').oninput=e=>findPic(e.target.value)
+const topics=[
+['General information','CS → Customer','Use the website, FAQ or product guide for brochures, colours, thicknesses, listed warranties, prices, promotions, payment, shipping, orders, invoices, tracking and available delivery estimates.'],
+['Technical / special specifications','CS → Technical Marketing → Customer','For coastal sites, material estimates, project data, certificates or warranty checks. Contact the customer directly within two working hours.'],
+['Pricing / negotiation','CS → Sales → Customer','Volume prices, negotiations, quotations, payment terms and purchases. Sales contacts the customer within two working hours.'],
+['Projects / partnerships','CS → Business Development → Customer','Projects, developers, contractors and new partnerships. BD contacts the customer within two working hours.'],
+['Delivery / operations','CS ↔ Partner → back to CS → Customer','CS checks stock and lead times with the roll former, delivery or address changes with logistics and installation with Tukang.com. Provide a same-day update even if unresolved (pending approval).'],
+['Mixed enquiries','CS → multiple teams → CS','Keep one lead record. Route technical topics to Technical Marketing and commercial topics to Sales/BD for direct contact within two working hours. Operations stay with CS.'],
+['Complaints / warranty claims','CS → Playbook 4.2','Damage, wrong items, shortages, delays and warranty claims follow the separate complaints procedure. CS handles all communication.']]
+options('channel',topics.map(t=>t[0]))
+function flow(j){
+let owner=['CS','Technical Marketing','Sales','Business Development','CS and partners','CS and relevant teams','CS'][j]
+let steps=[[5,'CS response','Max. 3 minutes'],[13,'Barantum CRM System','Log all details'],[6,owner,['Check FAQ','Technical review','Pricing and terms','New project','Check operations','Split topics','Playbook 4.2'][j]],[14,j===4?'CS updates customer':j===6?'CS handles claim':j?'Contact customer':'Answer directly',['General information','2 working hours','2 working hours','2 working hours','Via CS','Internal 2 working hours','Follow procedure'][j]],[4,'CS confirmation','Update CRM status']]
+if([1,2,3,5].includes(j))steps[3]=[14,'Contact within 2 working hours','Report to CS the same business day'];return '<div class="flow">'+steps.map(([n,t,d])=>'<div>'+icon(n)+'<b>'+t+'</b><span>'+d+'</span></div>').join('')+'</div>'}
+function route(){if($('channel').parentElement.className==='custom')$('channel').nextElementSibling.textContent=$('channel').selectedOptions[0].textContent;let j=$('channel').selectedIndex,t=topics[j];$('route').innerHTML=flow(j)+'<div class=box><h3 class=green>'+t[1]+'</h3><p>'+t[2]+'</p></div>'+
+'<ol><li>Respond within <em>3 minutes</em>. Greet the customer and ask what they need.</li><li>Log all details in <em>Barantum CRM System</em> before referral. Include name, company, contact details, location, requirements and order number if applicable.</li><li>'+
+(j===6?'Follow Playbook 4.2. CS keeps in touch with the customer and logs each claim update.':'Once the request is clear, respond or brief the assigned person. Tell the customer who will contact them.')+
+'</li><li>CS retains ownership. Technical Marketing and Sales/BD must report outcomes and next steps to CS when involved <em>on the same business day</em>.</li><li>Log every conversation, assignment, contact report and status change in Barantum CRM System. Confirm the request is resolved before closing the lead.</li></ol>'}
+$('channel').onchange=route;route();segment(0);for(let id of ['use','need','kind','env','years'])$(id).oninput=render
+const fields=['use','need','kind','env','years','coverage','goal','channel','search']
+function language(code){
+ if(code===document.documentElement.lang)return
+ const state={s,active,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
+ try{sessionStorage.setItem('nsbi-state',JSON.stringify(state));localStorage.setItem('nsbi-lang',code)}catch{}
+ location.replace(code==='en'?'en.html':'index.html')
+}
+try{
+ const stored=sessionStorage.getItem('nsbi-state')
+ if(stored){
+  sessionStorage.removeItem('nsbi-state')
+  const state=JSON.parse(stored)
+  segment(state.s);$('quick').setAttribute('aria-expanded',state.expanded)
+  fields.forEach((id,i)=>{const el=$(id);el[el.tagName==='SELECT'?'selectedIndex':'value']=state.values[i]})
+  render();$('channel').selectedIndex=state.values[7];route();compareLimits();findPic($('search').value);openPanel(state.active)
+ }else if(document.documentElement.lang==='id'&&localStorage.getItem('nsbi-lang')==='en')location.replace('en.html')
+}catch{}
+for(const id of ['use','need','kind','env','coverage','channel']){
+ const el=$(id),wrap=document.createElement('span'),display=document.createElement('span')
+ wrap.className='custom';display.setAttribute('aria-hidden','true')
+ el.before(wrap);wrap.append(el,display)
+ const update=()=>{display.textContent=el.selectedOptions[0]?.textContent||''}
+ el.addEventListener('input',update);el.addEventListener('change',update)
+ new MutationObserver(update).observe(el,{childList:true});update()
+ if(id==='channel')document.addEventListener('input',update)
+}
+</script></html>
