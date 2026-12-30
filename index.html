@@ -195,7 +195,7 @@ header{padding-block:3px}
 <h3 style="margin-top:18px"><em>01</em> &nbsp; Jenis bangunan</h3><div id=segments class=choices></div>
 <label>02 · Fungsi bangunan<select id=use></select></label>
 <label>03 · Aplikasi dan prioritas<select id=need></select></label>
-<div class=row><label>04 · Durabilitas<select id=kind><option>Perforasi korosi</option><option>Warna</option></select></label><label>Target (tahun)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="—"></label></div>
+<fieldset id="guarantees"><legend>04 · Durabilitas (garansi)</legend><p>Centang satu atau kedua garansi, lalu tentukan target masing-masing.</p></fieldset>
 <label>05 · Lingkungan proyek<select id=env><option>Belum diketahui</option><option>Umum / nonagresif</option><option>Pesisir atau paparan garam</option><option>Polusi industri atau bahan kimia</option></select></label>
 <div id=profiles></div><button id=quick aria-controls=output aria-expanded=false onclick="toggleResult()"></button><div class=box style="margin-top:0"><small>Pertanyaan CS</small><p id=ask></p></div></article>
 <article aria-live=polite id=output></article></div>
@@ -224,7 +224,7 @@ header{padding-block:3px}
 <details><summary>Komposisi, dimensi dan keaslian produk</summary><p>Lapisan logam terdiri dari 55% aluminium, 43,5% seng dan 1,5% silikon. Substrat AZ100 dengan ketebalan lapisan sekitar 27 mikron. Kelas baja G300 dan G550 mendukung roll forming. G300 lebih sesuai untuk proses tekuk.</p><p>Ketebalan 0,30 / 0,35 / 0,40 / 0,45 / 0,60 / 0,70 mm. Lebar 914–1.219 mm. Ukuran lain sesuai permintaan. Cek cetakan KIRANA® dan NS BlueScope Indonesia di tepi belakang coil serta penanda SNI 8305:2019.</p></details>
 <details><summary>14 warna Nusantara</summary><p>Hitam Riam, Coklat Naha, Merah Martapura, Merah Memberamo, Hijau Lematang, Hijau Haruan, Biru Bogowonto, Biru Belawan, Abu Asahan, Perak Wamena, Abu Angkola, Coklat Konoweha, Putih Patanu dan Putih Ampana. Gunakan sampel fisik untuk persetujuan warna.</p></details></section>
 <footer><time id=clock></time>NS BlueScope Indonesia · Panduan awal berdasarkan lima brosur Zacs, KIRANA®, ZINCALUME®, COLORBOND® dan COLORBOND® Matt. Semua durasi tunduk pada syarat dan kelayakan proyek. Verifikasi melalui simulasi garansi, permohonan pra-garansi dan registrasi.</footer></div><div id=estimate hidden></div><div id=visualizer hidden></div></main>
-<script src="assets/selector.js"></script>
+<script src="assets/warranty.js"></script><script src="assets/selector.js"></script>
 <script>
 const $=id=>document.getElementById(id),icons=['M3 10L12 3L21 10V21H3Z M9 21V13H15V21','M3 21V10L10 6V11L17 7V3H21V21Z M6 16H9M12 16H15','M4 21V3H16V21M16 10H21V21H2M8 7H12M8 11H12M8 15H12','M2 16H22M6 21V4M18 21V4M2 14L6 5Q12 22 18 5L22 14','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 11L11 14L16 9','M3 4H21V17H10L4 21V17H3Z M7 9H17M7 13H13','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17']
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
@@ -335,14 +335,6 @@ function options(id,list){$(id).innerHTML=list.map(x=>'<option>'+x+'</option>').
 function segment(i){s=i;$('segments').innerHTML=sectorNames.map((x,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="if(s!=='+j+')segment('+j+')">'+sectorArt(j)+x+'</button>').join('')
 options('use',[['Rumah tinggal','Perumahan'],['Pabrik','Gudang','Fasilitas pendukung industri','Pertanian / perkebunan / peternakan'],['Ruko / perkantoran','Pusat belanja','Gudang','Usaha kecil dan menengah'],['Stasiun / terminal','Fasilitas publik']][i])
 options('need',i?['Atap / fasad berwarna','Permukaan doff','Metalik tanpa cat','Rangka atap','Rangka dinding','Interior / partisi']:['Atap lebih sejuk','Tekstur alami','Gaya minimalis','Atap / dinding perak','Rangka atap','Rangka dinding','Permukaan doff','Interior / partisi','Metalik ZINCALUME®']);render()}
-function decide(base,w,k,y){
-if(base===4||base===7||base===8)return base
-if(w&&base===6&&(!y||y<=(k?5:10)))return 7
-if(base===5)return 5
-if(y>10||k&&y>data[base][3])return 6
-if(!k&&y===10&&base===6)return 2
-
-return base}
 function toggleResult(){
  const show=$('quick').getAttribute('aria-expanded')==='false'
  $('quick').setAttribute('aria-expanded',String(show))
@@ -352,22 +344,28 @@ function render(){
 $('profiles').textContent=""
 picker(s)
 $('quick').textContent='Periksa target tahun'
-let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],k=$('kind').selectedIndex,y=Number($('years').value),w=/Gudang|pendukung|Pertanian|Usaha kecil/.test($('use').value),e=$('env').selectedIndex
-if(!$('years').validity.valid){$('output').textContent='Masukkan jumlah tahun bulat antara 1 dan 99.';return}
-let i=decide(base,w,k,y),d=data[i],limit=d[k+2],bad=limit===0||limit&&y>limit,topic=$('kind').value.toLowerCase(),status=bad?'Target belum terpenuhi':!limit?'Durasi belum terverifikasi':!y?'Target belum ditentukan':e>1?'Perlu kajian lokasi':'Dalam batas brosur',alt=i!==base&&i!==7?'Pilihan awal untuk kebutuhan ini adalah '+name(base)+'. Konfirmasikan perubahan tampilan atau aplikasi sebelum mengganti produk. ':'',note=bad?'Jangan menjanjikan durasi ini. Untuk aplikasi berwarna, pertimbangkan COLORBOND® jika target sesuai dengan batas 30 tahun untuk perforasi korosi atau 12 tahun untuk warna. ':i===8?'Batas 20 tahun berlaku untuk perforasi akibat korosi sesuai syarat proyek. ':i===7?'Brosur KIRANA® mencantumkan perforasi akibat korosi hingga 10 tahun dan ketahanan warna hingga 5 tahun.  ':y>10?'COLORBOND® dan COLORBOND® Matt memiliki garansi perforasi korosi hingga 30 tahun dan garansi warna hingga 12 tahun. ':i<5?'Cek kelayakan varian Zacs untuk proyek ini. ':'Cek syarat spesifik produk. '
-window.profileContext={s,base,i,k,y,e,bad};window.drawProfiles?.()
-if(e>1||s||i===4||i===7||i===8||!limit||bad)note+='Teruskan ke Technical Marketing untuk verifikasi aplikasi dan lokasi.'
-else note+='Pastikan lokasi dan spesifikasi disetujui sebelum menyebut durasi final.'
-$('ask').textContent=e>1?'Seberapa dekat bangunan dengan pantai atau sumber bahan kimia? Bisakah kami memeriksa spesifikasi proyeknya?':i===4?'Untuk '+$('need').value.toLowerCase()+', apakah tersedia gambar dan perhitungan beban?':'Di mana lokasi proyek dan berapa jaraknya dari pantai? Apakah target garansi mencakup korosi atau perubahan warna?'
-if(document.getElementById("channel").selectedIndex<2){$("channel").selectedIndex=(e>1||s||i===4||i===7||i===8||!limit||bad||i===5)?1:0;route()}
-topic=k?"ketahanan warna":"perforasi akibat korosi";let angle=Math.PI*Math.min(y/30,1)
+let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],targets=warranty.read(),w=/Gudang|pendukung|Pertanian|Usaha kecil/.test($('use').value),e=$('env').selectedIndex
+if(!targets.every(t=>Number.isInteger(t.years)&&t.years>=1&&t.years<=99)){
+ const error="Isi target setiap garansi yang dicentang dengan angka bulat 1–99 tahun."
+ $('quick').textContent=$('output').textContent=error
+ $('ask').textContent=error;window.profileContext=null;return
+}
+const i=warranty.decide(base,w,targets),d=data[i],result=warranty.evaluate(i,targets)
+const {bad,partial,status,detail,reply}=result
+window.profileContext={s,base,i,targets,e,bad};window.drawProfiles?.()
+const alt=i!==base&&i!==7?"Pilihan awal untuk kebutuhan ini adalah "+name(base)+". Konfirmasikan perubahan tampilan atau aplikasi sebelum mengganti produk. ":""
+const review=e>1||s||[4,7,8].includes(i)||bad
+let note=bad?"Jangan menjanjikan target yang belum terpenuhi. ":""
+note+=review?"Teruskan ke Technical Marketing untuk verifikasi aplikasi dan lokasi.":"Konfirmasikan lokasi dan spesifikasi sebelum menyebut durasi final."
+$('ask').textContent=e>1?'Seberapa dekat bangunan dengan pantai atau sumber bahan kimia? Bisakah kami memeriksa spesifikasi proyeknya?':i===4?'Untuk '+$('need').value.toLowerCase()+', apakah tersedia gambar dan perhitungan beban?':'Di mana lokasi proyek dan berapa jaraknya dari pantai? Apakah ada persyaratan tambahan untuk garansi?'
+if(document.getElementById("channel").selectedIndex<2){$("channel").selectedIndex=(review||i===5)?1:0;route()}
 $('quick').innerHTML='<b>'+name(i)+'</b><span class="gold">'+status+'</span><span>Lihat detail dan balasan CS</span>'
-$('output').innerHTML=`<small>Rekomendasi awal · ${$('use').value}</small><div class=row style="margin:20px 0"><svg class=gauge viewBox="0 0 210 129"><path d="M15 102A90 90 0 0 1 195 102" stroke="#233958" stroke-width="14" fill="none"/>${['#1adab3','#f7b64d','#20ceff'].map((c,j)=>'<path d="M15 102A90 90 0 0 1 195 102" pathLength="300" stroke="'+c+'" stroke-width="14" fill="none" stroke-dasharray="98 300" stroke-dashoffset="-'+j*100+'"/>').join('')}<path d="M105 102L${105-76*Math.cos(angle)} ${102-76*Math.sin(angle)}" stroke="white" stroke-width="3"/><circle cx="105" cy="102" r="6" fill="white"/><g fill="#a3b5d1" font-size="13"><text x="8" y="124">0</text><text x="180" y="124">30+</text></g></svg><div style="flex:1"><small>Target ${topic}</small><h3 class="hero green">${y?y+' tahun':'Belum diisi'}</h3><h3>${name(i)}</h3></div></div>
+$('output').innerHTML=`<small>Rekomendasi awal · ${$('use').value}</small><div class="w-title"><h3>${name(i)}</h3><b class="${bad?'gold':targets.length?'green':''}">${status}</b>${detail}</div>
 <div class=box><small>Keunggulan produk</small>${i===4?feature($('need').value==='Rangka atap'?11:12,$('need').value,d[1]):'<p>'+d[1]+'</p>'+tech(i)}</div>
-${palbutton(i)}<div class=stats>${['Perforasi korosi','Warna'].map((x,j)=>'<div class=box><small>'+x+' · Maks.</small><b class="'+(k===j?'green':'')+'">'+dur(d[j+2])+'</b></div>').join('')}</div>
+${palbutton(i)}<div class=stats>${['Perforasi korosi','Warna'].map((x,j)=>'<div class=box><small>'+x+' · Maks.</small><b class="'+(targets.some(t=>t.key===j)?result.failed.some(c=>c.key===j)?'gold':'green':'')+'">'+dur(d[j+2])+'</b></div>').join('')}</div>
 <p class=warranty><b>Garansi BlueScope dan umur pakai</b><br>Angka di atas menunjukkan batas garansi BlueScope untuk perforasi akibat korosi (baja berlubang karena karat) dan ketahanan warna bila berlaku. Produk dapat bertahan jauh lebih lama dari masa garansi, tergantung lingkungan, pemasangan dan perawatan. Syarat dan ketentuan berlaku.</p>
-<div class=box><small class=gold>${status}</small>${limit&&y?'<div class=line><div style="width:'+Math.min(100,y/limit*100)+'%"></div></div><code>Target '+y+' / maksimum '+limit+' tahun</code>':''}<p>${alt+note}</p></div>
-<div class=box><div class=row><small>Contoh balasan</small><button id=copy onclick="salin()">Salin</button></div><p id=reply>Terima kasih, Bapak/Ibu. ${bad?'Kami perlu memeriksa alternatif untuk target tersebut.':'Kami dapat mempertimbangkan '+name(i)+'. '}${limit?name(i)+' memiliki garansi BlueScope untuk '+topic+' hingga '+limit+' tahun, sesuai syarat dan kelayakan proyek. ':'Varian ini tidak memiliki garansi warna. '}Umur pakai produk bisa jauh lebih lama dari masa garansi. Kami akan memeriksa syarat garansi BlueScope untuk ${topic} sesuai kondisi proyek. ${$('ask').textContent}</p></div>`}
+<div class=box><small class=gold>Catatan untuk CS</small><p>${alt+note}</p></div>
+<div class=box><div class=row><small>Contoh balasan</small><button id=copy onclick="salin()">Salin</button></div><p id=reply>Terima kasih, Bapak/Ibu. Pilihan awal kami adalah ${name(i)}. ${reply} ${bad?"Kami akan memeriksa alternatif untuk syarat yang belum terpenuhi.":""} Garansi BlueScope mengikuti syarat dan kelayakan proyek. Umur pakai produk dapat lebih panjang dari masa garansi. ${$('ask').textContent}</p></div>`}
 async function salin(){try{await navigator.clipboard.writeText($('reply').textContent);$('copy').textContent='Tersalin'}catch{window.getSelection().selectAllChildren($('reply'));$('copy').textContent='Salin manual'}}
 $('apps').innerHTML=feature(12,'Interior','Pintu, partisi, plafon dan dinding dengan finishing kilap rendah.')+feature(1,'Pergudangan dan industri','Gudang, garasi, pos keamanan dan ruang peralatan.')+feature(10,'Pertanian, perkebunan dan peternakan','Penyimpanan pakan, kandang dan partisi ternak. Konsultasikan paparan lingkungan dengan tim teknis.')+feature(2,'UKM','Fasad toko, pintu garasi, kanopi dan ruang kerja dengan warna sesuai identitas usaha.')
 const directory=[
@@ -400,11 +398,11 @@ function route(){if($('channel').parentElement.className==='custom')$('channel')
 '<ol><li>Respons dalam <em>3 menit</em>. Sapa pelanggan dan tanyakan kebutuhannya.</li><li>Catat seluruh informasi di <em>Barantum CRM System</em> sebelum meneruskan. Masukkan nama, perusahaan, kontak, lokasi, kebutuhan dan nomor order bila ada.</li><li>'+
 (j===6?'Ikuti Playbook 4.2. CS menjaga komunikasi dengan pelanggan dan mencatat setiap perkembangan klaim.':'Jawab atau kirim ringkasan ke PIC setelah kebutuhan jelas. Beri tahu pelanggan siapa yang akan menghubungi.')+
 '</li><li>CS tetap mengelola lead. Jika dilibatkan, Technical Marketing dan Sales/BD wajib melaporkan hasil serta tindak lanjut kepada CS <em>pada hari kerja yang sama</em>.</li><li>Catat seluruh percakapan, penugasan, laporan PIC dan perubahan status di Barantum CRM System. Pastikan kebutuhan terjawab sebelum menutup lead.</li></ol>'}
-$('channel').onchange=route;route();segment(0);for(let id of ['use','need','kind','env','years'])$(id).oninput=render
-const fields=['use','need','kind','env','years','coverage','goal','channel','search']
+$('channel').onchange=route;route();segment(0);for(let id of ['use','need','env','years','colourYears','corrosionOn','colourOn'])$(id).oninput=render
+const fields=['use','need','colourYears','env','years','coverage','goal','channel','search','corrosionOn','colourOn']
 function language(code){
  if(code===document.documentElement.lang)return
- window.saveVisual?.();window.saveEstimate?.();const state={s,active,cs:$('contact').hidden?0:1,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
+ window.saveVisual?.();window.saveEstimate?.();const state={s,active,cs:$('contact').hidden?0:1,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).type==='checkbox'?$(id).checked:$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
  try{sessionStorage.setItem('nsbi-state',JSON.stringify(state));localStorage.setItem('nsbi-lang',code)}catch{}
  location.replace(code==='en'?'en.html':'index.html')
 }
@@ -414,11 +412,11 @@ try{
   sessionStorage.removeItem('nsbi-state')
   const state=JSON.parse(stored)
   segment(state.s);$('quick').setAttribute('aria-expanded',state.expanded)
-  fields.forEach((id,i)=>{const el=$(id);el[el.tagName==='SELECT'?'selectedIndex':'value']=state.values[i]})
+  fields.forEach((id,i)=>{const el=$(id);el[el.type==='checkbox'?'checked':el.tagName==='SELECT'?'selectedIndex':'value']=state.values[i]})
   render();$('channel').selectedIndex=state.values[7];route();compareLimits();findPic($('search').value);showCS(state.cs||0);openPanel(state.active)
  }else if(document.documentElement.lang==='id'&&localStorage.getItem('nsbi-lang')==='en')location.replace('en.html')
 }catch{}
-for(const id of ['use','need','kind','env','coverage','channel']){
+for(const id of ['use','need','env','coverage','channel']){
  const el=$(id),wrap=document.createElement('span'),display=document.createElement('span')
  wrap.className='custom';display.setAttribute('aria-hidden','true')
  el.before(wrap);wrap.append(el,display)

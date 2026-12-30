@@ -29,10 +29,9 @@ const picker=(()=>{
  sea:'M2 11Q4 9 7 11T12 11T17 11T22 11M2 16Q4 14 7 16T12 16T17 16T22 16M8 7Q12 0 16 7'
  }
  const uses=['house houses','factory warehouse gear farm','office mall warehouse shop','station public']
- const selectIds=['use','need','kind','env']
+ const selectIds=['use','need','env']
  const get=id=>document.getElementById(id)
  const inputs=selectIds.map(get)
- const years=get('years')
  const bar=document.createElement('div')
  bar.className='pick-mode'
  bar.innerHTML='<span>'+(en?'Selection mode':'Cara memilih')+'</span><button type="button" aria-pressed="true">'+(en?'Cards':'Kartu')+'</button><button type="button" aria-pressed="false">Dropdown</button>'
@@ -47,23 +46,6 @@ const picker=(()=>{
   label.after(group)
   return group
  })
- const kind=inputs[2].closest('label'),year=years.closest('label')
- const row=kind.parentNode
- row.classList.add('target-row')
- const wrap=document.createElement('div')
- row.prepend(wrap);wrap.append(kind,groups[2])
- const presets=document.createElement('div')
- presets.className='year-presets'
- year.after(presets)
- const right=document.createElement('div')
- row.append(right);right.append(year,presets)
- for(const value of [5,10,12,20,30]){
-  const btn=document.createElement('button')
-  btn.textContent=value;btn.type='button'
-  btn.setAttribute('aria-label',value+(en?' years':' tahun'))
-  btn.onclick=()=>{years.value=value;years.dispatchEvent(new Event('input',{bubbles:true}))}
-  presets.append(btn)
- }
  function mode(cards){
   try{sessionStorage.setItem('nsbi-selector-mode',cards?'cards':'dropdown')}catch{}
   start.closest('article').classList.toggle('pick-cards',cards)
@@ -74,7 +56,7 @@ const picker=(()=>{
  try{cards=sessionStorage.getItem("nsbi-selector-mode")!=="dropdown"}catch{}
  mode(cards)
  return function sync(s){
-  const keys=[uses[s],s?'colour matt zinc frame stud wall':'cool leaf clean sheet frame stud matt wall zinc','shield colour','unknown leaf sea factory']
+  const keys=[uses[s],s?'colour matt zinc frame stud wall':'cool leaf clean sheet frame stud matt wall zinc','unknown leaf sea factory']
   inputs.forEach((input,i)=>{
    const group=groups[i]
    if(group.dataset.keys!==keys[i]){
@@ -95,7 +77,7 @@ const picker=(()=>{
    }
    Array.from(group.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===input.selectedIndex)))
   })
-  Array.from(presets.children).forEach(b=>b.setAttribute('aria-pressed',String(+years.value===+b.textContent)))
+
   Array.from(get('shortcuts').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s)))
  }
 })()

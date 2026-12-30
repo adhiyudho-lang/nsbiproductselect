@@ -26,7 +26,7 @@ function productCard(p){
  return '<div class="sku">'+snapshot(p)+'<div><small>'+kinds[p.kind]+'</small>'+source(p)+'<p>'+spec(p)+'</p><b class="green">'+money(p.price)+' / '+unit(p)+'</b></div></div>'
 }
 function drawProfiles(){
- const {s,base,i,e,bad,y,k}=window.profileContext
+ const {s,base,i,e,bad,targets}=window.profileContext
  const heavy=s===1||s===3,frame=base===4
  const target=$('profiles')
  target.innerHTML='<small>06 · '+t('Profil yang direkomendasikan','Recommended profiles')+'</small>'
@@ -41,7 +41,7 @@ function drawProfiles(){
  const group=all.filter(p=>p.kind===filter)
  const full=group.filter(ready)
  const family=['Cool','Natural','Minimalist','Bare','Truss','COLORBOND','COLORBOND','KIRANA','ZINCALUME'][i]
- const matches=p=>p.title.toLowerCase().includes(family.toLowerCase())&&!bad&&(!y||p.warranty[k]>=y)
+ const matches=p=>p.title.toLowerCase().includes(family.toLowerCase())&&!bad&&targets.every(({key,years})=>p.warranty[key]>=years)
  full.sort((a,b)=>Number(matches(b))-Number(matches(a))||a.price-b.price)
  const types=choices.map(key=>'<button type="button" data-kind="'+key+'" aria-pressed="'+(filter===key)+'" class="'+(key===filter?'on':'')+'">'+kinds[key]+'</button>').join('')
  target.innerHTML+='<p>'+(frame?'≥ AZ100':(heavy?'≥ 0.30':'≥ 0.20')+' mm BMT · ≥ AZ100')+'</p><div class="types">'+types+'</div>'
@@ -193,6 +193,7 @@ async function start(){
  const time=new Date(data.checked),stale=Date.now()-time.getTime()>7200000
  stamp='<div class="stamp">'+t('Data SSBB diambil ','SSBB retrieved ')+time.toLocaleString(en?'en-GB':'id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB · '+t('Jadwal tiap jam','Scheduled hourly')+(stale?'<p class="gold">'+t('Data lebih dari 2 jam. Periksa ulang harga.','Over 2 hours old. Recheck prices.')+'</p>':'')+(data.missing?' · '+data.missing+t(' halaman gagal dimuat',' unavailable pages'):'')+'</div>'
  function profilePanel(){
+  if(!window.profileContext)return
   const open=$('profiles').querySelector('details')?.open
   drawProfiles()
   const details=document.createElement('details')

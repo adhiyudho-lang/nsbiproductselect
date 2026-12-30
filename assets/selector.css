@@ -23,7 +23,7 @@
 .pick-mode span{margin-right:auto;color:#cfdef3;font-size:13px;font-weight:600}
 #home .pick-mode button{font-size:13px;min-height:38px;padding:6px 12px}
 #home .pick-options,#home .year-presets{display:none}
-#home .pick-cards :is(.custom:has(#use,#need,#kind,#env),select:is(#use,#need,#kind,#env)){display:none}
+#home .pick-cards :is(.custom:has(#use,#need,#env),select:is(#use,#need,#env)){display:none}
 #home .pick-cards .pick-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 18px}
 #home .pick-cards .pick-need{grid-template-columns:repeat(3,minmax(0,1fr))}
 #home .pick-options button{min-height:54px;position:relative;justify-content:flex-start;text-align:left;gap:9px;line-height:1.4;font-size:13px;padding:10px 19px 10px 10px;font-weight:600;overflow-wrap:anywhere}
@@ -31,22 +31,12 @@
 #home .pick-options button[aria-pressed=true],#home :is(.year-presets,.pick-mode) button[aria-pressed=true]{border-color:#66cfff;background:linear-gradient(120deg,#174e91,#103776);color:white}
 #home .pick-options button[aria-pressed=true] svg{color:#a6f4ff}
 #home .pick-options button:hover{border-color:#75d6ff}
-#home .target-row{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-#home .pick-cards .pick-kind{grid-template-columns:1fr;gap:5px;margin-bottom:12px}
-#home .pick-kind button{min-height:44px;padding-block:7px}
-#home .pick-cards .year-presets{display:flex;gap:4px;margin:5px 0 12px}
 #home .year-presets button{flex:1;padding:5px 0;min-height:40px;font-size:13px}
-#home .pick-cards #years{height:44px;margin:8px 0 0}
 @container (max-width:520px){
  #home #segments button{gap:6px;padding:10px 7px;font-size:13px}
  #home #segments .sector-art{width:46px}
  #home .pick-options button{flex-direction:column;justify-content:center;text-align:center;padding:9px 5px;font-size:12px;gap:5px}
  #home .pick-options button[aria-pressed=true]:after{width:13px;line-height:13px;top:4px;right:4px}
- #home .pick-cards .target-row{grid-template-columns:1fr;gap:0}
- #home .pick-cards .pick-kind{grid-template-columns:repeat(2,minmax(0,1fr))}
- #home .pick-cards .target-row>div:last-child{display:flex;gap:8px;align-items:end;margin-bottom:16px}
- #home .target-row>div:last-child label{flex:0 0 35%}
- #home .pick-cards .year-presets{flex:1;margin:0}
  #home .year-presets button{height:44px}
 }
 @container (max-width:390px){
@@ -62,4 +52,36 @@
  #shortcuts button{flex-direction:column;padding:10px 3px;gap:3px;font-size:13px}
  #shortcuts svg:last-child{position:absolute;right:8px;top:8px;width:15px;height:15px}
  #shortcuts .sector-art{width:62px}
+}
+:is(#shortcuts,#segments) button:nth-child(1){--tint:#3b92ff}
+:is(#shortcuts,#segments) button:nth-child(2){--tint:#fb995f}
+:is(#shortcuts,#segments) button:nth-child(3){--tint:#26e7b6}
+:is(#shortcuts,#segments) button:nth-child(4){--tint:#ffcc61}
+#shortcuts button::before,#segments button::before{background:radial-gradient(ellipse at 17% 95%,color-mix(in srgb,var(--tint) 26%,transparent),transparent 62%)}
+#home .pick-options button:nth-child(4n+2) svg{color:#ffbb88}
+#home .pick-options button:nth-child(4n+3) svg{color:#71efcf}
+#home .pick-options button:nth-child(4n+4) svg{color:#ffda86}
+#guarantees{min-width:0;margin:4px 0 18px;padding:0;border:none}
+#guarantees legend{padding:0;font-size:13px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;color:#c8e1ff}
+#guarantees p{font-size:13px;margin:4px 0 10px}
+.w-card{background:#0a213f;border-radius:10px;border:1px solid #335379;margin-top:8px}
+.w-card.enabled{background:linear-gradient(118deg,#13385e,#0c2446);border-color:#528dc7}
+#guarantees .w-check{display:flex;align-items:center;gap:9px;cursor:pointer;padding:11px;color:white;font-size:15px;letter-spacing:0;text-transform:none}
+#guarantees .w-check input{width:21px;height:21px;min-height:0;accent-color:#177efe;margin:0;cursor:pointer}
+.w-check svg{color:#92d4ff;width:22px;height:22px}
+.w-card:last-child svg{color:#ffce76}
+.w-body{padding:0 11px 12px}
+.w-input{display:flex;gap:8px;margin-top:5px}
+#guarantees .w-input input{margin:0;width:25%;padding:6px 8px;text-align:center;min-height:44px}
+#guarantees .year-presets{display:flex;flex:1;gap:5px}
+#guarantees .year-presets button{min-height:44px;font-weight:700}
+#guarantees input:invalid{border-color:#ffaf59}
+.w-result{border-top:1px solid #385679;margin-top:12px;padding-top:10px}
+.w-result>div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.w-result p,.w-result span{font-size:13px}
+#output .w-title{margin:14px 0}
+#output .w-title h3{font-size:clamp(21px,2vw,30px);margin-bottom:6px}
+@container(min-width:540px){
+ .w-card.enabled{display:grid;grid-template-columns:42% 58%;align-items:center}
+ .w-body{padding:9px 12px 9px 0}
 }
