@@ -27,6 +27,18 @@ def match(pattern, text):
     m=re.search(pattern,text,re.I)
     return m[1] if m else ''
 
+def refresh_cover(path, group):
+    images=group.get('image')
+    url=images[0] if isinstance(images,list) and images else images
+    if not isinstance(url,str) or not url.startswith(BASE+'media/catalog/product/'):
+        return
+    try:
+        photo=subprocess.check_output(['curl','-fsS','--max-time','10','--max-filesize','8388608',url])
+        if photo.startswith(b'\x89PNG\r\n\x1a\n') and photo.endswith(b'IEND\xaeB`\x82'):
+            (Path('photos') / (path[:-5]+'.png')).write_bytes(photo)
+    except (OSError,subprocess.CalledProcessError) as error:
+        print('Using saved photo:',path,error,file=sys.stderr)
+
 def parse(path, category, t):
     schema=json.JSONDecoder().raw_decode(t[t.index('[{"@context"'):])[0]
     group=next(v for v in schema if v.get('@type') in ('ProductGroup','Product'))
@@ -74,6 +86,7 @@ def parse(path, category, t):
     if unit!=('batang' if frame else 'lembar'): issues.append('unit')
     if not length or (not frame and (not width or not effective or effective>length)): issues.append('size')
     warranty=[next((number(v) for k,v in specs.items() if k.startswith('Garansi '+term)),None) for term in ('Korosi','Ketahanan Warna')]
+    if not CACHE and not issues: refresh_cover(path,group)
     return dict(id=path[:-5],title=title,warranty=warranty,kind=kind,az=az,bmt=bmt,unit=unit,price=price,
                 width=width,length=length,effective=effective,pitch=pitch,weight=weight,issues=issues)
 

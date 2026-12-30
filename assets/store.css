@@ -18,7 +18,7 @@ header .wordmark{width:clamp(160px,15vw,240px)}
 .kicker,.actions button{text-transform:uppercase;font-size:clamp(13px,1vw,18px);font-weight:800;letter-spacing:.16em}
 .kicker{color:#9defff;display:flex;align-items:center;gap:14px}
 .lead .kicker:before{content:'';width:42px;height:2px;background:currentColor}
-h1{font-weight:800;font-size:clamp(46px,5.1vw,100px);letter-spacing:-.049em;line-height:1.12;margin:20px 0}
+h1{max-width:15em;text-wrap:balance;font-weight:800;font-size:clamp(46px,4.5vw,92px);letter-spacing:-.049em;line-height:1.12;margin:20px 0}
 .lead p{font-size:clamp(17px,1.35vw,26px);max-width:36em;color:#e1ebfa;line-height:1.55;font-weight:500;text-wrap:pretty}
 .actions{display:flex;gap:16px;margin-top:32px}
 .actions button,#shortcuts button{background:#37588899;border:1px solid #accfff38;border-radius:7px;backdrop-filter:blur(14px);gap:14px;padding:15px 23px}
@@ -57,7 +57,7 @@ main small,main label{color:#b3d9ff}
  #menu a{font-size:10px;letter-spacing:.05em}
  #lang button{height:32px;width:32px}
  #intro:not([hidden]){padding:calc(var(--bar) + 36px) 5% 32px;gap:32px;background-position:58% center}
- h1{font-size:8.25vw;margin:16px 0;line-height:1.16}
+ h1{font-size:7.6vw;margin:16px 0;line-height:1.16}
  .lead p{font-size:15px}
  .kicker,.actions button{font-size:clamp(10px,2.7vw,13px);letter-spacing:.1em}
  .lead .kicker:before{width:22px}

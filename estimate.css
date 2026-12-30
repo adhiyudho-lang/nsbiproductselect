@@ -5,8 +5,7 @@
 .types button{flex:1;font-size:13px;font-weight:bold;min-height:44px;padding:7px}
 .sku{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--b);--tone:var(--c)}
 .sku>div{min-width:0}
-.sku small,.steel{color:var(--tone)}
-.steel{flex:none;width:52px;height:52px;padding:6px;background:#081424;border-radius:12px}
+.sku small{color:var(--tone)}
 .sku a,.verify a,#estimate a,#profiles>a{display:block;text-align:left;padding:5px 0 0;color:#f1f7ff;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .sku a:hover,.verify a:hover,#estimate a:hover{color:var(--c);text-decoration:underline}
 .sku p{margin:3px 0 5px}
@@ -41,7 +40,6 @@
 #profiles>details>summary:after{content:'＋';font-size:16px}
 #profiles>details[open]>summary:after{content:'−'}
 #profiles>details>summary::-webkit-details-marker{display:none}
-.steel{width:39px;height:39px}
 .sku{gap:8px}
 }
 @media(max-width:365px){#menu a{font-size:10.5px}}
@@ -54,7 +52,7 @@
 .shapeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
 .shapeChoices button{flex-direction:column;padding:8px 2px;font-size:14px;font-weight:bold}
 .shapeChoices button[aria-pressed=true]{color:var(--c);border-color:var(--c);background:#093048}
-.shapeChoices svg{width:90%;height:auto;max-width:126px}
+.shapeChoices img{width:100%;height:auto;max-width:240px;filter:drop-shadow(0 5px 4px #03112988)}
 .matHead,.matControl,.include{display:flex;align-items:center;gap:10px}
 .matHead{justify-content:space-between;min-height:34px}
 #estimate .include{cursor:pointer;min-height:44px;letter-spacing:0;color:#b7e7f8;text-transform:none;font-size:14px;gap:6px}

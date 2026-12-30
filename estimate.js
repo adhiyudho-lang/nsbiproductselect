@@ -19,15 +19,11 @@ const source=p=>'<a target="_blank" rel="noopener noreferrer" href="'+root+p.id+
 
 const button=(v,label)=>'<option value="'+escapeText(v)+'">'+escapeText(label)+'</option>'
 const spec=p=>[p.bmt?number(p.bmt)+' mm BMT':'',p.az?'AZ'+p.az:'',p.length?number(p.length/1000)+' m':'',p.width&&p.effective?t('Efektif ','Coverage ')+p.width+' × '+p.effective+' mm':'',p.pitch?t('Reng ','Batten ')+number(p.pitch)+' cm':''].filter(Boolean).join(' · ')
-const glyph=k=>{
- const line=k==='frame'?'M41 6H13V38H41V30M41 6V14':k==='batten'?'M2 35H12L18 10H36L42 35H52':'M1 32H8L14 14H20L26 32H32L38 14H44L50 32H54'
- return '<svg class="steel" viewBox="0 0 56 44" fill="none" stroke-linejoin="round"><path d="'+line+'" transform="translate(1 3)" stroke="#32678a" stroke-width="5"/><path d="'+line+'" stroke="currentColor" stroke-width="3"/></svg>'
-}
 let catalog=[],stamp='',filter='',saved={}
 try{saved=JSON.parse(sessionStorage.getItem('estimate-v1')||'{}');sessionStorage.removeItem('estimate-v1');filter=saved.filter||''}catch{}
 const checkBlock=list=>list.length?'<details class="verify"><summary>'+t('Perlu verifikasi CS','CS verification needed')+' ('+list.length+')</summary><p>'+t('Tidak dihitung. Konfirmasikan data berikut dengan SSBB.','Excluded from estimates. Confirm these details with SSBB.')+'</p>'+list.map(p=>'<div>'+source(p)+'<p>'+spec(p)+'</p><span class="gold">'+p.issues.map(k=>reason[k]).join(' · ')+'</span></div>').join('')+'</details>':''
 function productCard(p){
- return '<div class="sku">'+glyph(p.kind)+'<div><small>'+kinds[p.kind]+'</small>'+source(p)+'<p>'+spec(p)+'</p><b class="green">'+money(p.price)+' / '+unit(p)+'</b></div></div>'
+ return '<div class="sku">'+snapshot(p)+'<div><small>'+kinds[p.kind]+'</small>'+source(p)+'<p>'+spec(p)+'</p><b class="green">'+money(p.price)+' / '+unit(p)+'</b></div></div>'
 }
 function drawProfiles(){
  const {s,base,i,e,bad,y,k}=window.profileContext
@@ -65,12 +61,7 @@ const shapeNotes={
  single:t('Satu bidang miring mengalirkan air ke satu sisi.','One continuous slope drains to one side.')
 }
 function house(type){
- const shapes={
-  gable:'<path fill="#dbedfc" d="M14 49L42 14L70 49Z"/><path fill="#378abf" d="M12 49L40 13L91 5L62 40Z"/><path fill="#31c4ea" d="M40 13L91 5L123 37L70 49Z"/><path stroke="#e0fbff" d="M10 50L40 13L70 50M40 13L91 5M49 14L77 46M60 11L89 43M72 9L102 41M82 7L113 39"/>',
-  hip:'<path fill="#319cd6" d="M10 48L41 11L92 38L68 50Z"/><path fill="#36d2e5" d="M10 48L41 11L68 50Z"/><path fill="#2284af" d="M41 11L79 5L123 36L68 50Z"/><path fill="#63ddec" d="M79 5L111 24L123 36Z"/><path fill="none" stroke="#d8f8ff" d="M10 48L41 11L79 5L123 36L68 50L41 11M53 10L83 46M66 7L98 42"/>',
-  single:'<path fill="#d9eafa" d="M14 50V17L70 47V53Z"/><path fill="#28bbda" d="M8 16L63 5L123 36L69 50Z"/><path fill="none" stroke="#d4f8ff" d="M8 16L63 5L123 36L69 50ZM19 14L81 47M31 12L92 44M43 9L104 41M54 7L115 38"/>'
- }
- return '<svg viewBox="0 0 132 90" aria-hidden="true"><ellipse cx="66" cy="74" rx="63" ry="10" fill="#183755"/><path fill="#a3bed5" d="M67 46L118 33V65L67 78Z"/><path fill="#d9eafa" d="M14 45L67 46V78L14 75Z"/><path fill="#234865" d="M23 55H38V66H23ZM46 55H58V77L46 76ZM75 53L88 50V62L75 65ZM97 48L110 45V57L97 60Z"/><path fill="#ffcf78" d="M25 57H31V64H25ZM77 54L86 52V60L77 62Z"/><g stroke-width="2" stroke-linejoin="round">'+shapes[type]+'</g></svg>'
+ return '<img src="assets/'+type+'.png" width="520" height="360" alt="">'
 }
 function roofShapes(){
  return '<div class="roofShapes"><small>'+t('Bentuk atap','Roof shape')+'</small><div class="shapeChoices">'+Object.entries(shapeLabels).map(([id,label])=>'<button type="button" data-shape="'+id+'">'+house(id)+label+'</button>').join('')+'</div><p id="shapeNote"></p><select hidden id="shape">'+Object.entries(shapeLabels).map(([id,label])=>button(id,label)).join('')+'</select></div>'
@@ -91,7 +82,7 @@ function prepareControls(){
  dlg.innerHTML='<div class="row"><small>SSBB</small><button type="button">'+t('Tutup ×','Close ×')+'</button></div><img><h3></h3>'
  document.body.append(dlg)
  dlg.querySelector('button').onclick=()=>dlg.close()
- $('estimate').addEventListener('click',event=>{
+ document.addEventListener('click',event=>{
   const btn=event.target.closest('[data-photo]')
   if(!btn)return
   const p=catalog.find(x=>x.id===btn.dataset.photo)
