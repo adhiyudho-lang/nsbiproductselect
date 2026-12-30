@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html en.html estimate.css estimate.js catalog.json *.png *.svg _site/
-          cp -r photos _site/
+          cp -r assets photos _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
