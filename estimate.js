@@ -6,12 +6,12 @@ const number=(x,d=2)=>x.toLocaleString(en?'en-GB':'id-ID',{maximumFractionDigits
 const money=x=>'Rp'+x.toLocaleString('id-ID')
 const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const root='https://bluescopestore.ssbb.co.id/'
-const kinds={stone:t('Atap pasiran','Stone-coated'),plain:t('Metal tanpa pasir','Metal without stone chips'),span:'Spandek / Trimdek',clip:'Klip-Lok',deck:'Deck',frame:t('Rangka baja ringan','Steel framing'),batten:t('Reng','Batten')}
+const kinds={stone:t('Atap pasiran','Stone-coated'),plain:t('Metal tanpa pasir','Metal without stone chips'),span:'Spandek',trim:'Trimdek',clip:'Klip-Lok',deck:'Deck',frame:t('Rangka baja ringan','Steel framing'),batten:t('Reng','Batten')}
 const unit=p=>p.unit==='lembar'?t('lembar','sheet'):p.unit==='batang'?t('batang','length'):'?'
 const reason={type:t('tipe profil','profile type'),unit:t('satuan','unit'),price:t('harga atau stok','price or stock'),size:t('dimensi efektif','effective dimensions'),BMT:'BMT',AZ:'AZ'}
 const sections=['frame','batten']
 const isBar=p=>sections.includes(p.kind)
-const visible=(p,heavy)=>isBar(p)||['span',...(heavy?['clip']:['stone','plain']),'deck'].includes(p.kind)
+const visible=(p,heavy)=>isBar(p)||['span','trim',...(heavy?['clip']:['stone','plain']),'deck'].includes(p.kind)
 const minimum=(p,heavy)=>(!p.az||p.az>=100)&&(isBar(p)||!p.bmt||p.bmt>=(heavy?.30:.20))
 const ready=p=>!p.issues.length
 const roofLabel=t('Penutup atap','Roofing')
@@ -21,7 +21,7 @@ const button=(v,label)=>'<option value="'+escapeText(v)+'">'+escapeText(label)+'
 const spec=p=>[p.bmt?number(p.bmt)+' mm BMT':'',p.az?'AZ'+p.az:'',p.length?number(p.length/1000)+' m':'',p.width&&p.effective?t('Efektif ','Coverage ')+p.width+' × '+p.effective+' mm':'',p.pitch?t('Reng ','Batten ')+number(p.pitch)+' cm':''].filter(Boolean).join(' · ')
 let catalog=[],stamp='',filter='',saved={}
 try{saved=JSON.parse(sessionStorage.getItem('estimate-v1')||'{}');sessionStorage.removeItem('estimate-v1');filter=saved.filter||''}catch{}
-const checkBlock=list=>list.length?'<details class="verify"><summary>'+t('Perlu verifikasi CS','CS verification needed')+' ('+list.length+')</summary><p>'+t('Tidak dihitung. Konfirmasikan data berikut dengan SSBB.','Excluded from estimates. Confirm these details with SSBB.')+'</p>'+list.map(p=>'<div>'+source(p)+'<p>'+spec(p)+'</p><span class="gold">'+p.issues.map(k=>reason[k]).join(' · ')+'</span></div>').join('')+'</details>':''
+const checkBlock=list=>list.length?'<details class="verify"><summary>'+t('Perlu verifikasi CS','CS verification needed')+' ('+list.length+')</summary><p>'+t('Tidak dihitung. Konfirmasikan data berikut dengan SSBB.','Excluded from estimates. Confirm these details with SSBB.')+'</p>'+list.map(p=>'<div>'+(/Supreme Deck/i.test(p.title)?'<small>Spandek · Prima</small>':'')+source(p)+'<p>'+spec(p)+'</p><span class="gold">'+p.issues.map(k=>reason[k]).join(' · ')+'</span></div>').join('')+'</details>':''
 function productCard(p){
  return '<div class="sku">'+snapshot(p)+'<div><small>'+kinds[p.kind]+'</small>'+source(p)+'<p>'+spec(p)+'</p><b class="green">'+money(p.price)+' / '+unit(p)+'</b></div></div>'
 }
@@ -34,7 +34,7 @@ function drawProfiles(){
   target.innerHTML+='<p>'+t('Untuk interior atau metalik tanpa cat, konfirmasikan profil dengan Technical Marketing.','For interiors or unpainted finishes, confirm the profile with Technical Marketing.')+'</p>';return
  }
  const all=catalog.filter(p=>visible(p,heavy)&&minimum(p,heavy)&&isBar(p)===frame)
- const choices=frame?sections:heavy?['span','clip']:['stone','plain','span']
+ const choices=frame?sections:heavy?['span','trim','clip']:['stone','plain','span','trim']
  const contextKey=[s,base,i].join('/')
  if(!choices.includes(filter)||drawProfiles.key&&drawProfiles.key!==contextKey)filter=!frame&&!heavy&&[1,2].includes(i)?'plain':choices[0]
  drawProfiles.key=contextKey
@@ -51,7 +51,8 @@ function drawProfiles(){
  if(direct.length)target.innerHTML+=direct.map(productCard).join('')
  if(other.length)target.innerHTML+='<p class="gold">'+t('Alternatif profil saja. Konfirmasikan varian dan garansi sebelum mengganti material.','Profile alternatives only. Verify variant and warranty before switching materials.')+'</p>'+other.map(productCard).join('')
  target.innerHTML+=checkBlock(group.filter(p=>!ready(p)))+stamp
- target.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.kind;window.drawProfiles()})
+ if(filter==='span'&&target.querySelector('.verify'))target.querySelector('.verify').open=true
+ target.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{filter=b.dataset.kind;window.drawProfiles()})
 }
 const channelRate=4
 const shapeLabels={gable:t('Pelana','Gable'),hip:t('Limas','Hip'),single:t('Satu sisi','Mono-pitch')}
@@ -188,7 +189,7 @@ async function start(){
  const response=await fetch('catalog.json',{cache:'no-store'})
  if(!response.ok)throw Error(response.status)
  const data=await response.json()
- catalog=data.items.filter(p=>/^[a-z0-9-]+$/.test(p.id))
+ catalog=data.items.filter(p=>!(p.categories?.length===1&&p.categories[0]==="dinding")&&/^[a-z0-9-]+$/.test(p.id))
  const time=new Date(data.checked),stale=Date.now()-time.getTime()>7200000
  stamp='<div class="stamp">'+t('Data SSBB diambil ','SSBB retrieved ')+time.toLocaleString(en?'en-GB':'id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB · '+t('Jadwal tiap jam','Scheduled hourly')+(stale?'<p class="gold">'+t('Data lebih dari 2 jam. Periksa ulang harga.','Over 2 hours old. Recheck prices.')+'</p>':'')+(data.missing?' · '+data.missing+t(' halaman gagal dimuat',' unavailable pages'):'')+'</div>'
  function profilePanel(){

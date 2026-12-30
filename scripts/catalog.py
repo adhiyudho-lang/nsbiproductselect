@@ -9,7 +9,7 @@ import sys
 import time
 
 BASE = 'https://bluescopestore.ssbb.co.id/'
-CATEGORIES = ['atap-berwarna', 'atap-pasiran', 'baja-ringan']
+CATEGORIES = ['atap-berwarna', 'atap-pasiran', 'baja-ringan', 'dinding']
 CACHE = Path(sys.argv[1]) if len(sys.argv)>1 else None
 
 def read(path):
@@ -51,8 +51,8 @@ def parse(path, category, t):
     kind='stone' if category=='atap-pasiran' else 'plain'
     if category=='baja-ringan':
         kind='batten' if re.search(r'Reng|Batten',title+' '+specs.get('Tipe Kategori Produk','')+' '+match('profil (reng)',t),re.I) else 'frame' if re.search('C75|kanal C',title,re.I) else 'unknown'
-    elif re.search('spandek|trimdek|klip.?lok',title,re.I):
-        kind='clip' if re.search('klip.?lok',title,re.I) else 'span'
+    elif re.search('spandek|trimdek|klip.?lok|regency|supreme deck',title,re.I):
+        kind='clip' if re.search('klip.?lok',title,re.I) else 'trim' if 'trimdek' in title.lower() else 'span'
     elif 'deck' in title.lower():
         kind='deck'
     az=number(match(r'AZ\s*(\d+)',specs.get('Massa Pelapisan','')))
@@ -87,7 +87,12 @@ def parse(path, category, t):
     if not length or (not frame and (not width or not effective or effective>length)): issues.append('size')
     warranty=[next((number(v) for k,v in specs.items() if k.startswith('Garansi '+term)),None) for term in ('Korosi','Ketahanan Warna')]
     if not CACHE and not issues: refresh_cover(path,group)
-    return dict(id=path[:-5],title=title,warranty=warranty,kind=kind,az=az,bmt=bmt,unit=unit,price=price,
+    colors=[]
+    for variant in variants:
+        if not variant.get('offers',{}).get('availability','').endswith('/InStock'): continue
+        color=variant.get('color') or variant.get('name','').split('-')[-1].strip()
+        if isinstance(color,str) and color and re.search('[a-z]',color,re.I) and not color.endswith(' mm') and color not in colors: colors.append(color)
+    return dict(colors=colors,id=path[:-5],title=title,warranty=warranty,kind=kind,az=az,bmt=bmt,unit=unit,price=price,
                 width=width,length=length,effective=effective,pitch=pitch,weight=weight,issues=issues)
 
 def build():
@@ -98,13 +103,17 @@ def build():
             t=read(root+('?p='+str(page) if page>1 else ''))
             paths=re.findall(r'href="'+re.escape(BASE)+r'([a-z0-9-]+\.html)"',t)
             for path in paths:
-                if path not in ('promo.html','produk.html'): links[path]=cat
+                if path not in ('promo.html','produk.html'): links.setdefault(path,[]).append(cat)
             if not paths: raise ValueError('Category unavailable: '+cat)
             if root+'?p='+str(page+1) not in t: break
     result=[]
-    for path,cat in sorted(links.items()):
-        try: result.append(parse(path,cat,read(path)))
+    for path,categories in sorted(links.items()):
+        try:
+            item=parse(path,categories[0],read(path))
+            item['categories']=list(dict.fromkeys(categories))
+            result.append(item)
         except Exception as error: print(path,error,file=sys.stderr)
+    if not any("dinding" in p["categories"] for p in result): raise ValueError("Wall listings unavailable")
     if len(result)<len(links)*.75 or not all(any(p['kind']==k and not p['issues'] for p in result) for k in ['frame','batten','stone','plain']):
         raise ValueError('Incomplete catalog')
     timestamp=max(p.stat().st_mtime for p in CACHE.glob('*.html')) if CACHE else time.time()

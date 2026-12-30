@@ -32,7 +32,7 @@ jobs:
           if ! python3 scripts/catalog.py; then
             echo "::warning::SSBB unavailable. Retaining last successful catalog."
             if [ "$GITHUB_EVENT_NAME" = schedule ]; then exit 1; fi
-            if curl -fsS --max-time 15 https://adhiyudho-lang.github.io/nsbiproductselect/catalog.json -o /tmp/previous.json && python3 -c 'import json; assert json.load(open("/tmp/previous.json"))["items"]'; then
+            if curl -fsS --max-time 15 https://adhiyudho-lang.github.io/nsbiproductselect/catalog.json -o /tmp/previous.json && python3 -c 'import json; assert any("dinding" in p.get("categories",[]) for p in json.load(open("/tmp/previous.json"))["items"])'; then
               cp /tmp/previous.json catalog.json
             fi
           fi
