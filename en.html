@@ -169,6 +169,7 @@ header{padding-block:3px}
 </style><link rel="stylesheet" href="estimate.css">
 <link rel="stylesheet" href="assets/store.css">
 <link rel="stylesheet" href="assets/visual.css">
+<link rel="stylesheet" href="assets/selector.css">
 <meta name="theme-color" content="#071c3c">
 <header>
 <button class="wordmark" onclick="openPanel(0)"><img src="assets/steel.svg" alt="BlueScope • SteelSolutions by BlueScope"></button>
@@ -192,7 +193,7 @@ header{padding-block:3px}
 </div>
 <dialog id=palette aria-labelledby=ptitle><div class=row><h3 id=ptitle>Colour palette</h3><button onclick="$('palette').close()">Close ×</button></div><select aria-label="Product palette" id=pickbrand onchange="showColors(+this.value)"></select><div id=sample></div><h3 id=chosen aria-live=polite></h3><p>Screen colours are approximate. Check a physical sample before ordering.</p><div id=chips></div><p id=colornote></p><details id=book><summary>View original brochure palette</summary><div id=scan></div></details></dialog><main><div id=home><div class=grid><article><div class=row><small>Customer needs</small><code class=green>● CS consultation</code></div>
 <h3 style="margin-top:18px"><em>01</em> &nbsp; Building type</h3><div id=segments class=choices></div>
-<label>02 · Building use<span class="useWrap"><span id=useArt></span><select id=use></select></span></label>
+<label>02 · Building use<select id=use></select></label>
 <label>03 · Application and priority<select id=need></select></label>
 <div class=row><label>04 · Durability<select id=kind><option>Corrosion perforation</option><option>Colour</option></select></label><label>Target (years)<input type=number min=1 max=99 step=1 value=10 id=years placeholder="—"></label></div>
 <label>05 · Site conditions<select id=env><option>Unknown</option><option>General / non-aggressive</option><option>Coastal or salt exposure</option><option>Industrial pollution or chemicals</option></select></label>
@@ -223,6 +224,7 @@ header{padding-block:3px}
 <details><summary>Composition, dimensions and authenticity</summary><p>The alloy contains 55% aluminium, 43.5% zinc and 1.5% silicon. AZ100 coating is approximately 27 microns thick. Both G300 and G550 support roll forming. G300 is better for bending.</p><p>Thicknesses in mm • 0.30 / 0.35 / 0.40 / 0.45 / 0.60 / 0.70. Width 914–1,219 mm. Other sizes on request. Check the KIRANA® and NS BlueScope Indonesia markings on the back edge of the coil and the SNI 8305:2019 mark.</p></details>
 <details><summary>14 Indonesian colours</summary><p>Hitam Riam, Coklat Naha, Merah Martapura, Merah Memberamo, Hijau Lematang, Hijau Haruan, Biru Bogowonto, Biru Belawan, Abu Asahan, Perak Wamena, Abu Angkola, Coklat Konoweha, Putih Patanu and Putih Ampana. Approve colours with physical samples.</p></details></section>
 <footer><time id=clock></time>NS BlueScope Indonesia · Initial guidance based on the five Zacs brochures, KIRANA®, ZINCALUME®, COLORBOND® and COLORBOND® Matt. Coverage depends on project eligibility and terms. Check via warranty simulation, pre-warranty application and registration.</footer></div><div id=estimate hidden></div><div id=visualizer hidden></div></main>
+<script src="assets/selector.js"></script>
 <script>
 const $=id=>document.getElementById(id),icons=['M3 10L12 3L21 10V21H3Z M9 21V13H15V21','M3 21V10L10 6V11L17 7V3H21V21Z M6 16H9M12 16H15','M4 21V3H16V21M16 10H21V21H2M8 7H12M8 11H12M8 15H12','M2 16H22M6 21V4M18 21V4M2 14L6 5Q12 22 18 5L22 14','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 11L11 14L16 9','M3 4H21V17H10L4 21V17H3Z M7 9H17M7 13H13','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17']
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
@@ -232,8 +234,8 @@ $('menu').innerHTML=['Home','Durability','CS flow','Products','Calculator','Visu
 const links=document.querySelectorAll('#menu a')
 addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scrolled",scrollY>20),{passive:true})
 $('estimateLink').prepend(links[4].querySelector('svg').cloneNode(true))
-$('shortcuts').innerHTML=['Residential','Industrial','Commercial','Infrastructure'].map((label,i)=>
- '<button onclick="startSelector('+i+')">'+icon(i)+label+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>').join('')
+$('shortcuts').innerHTML=sectorNames.map((label,i)=>
+ '<button onclick="startSelector('+i+')">'+sectorArt(i)+label+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>').join('')
 function startSelector(n){
  if(n!==undefined && n!==s) segment(n)
  $('home').scrollIntoView({block:'start'})
@@ -330,27 +332,7 @@ compareLimits()
 $('cards').innerHTML=data.map((d,i)=>'<div id=p'+i+'><h3>'+name(i)+'</h3><p>'+d[1]+'</p>'+tech(i)+palbutton(i)+'<hr style="border:1px solid #1c3049"><code>'+('Corrosion perforation')+' · '+dur(d[2])+'<br>Colour · '+dur(d[3])+'</code></div>').join('')
 let s=0,active=0
 function options(id,list){$(id).innerHTML=list.map(x=>'<option>'+x+'</option>').join('')}
-function building(key){
- const windows=(x,y,n,m)=>Array.from({length:n*m},(_,j)=>'<rect x="'+(x+j%n*9)+'" y="'+(y+Math.floor(j/n)*9)+'" width="6" height="6" fill="'+(j%4?'#285e89':'#ffda84')+'"/>').join('')
- const house='<path fill="#fff1d2" d="M18 64V35L39 16L60 35V64Z"/><path fill="#b8d9e8" d="M60 35H83V64H60Z"/><path fill="#ec7155" d="M10 37L38 10H67L91 37H58L38 19L18 37Z"/><path fill="#994047" d="M10 37L38 10L65 37H56L38 20L19 37Z"/><path fill="#215783" d="M26 43H38V64H26ZM43 43H54V54H43ZM65 43H78V54H65Z"/>'
- const shed='<path fill="#e0edfc" d="M10 64V31L40 14L70 31V64Z"/><path fill="#91b8d4" d="M70 31H91V64H70Z"/><path fill="#2297c8" d="M4 32L40 10H64L97 32H67L40 17L14 32Z"/><path fill="#25496e" d="M23 64V37H56V64"/><path stroke="#86a9c8" stroke-width="3" d="M25 42H54M25 48H54M25 54H54"/>'
- const shop='<path fill="#ffe3ad" d="M13 64V20H87V64Z"/><path fill="#285078" d="M19 43H53V59H19ZM61 43H79V64H61Z"/><path fill="#fd8757" d="M12 19H88L96 37H4Z"/><path fill="#fff5dc" d="M22 19H31L27 37H15ZM44 19H56V37H44ZM68 19H78L85 37H73Z"/>'
- const art={
- home:house,estate:'<g transform="translate(0 10) scale(.67)">'+house+'</g><g transform="translate(32 17) scale(.74)">'+house+'</g>',
- factory:'<path fill="#a8bdd2" d="M68 52L71 7H80L83 52Z"/><path stroke="#ff8654" stroke-width="5" d="M70 12H81M70 21H81"/><path fill="#b5e6f1" d="M8 64V36L35 20V36L62 20V36L89 20V64Z"/><path fill="#438eba" d="M8 36L35 20V36ZM35 36L62 20V36ZM62 36L89 20V36Z"/>'+windows(14,42,5,2)+'<path fill="#264970" d="M65 43H83V64H65Z"/>',
- shed,service:shed+'<circle cx="73" cy="49" r="15" fill="#ffab44"/><path stroke="#163b64" stroke-width="5" d="M73 40V58M64 49H82"/>',
- farm:'<rect x="63" y="13" width="21" height="49" rx="10" fill="#badbec"/><g transform="translate(0 10) scale(.84)">'+shed+'</g><path fill="#76d77f" d="M0 69Q48 48 100 64V73H0Z"/>',
- office:'<path fill="#b5e2f7" d="M15 63V17L55 4V63Z"/><path fill="#4999c1" d="M55 4L74 15V63H55Z"/>'+windows(22,21,3,4)+'<g transform="translate(45 33) scale(.5)">'+shop+'</g>',
- mall:'<path fill="#9cddf4" d="M8 64V13H92V64Z"/>'+windows(17,19,8,2)+'<g transform="translate(0 20) scale(1 .7)">'+shop+'</g>',shop,
- station:'<path stroke="#aed7e5" stroke-width="5" d="M14 29V65M85 29V65"/><path fill="#20bbd6" d="M2 30Q50 -16 98 30Z"/><rect x="27" y="23" width="46" height="38" rx="10" fill="#f3f8ff"/><path fill="#254669" d="M32 30H68V44H32ZM34 61H42L37 69H26ZM58 61H66L74 69H63Z"/><path stroke="#fc7144" stroke-width="5" d="M32 52H41M59 52H68"/>',
- public:'<path fill="#7dc8ee" d="M4 26L50 4L96 26Z"/><path stroke="#eff8ff" stroke-width="9" d="M20 28V60M40 28V60M60 28V60M80 28V60M9 62H91"/>'}
- return '<svg class="building" viewBox="0 0 100 74" aria-hidden="true"><ellipse cx="50" cy="64" rx="48" ry="6" fill="#326483"/>'+art[key]+'</svg>'
-}
-function updateBuilding(){
- const keys=[['home','estate'],['factory','shed','service','farm'],['office','mall','shed','shop'],['station','public']]
- $('useArt').innerHTML=building(keys[s][$('use').selectedIndex])
-}
-function segment(i){s=i;$('segments').innerHTML=['Residential','Industrial','Commercial','Infrastructure'].map((x,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="segment('+j+')">'+building(['estate','factory','office','station'][j])+x+'</button>').join('')
+function segment(i){s=i;$('segments').innerHTML=sectorNames.map((x,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="if(s!=='+j+')segment('+j+')">'+sectorArt(j)+x+'</button>').join('')
 options('use',[['House','Housing development'],['Factory','Warehouse','Industrial support facilities','Farming / plantations / livestock'],['Retail / offices','Shopping centre','Warehouse','Small business / SME'],['Station / terminal','Public facility']][i])
 options('need',i?['Coloured roof / façade','Matt finish','Unpainted metal','Roof framing','Wall framing','Interior / partition']:['Cooler roof','Natural texture','Minimalist design','Silver roof / wall','Roof framing','Wall framing','Matt finish','Interior / partition','Metallic ZINCALUME®']);render()}
 function decide(base,w,k,y){
@@ -368,7 +350,7 @@ function toggleResult(){
 }
 function render(){
 $('profiles').textContent=""
-updateBuilding()
+picker(s)
 $('quick').textContent='Check target years'
 let base=(s?[6,5,8,4,4,7]:[0,1,2,3,4,4,5,7,8])[$('need').selectedIndex],k=$('kind').selectedIndex,y=Number($('years').value),w=/Warehouse|support|Farming|Small business/.test($('use').value),e=$('env').selectedIndex
 if(!$('years').validity.valid){$('output').textContent='Enter a whole number from 1 to 99.';return}

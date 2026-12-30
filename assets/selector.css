@@ -1,0 +1,65 @@
+#shortcuts button,#home #segments button{
+ position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;text-align:left;
+ background:linear-gradient(120deg,#234e7bdb,#102d51ef 62%,#0d2545ed);
+ border:1px solid #749fd15e;border-radius:12px;box-shadow:inset 0 1px #d0f4ff24,0 6px 14px #02122524;
+ transition:border-color .2s,background .2s
+}
+#shortcuts button::before,#segments button::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 22% 105%,#1599ff4f,transparent 55%)
+}
+#shortcuts button{padding:16px 12px;gap:9px;font-size:clamp(14px,1.09vw,18px)}
+#shortcuts .sector-art,#segments .sector-art{width:clamp(56px,5vw,76px);flex:none;filter:drop-shadow(0 4px 5px #0011298c)}
+#shortcuts button:hover,#home #segments button:hover{border-color:#95eaff}
+#home #segments button{padding:11px 12px;gap:10px;font-weight:700}
+#shortcuts button[aria-pressed=true],#home #segments button.on{
+ background:linear-gradient(112deg,#165c9f,#123f91 78%,#102f6c);border-color:#75dcff;color:white;box-shadow:inset 0 1px #ffffff40,0 3px 16px #009cff21
+}
+#segments .on:after,.pick-options button[aria-pressed=true]:after{
+ content:"✓";position:absolute;top:6px;right:6px;border-radius:50%;background:#98f1ff;color:#002551;
+ font:900 11px/15px Arial;width:15px;text-align:center
+}
+#home article:first-child{container-type:inline-size}
+#home .pick-mode{display:flex;gap:4px;align-items:center;margin:14px 0;border-block:1px solid #b2d3ff26;padding:8px 0}
+.pick-mode span{margin-right:auto;color:#cfdef3;font-size:13px;font-weight:600}
+#home .pick-mode button{font-size:13px;min-height:38px;padding:6px 12px}
+#home .pick-options,#home .year-presets{display:none}
+#home .pick-cards :is(.custom:has(#use,#need,#kind,#env),select:is(#use,#need,#kind,#env)){display:none}
+#home .pick-cards .pick-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 18px}
+#home .pick-cards .pick-need{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home .pick-options button{min-height:54px;position:relative;justify-content:flex-start;text-align:left;gap:9px;line-height:1.4;font-size:13px;padding:10px 19px 10px 10px;font-weight:600;overflow-wrap:anywhere}
+.pick-options svg{width:22px;height:22px;flex:none;color:#87caff}
+#home .pick-options button[aria-pressed=true],#home :is(.year-presets,.pick-mode) button[aria-pressed=true]{border-color:#66cfff;background:linear-gradient(120deg,#174e91,#103776);color:white}
+#home .pick-options button[aria-pressed=true] svg{color:#a6f4ff}
+#home .pick-options button:hover{border-color:#75d6ff}
+#home .target-row{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+#home .pick-cards .pick-kind{grid-template-columns:1fr;gap:5px;margin-bottom:12px}
+#home .pick-kind button{min-height:44px;padding-block:7px}
+#home .pick-cards .year-presets{display:flex;gap:4px;margin:5px 0 12px}
+#home .year-presets button{flex:1;padding:5px 0;min-height:40px;font-size:13px}
+#home .pick-cards #years{height:44px;margin:8px 0 0}
+@container (max-width:520px){
+ #home #segments button{gap:6px;padding:10px 7px;font-size:13px}
+ #home #segments .sector-art{width:46px}
+ #home .pick-options button{flex-direction:column;justify-content:center;text-align:center;padding:9px 5px;font-size:12px;gap:5px}
+ #home .pick-options button[aria-pressed=true]:after{width:13px;line-height:13px;top:4px;right:4px}
+ #home .pick-cards .target-row{grid-template-columns:1fr;gap:0}
+ #home .pick-cards .pick-kind{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .pick-cards .target-row>div:last-child{display:flex;gap:8px;align-items:end;margin-bottom:16px}
+ #home .target-row>div:last-child label{flex:0 0 35%}
+ #home .pick-cards .year-presets{flex:1;margin:0}
+ #home .year-presets button{height:44px}
+}
+@container (max-width:390px){
+ #home #segments button{flex-direction:column;font-size:12px;gap:2px;padding:7px 2px}
+ #home #segments .sector-art{width:56px}
+ #home .pick-need button{font-size:11.5px}
+}
+@media(min-width:971px) and (max-width:1150px){
+ #shortcuts button{padding:12px 8px;gap:5px;font-size:13px}
+ #shortcuts .sector-art{width:47px}
+}
+@media(max-width:550px){
+ #shortcuts button{flex-direction:column;padding:10px 3px;gap:3px;font-size:13px}
+ #shortcuts svg:last-child{position:absolute;right:8px;top:8px;width:15px;height:15px}
+ #shortcuts .sector-art{width:62px}
+}
