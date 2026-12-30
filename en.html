@@ -182,7 +182,7 @@ header{padding-block:3px}
 <p>Choose materials by building type, compare durability and estimate residential roofing costs.</p>
 <div class="actions">
 <button onclick="startSelector()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 11 12 2l10 9h-3v10H5V11Z"/></svg>Choose products</button>
-<button id="estimateLink" onclick="openPanel(5)">Estimate costs</button>
+<button id="estimateLink" onclick="openPanel(4)">Estimate costs</button>
 </div>
 </div>
 <div class="sectors">
@@ -204,9 +204,13 @@ header{padding-block:3px}
 <div class=row style="margin-top:20px"><label>Warranty type<select id=coverage><option>Corrosion perforation</option><option>Colour</option></select></label><label>Target (years)<input id=goal type=number min=1 max=99 placeholder="All"></label></div>
 <div id=limits aria-live=polite></div><p>Check the terms and project eligibility before confirming coverage.</p></section></div>
 <div id=alur hidden><h2>Customer service workflow</h2>
-<section id=sop><div class=row><small>Steel Solutions · SOP v1.0 · Updated workflow</small><select aria-label="Customer enquiry" id=channel></select></div><div id=route></div>
+<div class="cs-switch" role="tablist" aria-label="Customer Service">
+<button role="tab" aria-selected="true" id="cs-flow" aria-controls="sop">Communication flow</button>
+<button role="tab" aria-selected="false" id="cs-contact" aria-controls="contact" tabindex="-1">Contact Person</button>
+</div>
+<section id=sop role="tabpanel" aria-labelledby="cs-flow"><div class=row><small>Steel Solutions · SOP v1.0 · Updated workflow</small><select aria-label="Customer enquiry" id=channel></select></div><div id=route></div>
 <details><summary>Contact rules, working hours & escalation</summary><p>Monday–Friday, Jakarta time • CS 09:00–18:00 • Internal teams 08:00–17:00. A lead referred at 16:00 must be contacted by 09:00 the next business day.</p><p>Once CS refers a lead, internal staff may contact the customer by phone, WhatsApp or email. CS may share the internal contact details. If contacted directly, respond and notify CS. Return unrelated questions to CS.</p><p>Do not exchange contact details between customers and external partners. Roll formers, RF sales, logistics and installers communicate through CS. Direct customers back to CS if they contact a partner.</p><p class=gold>Pending approval • After two working hours without a response, contact the backup. Escalate unresolved cases to Customer Experience at close of business. The technical backup is unassigned. Sales and BD routing and Sales backup arrangements are pending approval.</p></details></section>
-</div><div id=contact hidden><h2>Contact Person</h2>
+<div id=contact hidden role="tabpanel" aria-labelledby="cs-contact">
 <section id=contacts>
 <div class=grid><div class=box><small class=green>Internal · Direct contact</small><h3>CS → Technical Marketing or Sales/BD</h3><p>After CS refers the request, the assigned person may contact the customer by phone, WhatsApp or email. CS may share internal contact details. Make initial contact within two working hours.</p><p>If contacted directly, respond and notify CS for logging in Barantum CRM System. Return unrelated topics to CS. Report outcomes and follow-up to CS on the same business day.</p></div>
 
@@ -214,7 +218,7 @@ header{padding-block:3px}
 <div class=row><div><small>SOP · Table 5</small><h3>Primary and backup contacts</h3></div><input id=search type=search aria-label="Search contacts" placeholder="Search name or role…"></div>
 <table><thead><tr><th>Role</th><th>Primary</th><th>Backup</th></tr></thead><tbody id=people></tbody></table><p hidden id=empty>No match. Try a different name or role.</p>
 <p>CS owns each lead through closure. Log all information, communications, decisions and status changes in Barantum CRM System.</p></section>
-</div><div id=produk hidden><div class=rail><a class=brand href="#p0"><img src="zacs.png" alt="BlueScope Zacs">5 variants</a><a class=brand href="#p5"><img src="Colorbond.svg" alt="COLORBOND">Matt & colours</a><a class=brand href="#kirana"><img src="Kirana.svg" alt="KIRANA">14 colours</a><a class=brand href="#p8"><img src="Zincalume.svg" alt="ZINCALUME">Metallic</a></div><h2>Product comparison</h2><p>BlueScope warranty periods cover corrosion perforation and colour retention where applicable. Actual product life can be much longer.</p><button class=palbtn onclick="showColors(0)">Browse all colour palettes</button><div id=cards></div>
+</div></div><div id=produk hidden><div class=rail><a class=brand href="#p0"><img src="zacs.png" alt="BlueScope Zacs">5 variants</a><a class=brand href="#p5"><img src="Colorbond.svg" alt="COLORBOND">Matt & colours</a><a class=brand href="#kirana"><img src="Kirana.svg" alt="KIRANA">14 colours</a><a class=brand href="#p8"><img src="Zincalume.svg" alt="ZINCALUME">Metallic</a></div><h2>Product comparison</h2><p>BlueScope warranty periods cover corrosion perforation and colour retention where applicable. Actual product life can be much longer.</p><button class=palbtn onclick="showColors(0)">Browse all colour palettes</button><div id=cards></div>
 <section id=kirana><small>KIRANA® brochure · 6 July 2026</small><h2>KIRANA® for business premises and interiors</h2><div class=grid id=apps></div>
 <details><summary>Composition, dimensions and authenticity</summary><p>The alloy contains 55% aluminium, 43.5% zinc and 1.5% silicon. AZ100 coating is approximately 27 microns thick. Both G300 and G550 support roll forming. G300 is better for bending.</p><p>Thicknesses in mm • 0.30 / 0.35 / 0.40 / 0.45 / 0.60 / 0.70. Width 914–1,219 mm. Other sizes on request. Check the KIRANA® and NS BlueScope Indonesia markings on the back edge of the coil and the SNI 8305:2019 mark.</p></details>
 <details><summary>14 Indonesian colours</summary><p>Hitam Riam, Coklat Naha, Merah Martapura, Merah Memberamo, Hijau Lematang, Hijau Haruan, Biru Bogowonto, Biru Belawan, Abu Asahan, Perak Wamena, Abu Angkola, Coklat Konoweha, Putih Patanu and Putih Ampana. Approve colours with physical samples.</p></details></section>
@@ -223,17 +227,34 @@ header{padding-block:3px}
 const $=id=>document.getElementById(id),icons=['M3 10L12 3L21 10V21H3Z M9 21V13H15V21','M3 21V10L10 6V11L17 7V3H21V21Z M6 16H9M12 16H15','M4 21V3H16V21M16 10H21V21H2M8 7H12M8 11H12M8 15H12','M2 16H22M6 21V4M18 21V4M2 14L6 5Q12 22 18 5L22 14','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z M8 11L11 14L16 9','M3 4H21V17H10L4 21V17H3Z M7 9H17M7 13H13','M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12M2 17L12 22L22 17']
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
 icons.push('M4 21V18Q4 13 12 13Q20 13 20 18V21ZM16 6A4 4 0 1 1 8 6A4 4 0 1 1 16 6');
-const panels=['home','durabilitas','alur','contact','produk','estimate','visualizer']
-$('menu').innerHTML=['Home','Durability','CS flow','Contact Person','Products','Calculator','Visualizer (beta)'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+(i===5?'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 7h10M7 11h2m2 0h2m2 0h2M7 15h2m2 0h2m2 0h2M7 19h2m2 0h6"/></svg>':icon([0,4,5,7,6,6][i]))+x+'</a>').join('')
+const panels=['home','durabilitas','alur','produk','estimate','visualizer']
+$('menu').innerHTML=['Home','Durability','CS flow','Products','Calculator','Visualizer (beta)'].map((x,i)=>'<a href="#'+panels[i]+'" aria-controls="'+panels[i]+'" aria-current="'+(i?'false':'page')+'" class="'+(i?'':'on')+'">'+(i===4?'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 7h10M7 11h2m2 0h2m2 0h2M7 15h2m2 0h2m2 0h2M7 19h2m2 0h6"/></svg>':icon([0,4,5,6,6][i]))+x+'</a>').join('')
 const links=document.querySelectorAll('#menu a')
 addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scrolled",scrollY>20),{passive:true})
-$('estimateLink').prepend(links[5].querySelector('svg').cloneNode(true))
+$('estimateLink').prepend(links[4].querySelector('svg').cloneNode(true))
 $('shortcuts').innerHTML=['Residential','Industrial','Commercial','Infrastructure'].map((label,i)=>
  '<button onclick="startSelector('+i+')">'+icon(i)+label+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>').join('')
 function startSelector(n){
  if(n!==undefined && n!==s) segment(n)
  $('home').scrollIntoView({block:'start'})
 }
+const csTabs=[$('cs-flow'),$('cs-contact')]
+function showCS(index){
+ csTabs.forEach((button,i)=>{
+  button.tabIndex=i===index?0:-1
+  button.setAttribute('aria-selected',String(i===index))
+  $(button.getAttribute('aria-controls')).hidden=i!==index
+ })
+}
+csTabs.forEach((button,i)=>{
+ button.onclick=()=>showCS(i)
+ button.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+  e.preventDefault()
+  const next=e.key==='Home'?0:e.key==='End'?1:1-i
+  showCS(next);csTabs[next].focus()
+ }
+})
 function openPanel(index){
  $('intro').hidden=index!==0
  active=index
@@ -401,7 +422,7 @@ $('channel').onchange=route;route();segment(0);for(let id of ['use','need','kind
 const fields=['use','need','kind','env','years','coverage','goal','channel','search']
 function language(code){
  if(code===document.documentElement.lang)return
- window.saveVisual?.();window.saveEstimate?.();const state={s,active,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
+ window.saveVisual?.();window.saveEstimate?.();const state={s,active,cs:$('contact').hidden?0:1,expanded:$('quick').getAttribute('aria-expanded'),values:fields.map(id=>$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value)}
  try{sessionStorage.setItem('nsbi-state',JSON.stringify(state));localStorage.setItem('nsbi-lang',code)}catch{}
  location.replace(code==='en'?'en.html':'index.html')
 }
@@ -412,7 +433,7 @@ try{
   const state=JSON.parse(stored)
   segment(state.s);$('quick').setAttribute('aria-expanded',state.expanded)
   fields.forEach((id,i)=>{const el=$(id);el[el.tagName==='SELECT'?'selectedIndex':'value']=state.values[i]})
-  render();$('channel').selectedIndex=state.values[7];route();compareLimits();findPic($('search').value);openPanel(state.active)
+  render();$('channel').selectedIndex=state.values[7];route();compareLimits();findPic($('search').value);showCS(state.cs||0);openPanel(state.active)
  }else if(document.documentElement.lang==='id'&&localStorage.getItem('nsbi-lang')==='en')location.replace('en.html')
 }catch{}
 for(const id of ['use','need','kind','env','coverage','channel']){
@@ -424,4 +445,4 @@ for(const id of ['use','need','kind','env','coverage','channel']){
  new MutationObserver(update).observe(el,{childList:true});update()
  if(id==='channel')document.addEventListener('input',update)
 }
-</script><script src="estimate.js"></script><script src="assets/visual.js"></script></html>
+</script><script src="estimate.js"></script><script src="assets/orbit.js"></script><script src="assets/visual.js"></script></html>

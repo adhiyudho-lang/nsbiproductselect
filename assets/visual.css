@@ -5,8 +5,7 @@
 @media(max-width:970px){#menu a{font-size:10px;letter-spacing:0}}
 @media(max-width:700px){
  #menu{display:grid;grid-template-columns:repeat(12,1fr);height:88px}
- #menu a{grid-column:span 3;font-size:clamp(9px,2.65vw,12px);white-space:normal}
- #menu a:nth-child(n+5){grid-column:span 4}
+ #menu a{grid-column:span 4;font-size:clamp(9px,2.65vw,12px);white-space:normal}
  body{--bar:142px}
 }
 #visualizer{--line:#42608a}
@@ -56,3 +55,11 @@
 #visualizer .v-reference>a{width:80px;flex:none}
 .v-reference img{display:block;width:100%;border-radius:6px}
 #visualizer[aria-busy=true] canvas{opacity:.55}
+.v-orbit{display:flex;align-items:center;gap:8px}
+#visualizer .v-orbit button{min-width:54px;padding:6px 10px}
+#visualizer .v-orbit input{width:auto;min-width:55px;cursor:pointer}
+.v-orbit output{min-width:34px;text-align:right;color:var(--c);font-variant-numeric:tabular-nums}
+#visualizer #v-tip{margin:5px 0 9px}
+#v-photo{touch-action:pan-x pinch-zoom;cursor:grab;user-select:none}
+#v-photo:active{cursor:grabbing}
+#v-photo:focus-visible{outline:2px solid var(--c);outline-offset:-3px}

@@ -7,26 +7,24 @@ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const colors=i=>shades[i][0].split('|').map((label,n)=>({label,hex:shades[i][1].split(' ')[n]}))
 // Coordinates in the original photographs. The quadrilateral defines material
 // axes; the path clips that plane around windows, flashing and other objects.
-const scenes=[
- {w:899,h:1600,src:'assets/facade.jpg',wall:[
-  [[36,346,448,188,438,621,18,704],'M34 345L447 188 612 437 610 445 493 511 491 534 326 471 322 602 279 590 282 540 63 474 32 698 17 710 46 407 75 378 30 363Z M328 486L430 523 384 555 383 596 328 580Z M328 591L384 607 384 620 328 604Z'],
-  [[496,511,607,448,609,686,490,649],'M497 514L607 449 610 683 488 649 491 536 498 537Z'],
-  [[623,452,739,377,761,795,625,742],'M624 452L738 378 850 543 869 752 827 743 818 617 674 573 675 698 627 687Z M768 792L849 775 855 817 768 801Z']
- ]},
- {w:1130,h:878,src:'assets/house.jpg',roof:[
+const original={w:1130,h:878,src:'assets/house.jpg',roof:[
   [[200,47,822,252,1056,399,439,319],'M201 48L548 157 544 179 560 186 570 187 565 163 761 226 762 231 798 252 829 260 1053 397 439 319Z M672 213L713 225 765 260 753 265 715 253Z']
  ],wall:[
   [[440,323,1058,401,1052,626,440,851],'M440 324L1057 401 1052 625 440 849Z M682 405L729 410 729 490 682 492Z M810 415L834 417 830 601 806 606Z M917 541L993 531 992 565 917 582Z M590 621L616 619 616 639 590 642Z']
  ]}
-]
-const initial=()=>({scene:1,wall:{on:true,brand:1,n:3,id:''},roof:{on:true,brand:0,n:0,id:''}})
+const initial=()=>({wall:{on:true,brand:1,n:3,id:''},roof:{on:true,brand:0,n:0,id:''}})
 let state=initial(),items=[],loaded,serial=0
 try{const prior=sessionStorage.getItem('visual-state');if(prior)state=JSON.parse(prior);sessionStorage.removeItem('visual-state')}catch{}
 window.saveVisual=()=>{try{sessionStorage.setItem('visual-state',JSON.stringify(state))}catch{}}
 const root=$('visualizer')
 root.innerHTML=`<h2>Visualizer (beta)</h2><div class="v-layout">
-<div class="v-view"><div class="v-line" id="v-scenes"></div>
-<div class="v-stage" id="v-stage"><canvas hidden id="v-photo" role="img" aria-label="${t('Pratinjau material','Material preview')}"></canvas><div id="v-empty"></div></div>
+<div class="v-view"><div class="v-orbit">
+<button id="v-flat" aria-pressed="true">${t('Foto','Photo')}</button>
+<button id="v-model" aria-pressed="false">3D</button>
+<input id="v-angle" type="range" min="0" max="78" step="1" value="22" aria-label="${t('Elevasi kamera 3D','3D camera elevation')}">
+<output id="v-degrees" for="v-angle">22°</output></div>
+<p id="v-tip">${t('Geser rumah ke atas atau bawah untuk memutar tampilan 3D.','Drag the house up or down to rotate the 3D view.')}</p>
+<div class="v-stage" id="v-stage"><canvas hidden id="v-photo" tabindex="0" aria-describedby="v-tip" role="img" aria-label="${t('Pratinjau material','Material preview')}"></canvas><div id="v-empty"></div></div>
 <div class="v-line v-compare"><span>${t('Sebelum','Before')}</span><input id="v-split" type="range" min="0" max="100" value="100" aria-label="${t('Bandingkan foto asli dan simulasi','Compare original and simulation')}"><span>${t('Sesudah','After')}</span></div>
 <div class="v-line"><button id="v-reset">↺ Reset</button><button id="v-save">↓ ${t('Unduh hasil','Download result')}</button></div>
 <p>${t('Geser untuk membandingkan. Unduhan berisi hasil simulasi penuh. Warna dan pola hanya ilustrasi. Cocokkan dengan sampel fisik.','Slide to compare. Downloads show the full simulation. Colours and patterns are illustrative. Check physical samples.')}</p>
@@ -47,10 +45,7 @@ function status(k){
  return '<p class="v-status"><b class="'+(found?'green':'gold')+'">'+(found?t('Varian tercantum di SSBB','Variant listed on SSBB'):t('Simulasi · Perlu konfirmasi CS','Simulation · Confirm with CS'))+'</b> · <a href="https://bluescopestore.ssbb.co.id/'+p.id+'.html" target="_blank" rel="noopener">SSBB ↗</a></p>'
 }
 function fields(){
- const scene=scenes[state.scene]
- $('v-scenes').innerHTML=[t('1 · Dinding','1 · Wall'),t('2 · Atap & dinding','2 · Roof & wall')].map((x,i)=>'<button aria-pressed="'+(state.scene===i)+'" data-scene="'+i+'">'+x+'</button>').join('')
- $('v-fields').innerHTML=surfaces.filter(k=>scene[k]).map(k=>{
-  const a=state[k],list=products(k)
+ $('v-fields').innerHTML=surfaces.map(k=>{  const a=state[k],list=products(k)
   if(!list.some(p=>p.id===a.id))a.id=(list.find(p=>p.title.includes(k==='wall'?'Natural SPANDEK':'Cool TRIMDEK'))||list[0])?.id||''
   const label=labels[k]
   return `<div class="v-line"><label class="v-check"><input type="checkbox" data-toggle="${k}" ${a.on?'checked':''}>${label}</label></div>
@@ -64,7 +59,6 @@ function fields(){
 }
 function choose(el){
  const d=el.dataset
- if(d.scene!==undefined){if(+d.scene!==state.scene){state.scene=+d.scene;fields();load()}return}
  if(d.toggle)state[d.toggle].on=el.checked
  else if(d.profile)state[d.profile].id=el.value
  else if(d.brand)Object.assign(state[d.brand],{brand:+el.value,n:0})
@@ -75,54 +69,46 @@ function choose(el){
  root.querySelector('[data-'+key+'="'+d[key]+'"]'+(d.surface?'[data-color="'+d.color+'"]':''))?.focus({preventScroll:true})
  render()
 }
-root.addEventListener('click',e=>{const b=e.target.closest('[data-scene],[data-surface]');if(b)choose(b)})
+root.addEventListener('click',e=>{const b=e.target.closest('[data-surface]');if(b)choose(b)})
 root.addEventListener('change',e=>choose(e.target))
-$('v-reset').onclick=()=>{state={...initial(),scene:state.scene};surfaces.forEach(k=>state[k].on=false);fields();render()}
-save.onclick=()=>buffer.toBlob(blob=>{
+$('v-reset').onclick=()=>{state=initial();orbit.reset();surfaces.forEach(k=>state[k].on=false);fields();render()}
+save.onclick=()=>orbit.exportView().toBlob(blob=>{
  if(!blob)return
  const link=document.createElement('a')
- link.href=URL.createObjectURL(blob);link.download='NSBI-Visualizer-'+(state.scene+1)+'.png';link.click()
+ link.href=URL.createObjectURL(blob);link.download='NSBI-Visualizer.png';link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 },'image/png')
-// Built-in examples for use when the matching local photograph isn't loaded.
-const demo=[
- {w:330,h:677,src:'assets/featured-banner-wall.jpg',wall:[
- [[55,141,330,133,330,342,50,373],'M55 141L330 133 329 342 282 346 270 331 243 350 51 372Z M124 237L249 228 260 235 256 313 135 325 123 322Z'],
- [[0,131,55,141,50,373,0,358],'M0 132L55 141 51 372 35 364 34 318 28 318 30 235 0 227Z']]},
- {w:1423,h:1105,src:'assets/reference-house.png',roof:[
+const demo={w:1423,h:1105,src:'assets/reference-house.png',roof:[
  [[249,56,1047,325,1332,508,555,403],'M250 58L690 198 685 223 699 232 718 239 714 206 958 285 959 289 1009 323 1046 332 1047 326 1330 506 556 402Z M846 275L852 268 907 289 961 328 960 334 910 320Z']
  ],wall:[
  [[554,407,1333,510,1327,789,553,1071],'M554 407L1333 510 1327 789 553 1071Z M860 513L919 518 919 619 859 621Z M1021 524L1050 527 1047 759 1017 766Z M1156 684L1252 671 1251 716 1156 735Z M744 785L762 781 773 785 772 800 757 804 744 801Z M1102 723L1122 720 1122 734 1102 738Z M1283 689L1303 686 1303 697 1283 701Z']
  ]}
-]
-const original=scenes.slice(),local=[]
-scenes.splice(0,2,...demo)
+let scene=demo,local
 const importBox=document.createElement('details')
 importBox.innerHTML='<summary>'+t('Gunakan foto referensi','Use reference photo')+'</summary><p></p><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="'+t('Foto referensi','Reference photo')+'"><button>'+t('Pakai gambar bawaan','Use default image')+'</button>'
 $('v-stamp').after(importBox)
 const sourceNote=document.createElement('p')
-$('v-scenes').after(sourceNote)
+$('v-tip').after(sourceNote)
 importBox.querySelector('button').onclick=()=>{
- const i=state.scene
- if(local[i])URL.revokeObjectURL(local[i])
- local[i]=null;scenes[i]=demo[i];load()
+ if(local)URL.revokeObjectURL(local)
+ local=null;scene=demo;load()
 }
 importBox.querySelector('input').onchange=async e=>{
- const file=e.target.files[0],i=state.scene
+ const file=e.target.files[0]
  if(!file)return
  e.target.value=''
  const url=URL.createObjectURL(file),img=new Image()
  img.src=url
  try{
   await img.decode()
-  const {w,h}=original[i]
+  const {w,h}=original
   if(Math.abs(img.width/img.height-w/h)>.012)throw Error()
-  if(local[i])URL.revokeObjectURL(local[i])
-  local[i]=url;scenes[i]={...original[i],src:url}
-  if(i===state.scene)load()
+  if(local)URL.revokeObjectURL(local)
+  local=url;scene={...original,src:url}
+  load()
  }catch{
   URL.revokeObjectURL(url)
-  importBox.querySelector('p').textContent=t('Pilih foto referensi tanpa potongan.','Choose the uncropped reference photo.')+' '+original[i].w+' × '+original[i].h
+  importBox.querySelector('p').textContent=t('Pilih foto referensi tanpa potongan.','Choose the uncropped reference photo.')+' '+original.w+' × '+original.h
  }
 }
 // Invert a planar perspective projection so ribs converge towards the vanishing point.
@@ -186,8 +172,7 @@ function masks(scene,img){
   const ao=c.getImageData(0,0,w,h).data,uv=projection(quad)
   // Diffuse illumination is fitted across each plane. No old cladding
   // pixels or high-frequency edges enter the replacement material.
-  const room=scene.roof,wide=room?10.8:Math.hypot(quad[2]-quad[0],quad[3]-quad[1])/(scene.w===330?74:98)
-  const tall=room?(k==='roof'?4.35:4.5):Math.hypot(quad[6]-quad[0],quad[7]-quad[1])/(scene.w===330?74:98)
+  const wide=10.8,tall=k==='roof'?4.35:4.5
   let n=0
   for(let i=3;i<mask.length;i+=4)if(mask[i])n++
   const pixels=new Float32Array(n*6)
@@ -202,7 +187,7 @@ function masks(scene,img){
    pixels[ptr++]=j;pixels[ptr++]=u;pixels[ptr++]=v
    pixels[ptr++]=mask[j+3]/255;pixels[ptr++]=du*wide
    let shadow=.68+.32*ao[j+3]/255
-   if(room&&k==='roof'){
+   if(k==='roof'){
     const scale=scene.w/1130
     const x=X/scale,y=Y/scale
     shadow*=1-.35*Math.exp(-(((x-544)/22)**2+((y-182)/9)**2))
@@ -261,30 +246,32 @@ async function render(){
   else missing.push(labels[layer.k])
  })
  $('v-warning').textContent=missing.length?[...new Set(missing)].join(', ')+t(' · Foto profil belum tersedia. Bidang asli dipertahankan.',' · Profile photo unavailable. Original surface retained.'):''
- out.putImageData(frame,0,0);split.value=100;compare()
+ out.putImageData(frame,0,0);orbit.update(Object.fromEntries(layers.map((l,i)=>[l.k,sheets[i]])));split.value=100;compare()
  save.disabled=missing.length>0;split.disabled=false
  root.setAttribute('aria-busy','false')
 }
+const orbit=window.nsbiHouse({photo,buffer,split,t,state:()=>state,apply,refresh:compare})
 function compare(){
  if(!loaded)return
  const {width:w,height:h}=photo,cut=Math.round(w*(1-split.value/100))
+ if(orbit.active){orbit.draw(ctx,cut);return}
  ctx.drawImage(loaded,0,0,w,h)
  if(cut<w)ctx.drawImage(buffer,cut,0,w-cut,h,cut,0,w-cut,h)
  if(cut>0&&cut<w){ctx.fillStyle='white';ctx.fillRect(cut-1,0,3,h)}
 }
 split.oninput=compare
 async function load(){
- const ticket=++serial,scene=scenes[state.scene],ref=original[state.scene]
+ const ticket=++serial,ref=original
  loaded=null;layers=[];photo.hidden=true;split.disabled=save.disabled=true
- sourceNote.textContent=scene===demo[state.scene]?(state.scene?t('Rekonstruksi AI dari foto referensi','AI reconstruction of reference photo'):t('Foto contoh SSBB','SSBB sample photo')):t('Foto referensi','Reference photo')
- importBox.querySelector('p').textContent=t('Hanya untuk foto referensi ','Only for reference photo ')+(state.scene+1)+' ('+ref.w+' × '+ref.h+'). '+t('Foto diproses di perangkat Anda.','Processed on your device.')
+ sourceNote.textContent=scene===demo?t('Rekonstruksi AI dari foto referensi','AI reconstruction of reference photo'):t('Foto referensi','Reference photo')
+ importBox.querySelector('p').textContent=t('Hanya untuk foto referensi ','Only for reference photo ') +' ('+ref.w+' × '+ref.h+'). '+t('Foto diproses di perangkat Anda.','Processed on your device.')
  const empty=$('v-empty')
  empty.hidden=false;empty.textContent=t('Memuat…','Loading…')
  try{
   const img=new Image();img.src=scene.src;await img.decode()
   if(ticket!==serial)return
   photo.width=buffer.width=scene.w;photo.height=buffer.height=scene.h
-  if(scene===demo[0]){photo.width=buffer.width=546;photo.height=buffer.height=1120}
+  orbit.clear()
   masks(scene,img);loaded=img;await render();if(ticket!==serial)return
   empty.hidden=true;photo.hidden=false
  }catch{if(ticket===serial)empty.textContent=t('Foto tidak dapat dibuka.','Unable to open photo.')}

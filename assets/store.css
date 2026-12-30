@@ -72,3 +72,6 @@ main small,main label{color:#b3d9ff}
 }
 @media(max-height:440px){header{position:relative}html{scroll-padding-top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cs-switch{display:flex;max-width:510px;margin:0 0 16px;gap:6px;padding:4px;background:#081930;border:1px solid var(--b);border-radius:10px}
+.cs-switch button{flex:1;font-weight:700;font-size:clamp(12px,2vw,15px);border-color:transparent;min-height:44px;padding:6px;color:#c7ddff}
+.cs-switch button[aria-selected=true]{background:#114eb4;color:white;border-color:#6db1ff}
