@@ -1,190 +1,158 @@
-// Orthographic orbit, metres. X follows the ridge; Y crosses the gable; Z is up.
-// Canvas projects each planar face independently, including on devices without WebGL.
-window.nsbiHouse=function({photo,buffer,split,t,state,apply,refresh}){
+// Reproject the reference photograph and its material composite through the
+// same perspective camera. Depth is relative to the closest building corner.
+window.nsbiHouse=function({photo,buffer,original,t,refresh}){
  const el=id=>document.getElementById(id)
- const angle=el('v-angle'),flat=el('v-flat'),model=el('v-model'),degrees=el('v-degrees')
- let active=false,drag,frame,cache={},sheets={},sheetViews={},dirty=true
- const W=10.8,D=6.6,H=4.5,R=7.34
- function redraw(){
-  if(!frame)frame=requestAnimationFrame(()=>{frame=null;refresh()})
- }
- function view(on,value=+angle.value){
-  dirty=true
+ const flat=el('v-flat'),model=el('v-model'),home=el('v-home'),degrees=el('v-degrees')
+ let active=false,drag,frame,yaw=0,rise=0
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
+ function view(on,x=yaw,y=rise){
   active=on
-  angle.value=Math.round(value)
-  degrees.textContent=angle.value+'°'
+  yaw=clamp(Math.round(x),-10,10)
+  rise=clamp(Math.round(y),0,15)
+  home.hidden=degrees.hidden=!on
+  degrees.textContent='↑ '+rise+'°  '+(yaw<0?'←':yaw>0?'→':'↔')+' '+Math.abs(yaw)+'°'
   model.setAttribute('aria-pressed',String(on))
   flat.setAttribute('aria-pressed',String(!on))
-  el('v-tip').textContent=on?t('Model perkiraan • Geser vertikal untuk mengubah sudut.','Approximate model • Drag vertically to change the angle.'):t('Geser rumah ke atas atau bawah untuk memutar tampilan 3D.','Drag the house up or down to rotate the 3D view.')
-  redraw()
+  photo.classList.toggle('rotating',on)
+  el('v-tip').textContent=on?t('Geser ke atas hingga 15° atau ke kiri dan kanan hingga 10°. Perspektif diperkirakan dari satu foto.','Drag up to 15° or sideways up to 10° each way. Perspective estimated from one photo.'):t('Pilih 3D untuk menggeser sudut pandang.','Select 3D to adjust the view.')
+  if(!frame)frame=requestAnimationFrame(()=>{frame=null;refresh()})
  }
- angle.oninput=()=>view(true)
+ const resetView=()=>view(true,0,0)
+ home.onclick=resetView
+ // Some touch browsers suppress the first synthetic click after a drag.
+ home.onpointerup=e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&document.elementFromPoint(e.clientX,e.clientY)===home)resetView()
+ }
  model.onclick=()=>view(true)
  flat.onclick=()=>view(false)
  photo.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return
-  drag={id:e.pointerId,start:e.clientY,a:+angle.value}
+  if(!active||!e.isPrimary||e.button!==0)return
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,rise}
   photo.setPointerCapture(e.pointerId)
  }
  photo.onpointermove=e=>{
-  if(drag?.id!==e.pointerId)return
-  const dy=drag.start-e.clientY
-  if(Math.abs(dy)>2||active)view(true,drag.a+dy*95/photo.clientHeight)
+  if(!active||drag?.id!==e.pointerId)return
+  view(true,drag.yaw+(e.clientX-drag.x)*30/photo.clientWidth,drag.rise+(drag.y-e.clientY)*32/photo.clientHeight)
  }
  photo.onlostpointercapture=()=>{drag=null}
  photo.onkeydown=e=>{
-  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();view(true,+angle.value+(e.key==='ArrowUp'?4:-4))}
+  const dir={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+  if(dir){e.preventDefault();view(true,yaw+dir[0],rise+dir[1])}
+  if(e.key==='Home'&&active){e.preventDefault();home.click()}
   if(e.key==='Escape')view(false)
  }
- function make(w,h){
-  const c=document.createElement('canvas');c.width=w;c.height=h;return c
+
+ // Gable, eaves, ridge and footprint in the 1423 x 1105 reference.
+ // The outside ring holds the photograph edges in place as the camera moves.
+ const house=[[250,56,1.21],[124,510,1.33],[125,752,1.33],[553,1071,1],
+              [1327,789,1.68],[1333,510,1.68],[1047,325,1.89],[554,406,1]]
+ const rim=[[250,0],[0,510],[0,1105],[553,1105],[1423,1105],[1423,510],[1423,0]]
+ const faces=[[0,1,7],[1,2,7],[2,3,7],[3,4,7],[4,5,7],[5,6,7],[6,0,7]]
+ for(let i=1;i<6;i++){
+  const j=i+1
+  faces.push([i,i+8,j],[j,i+8,j+8])
  }
- // Build the same material map in world space instead of sampling a flattened
- // screenshot. The cutouts and the other roof slope get their own geometry.
- function surface(k,before){
-  const mat=before?null:sheets[k],a=state()[k]
-  const key=mat?[k,a.id,a.brand,a.n].join('-'):k
-  if(cache[key])return cache[key]
-  const w=1296,h=k==='roof'?522:540,c=make(w,h),g=c.getContext('2d')
-  if(mat){
-   const img=g.createImageData(w,h),stride=32,pixels=new Float32Array(w*stride*6)
-   img.data.fill(255)
-   for(let y=0;y<h;y+=stride){
-    const count=Math.min(stride,h-y)*w
-    for(let i=0;i<count;i++){
-     const j=i*6,x=i%w,v=y+Math.floor(i/w)
-     pixels[j]=(y*w+i)*4;pixels[j+1]=x/120;pixels[j+2]=v/120
-     pixels[j+3]=1;pixels[j+4]=1/120;pixels[j+5]=(k==='wall'?.88:1.04)*(1-.14*v/h)
+ // Fill the upper left corner separately.
+ rim.push([0,0])
+ faces.push([8,9,15],[0,9,1],[0,8,9])
+ // Keep both chimney silhouettes aligned with their bases on the ridge.
+ rim.push([700,140],[1004,152],[700,0],[1004,0])
+ faces.push([0,16,8],[8,16,18],[16,17,18],[18,17,19],[19,17,14],[14,17,6],
+            [0,6,16],[16,6,17])
+ const points=[...house,...rim]
+ function project(weights){
+  const a=yaw*Math.PI/180,b=rise*Math.PI/180,f=940,pivot=1.24
+  const c=Math.cos(a),s=Math.sin(a),u=Math.cos(b),v=Math.sin(b)
+  const coords=house.map(([x,y,z])=>{
+   const X=(x-711)*z/f,Y=(y-552)*z/f,Z=z-pivot
+   const depth=s*X+c*Z
+   const scale=f/(pivot+depth)
+   return [711+scale*(c*X-s*Z),552+scale*(u*Y-v*depth)]
+  })
+  // Ease the framing back just enough to retain the whole roof and foundation.
+  const fit=Math.min(1,...coords.map(([x,y])=>Math.min(680/Math.abs(x-711),527/Math.abs(y-552))))
+  const out=coords.map(([x,y])=>[711+fit*(x-711),552+fit*(y-552)]).concat(rim)
+  for(const i of [16,17]){
+   const [x,y]=points[i],k=(x-250)/797
+   const weight=k*weights[6]/((1-k)*weights[0]+k*weights[6])
+   const X=out[0][0]*(1-weight)+out[6][0]*weight
+   const Y=out[0][1]*(1-weight)+out[6][1]*weight
+   out[i]=[X,Y+(y-56-k*269)*fit]
+   out[i+2]=[X,0]
+  }
+  out[8]=[out[0][0],0]
+  out[9]=[0,out[1][1]]
+  out[11]=[out[3][0],1105]
+  out[13]=[1423,out[5][1]]
+  return out
+ }
+
+ // Perspective-correct scanlines keep adjacent faces seamless without a GPU.
+ let before,after,output
+ function render(g,cut){
+  const {width:w,height:h}=photo
+  if(!before){
+   const tmp=document.createElement('canvas')
+   tmp.width=w;tmp.height=h
+   const ctx=tmp.getContext('2d')
+   ctx.drawImage(original(),0,0,w,h)
+   before=ctx.getImageData(0,0,w,h).data
+   output=g.createImageData(w,h)
+  }
+  if(!after)after=buffer.getContext('2d').getImageData(0,0,w,h).data
+  const pixels=output.data
+  const a=yaw*Math.PI/180
+  const weights=house.map(([x,y,z])=>1.24/z+Math.sin(a)*(x-711)/940+Math.cos(a)*(1-1.24/z))
+  const dst=project(weights)
+  const verts=points.map(([x,y],i)=>{
+   const q=1/(weights[i]||1)
+   return [dst[i][0]*w/1423,dst[i][1]*h/1105,x*w/1423*q,y*h/1105*q,q]
+  })
+  function edge(A,B,y){
+   const k=(y-A[1])/(B[1]-A[1])
+   return [0,2,3,4].map(i=>A[i]+k*(B[i]-A[i]))
+  }
+  for(const face of faces){
+   const [A,B,C]=face.map(i=>verts[i]).sort((u,v)=>u[1]-v[1])
+   for(let y=Math.ceil(A[1]-.5);y<C[1]-.5;y++){
+    let L=edge(A,C,y+.5),R=y+.5<B[1]?edge(A,B,y+.5):edge(B,C,y+.5)
+    if(L[0]>R[0])[L,R]=[R,L]
+    const start=Math.ceil(L[0]-.5),end=Math.ceil(R[0]-.5)
+    const span=R[0]-L[0],du=(R[1]-L[1])/span,dv=(R[2]-L[2])/span,dq=(R[3]-L[3])/span
+    for(let x=start;x<end;x++){
+     const k=x+.5-L[0],z=1/(L[3]+dq*k)
+     const u=Math.max(0,Math.min(w-1.001,(L[1]+du*k)*z-.5))
+     const v=Math.max(0,Math.min(h-1.001,(L[2]+dv*k)*z-.5))
+     const i=u|0,j=v|0,s=4*(j*w+i),d=4*(y*w+x),src=x<cut?before:after
+     const fx=u-i,fy=v-j,tl=(1-fx)*(1-fy),tr=fx*(1-fy),bl=(1-fx)*fy,br=fx*fy
+     for(let n=0;n<3;n++){
+      const p=s+n
+      pixels[d+n]=src[p]*tl+src[p+4]*tr+src[p+4*w]*bl+src[p+4*w+4]*br
+     }
+     pixels[d+3]=255
     }
-    apply(img.data,{pixels:pixels.subarray(0,count*6)},mat,a)
-   }
-   g.putImageData(img,0,0)
-  }else{
-   const tw=k==='roof'?59:86,th=k==='roof'?23:34
-   for(let y=0;y<h;y+=th)for(let x=-(y/th%2)*tw*.5;x<w;x+=tw){
-    const shade=(k==='roof'?113:57)+Math.round(7*Math.sin(x*11+y*29))
-    g.fillStyle='rgb('+shade+','+(shade+6)+','+(shade+16)+')';g.fillRect(x,y,tw,th)
-    g.strokeStyle='#152031ab';g.lineWidth=1.6;g.strokeRect(x,y,tw,th)
-    g.fillStyle='#ffffff20';g.fillRect(x+1,y+2,tw-2,1)
    }
   }
-  const shade=g.createLinearGradient(0,0,0,h)
-  shade.addColorStop(0,'#09101e72');shade.addColorStop(.055,'#09101e00')
-  shade.addColorStop(.85,'#08111e08');shade.addColorStop(1,'#08111e33')
-  g.fillStyle=shade;g.fillRect(0,0,w,h)
-  if(Object.keys(cache).length>8)cache={}
-  return cache[key]=c
- }
- function paint(g,original){
-  const w=g.canvas.width,h=g.canvas.height
-  const theta=angle.value*Math.PI/180,az=.58,sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(theta),ce=Math.cos(theta)
-  const sky=g.createLinearGradient(0,0,0,h)
-  sky.addColorStop(0,'#89a5bd');sky.addColorStop(.52,'#ecf1f3');sky.addColorStop(1,'#b0bfca')
-  g.fillStyle=sky;g.fillRect(0,0,w,h)
-  const span=W*sa+D*ca,top=(W*sa+D*.5*ca)*se+R*ce
-  const height=Math.max(top,span*se+H*ce)
-  const scale=Math.min(.79*w/(W*ca+D*sa),.75*h/height)
-  const project=([x,y,z])=>[w*.514+scale*((x-W/2)*ca-(y-D/2)*sa),h*.485+scale*(height/2-(x*sa+y*ca)*se-z*ce)]
-  function face(color,...points){
-   g.beginPath()
-   points.map(project).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
-   g.closePath();g.fillStyle=color;g.fill()
-  }
-  function texture(img,a,b,c){
-   const [x,y]=project(a),[r,s]=project(b),[u,v]=project(c)
-   g.save();g.transform(r-x,s-y,u-x,v-y,x,y)
-   g.drawImage(img,0,0,1,1);g.restore()
-  }
-  function box(x,y,z,l,d,b,front,side,top){
-   face(front,[x,y,z],[x,y+d,z],[x,y+d,z+b],[x,y,z+b])
-   face(side,[x,y,z],[x+l,y,z],[x+l,y,z+b],[x,y,z+b])
-   face(top,[x,y,z+b],[x+l,y,z+b],[x+l,y+d,z+b],[x,y+d,z+b])
-  }
-  const dark='#17232e',steel='#8594a1',edge='#d9e2e9',wood='#95592e'
-  const floor=-.11
-  g.save();g.shadowColor='#13273975';g.shadowBlur=scale*.34;g.shadowOffsetY=scale*.12
-  box(-1.4,-.75,floor,W+2.15,D+1.45,.1,'#667785','#758695','#a1b1a6')
-  g.restore()
-  for(let i=0;i<7;i++)for(let j=0;j<2;j++)box(-1.36+j*.68,i*.94,-.015,.66,.922,.02,steel,steel,i%2?'#c5c6bf':'#c1c3bc')
-  for(let i=0;i<16;i++)box(.06+i*.67,-.64,-.012,.58,.58,.025,steel,steel,'#d7d7d2')
-  g.save();g.shadowColor='#08121de6';g.shadowBlur=scale*.3
-  face('#36444b',[0,0,0],[W,0,0],[W,D,0],[0,D,0]);g.restore()
-  const roof=surface('roof',original),wall=surface('wall',original)
-  // Both pitches share the ridge. The far face becomes visible above its tangent.
-  if(se*ca>(R-H)/(D/2)*ce){
-   texture(roof,[0,D/2,R],[W,D/2,R],[0,D,H])
-   face('#08162242',[0,D/2,R],[W,D/2,R],[W,D,H],[0,D,H])
-  }
-  texture(wall,[0,0,H],[W,0,H],[0,0,0])
-  function windowBay(x,z,l,b){
-   box(x,-.03,z,l,.03,b,steel,dark,edge)
-   box(x+.047,-.044,z+.05,l-.094,.014,b-.1,wood,'#8b6242','#e8c094')
-   face('#233e45',[x+.085,-.045,z+.1],[x+l-.085,-.045,z+.1],[x+l-.085,-.045,z+b-.08],[x+.085,-.045,z+b-.08])
-   face('#7da0b681',[x+.085,-.045,z+.52*b],[x+l-.085,-.045,z+.32*b],[x+l-.085,-.045,z+b-.08],[x+.085,-.045,z+b-.08])
-   box(x-.02,-.12,z,l+.04,.12,.046,steel,steel,edge)
-  }
-  windowBay(2.36,2.94,.78,1.03);windowBay(4.48,1.1,.5,2.87);windowBay(7.44,1.62,1.94,.61)
-  for(const x of [1.29,5.95,9.92])box(x,-.15,1.86,.16,.15,.15,'#354250',dark,'#788896')
-  texture(roof,[0,D/2,R],[W,D/2,R],[0,0,H])
-  box(0,-.032,H-.055,W,.047,.07,dark,'#465465',steel)
-  box(0,D/2-.04,R-.045,W,.09,.08,steel,steel,edge)
-  // Recessed wood and glass gable facade with an upper floor balcony.
-  function front(y,z,l,b,col,x=0){
-   face(col,[x,y,z],[x,y+l,z],[x,y+l,z+b],[x,y,z+b])
-  }
-  face(dark,[0,0,0],[0,D,0],[0,D,H],[0,D/2,R],[0,0,H])
-  for(let i=0;i<66;i++){
-   const y=i*.1,rise=Math.min(y,D-y-.1)*(R-H)*2/D
-   front(y,0,.096,H+rise-.12,['#865032','#b07750','#93603d','#996346'][i%4])
-  }
-  for(const [y,len] of [[.38,1.34],[2.05,1.28],[3.42,1.36],[4.84,1.32]]){
-   for(const z of [.06,2.63]){
-    const b=z<1?2.45:1.96+Math.min(y,D-y-len)*.71
-    front(y,z,len,b,dark)
-    front(y+.055,z+.065,len-.11,b-.125,'#2a444c')
-    face('#a0c7d554',[0,y+.055,z+b-.06],[0,y+len-.055,z+b-.06],[0,y+len-.055,z+.28*b],[0,y+.055,z+.61*b])
-    front(y+len/2,z,.038,b,dark)
-   }
-  }
-  box(-.58,1.9,2.43,.61,4.43,.17,'#667582',dark,'#bfcbd3')
-  front(1.9,2.6,4.43,.78,'#b3dce360',-.58)
-  box(-.59,1.9,3.38,.035,4.43,.035,dark,dark,edge)
-  for(let i=0;i<=4;i++)front(1.9+1.1*i,2.6,.023,.78,steel,-.59)
-  front(0,0,.17,H,steel);front(D-.17,0,.17,H,steel)
-  face(steel,[0,0,H],[0,D/2,R],[0,D,H],[0,D-.17,H-.13],[0,D/2,R-.33],[0,.17,H-.13])
-  const roofZ=y=>H+y*(R-H)/(D*.5)
-  function skylight(x,y,l,d,c,offset){
-   const point=(u,v)=>[u,v,roofZ(v)+offset]
-   face(c,point(x,y),point(x+l,y),point(x+l,y+d),point(x,y+d))
-  }
-  skylight(5.7,1.6,1.06,1.03,dark,.03);skylight(5.77,1.67,.92,.89,'#9eb9cd',.04)
-  skylight(5.79,2.25,.89,.29,'#dbe7ef',.05)
-  box(8.01,2.47,roofZ(2.47),.68,.64,1.43,'#777e85','#a7abad','#c1c8cd')
-  box(7.96,2.42,roofZ(2.47)+1.43,.78,.74,.065,dark,dark,steel)
-  box(3.83,2.55,roofZ(2.55),.22,.22,.82,dark,'#485566',steel)
-  box(3.8,2.52,roofZ(2.55)+.82,.28,.28,.05,dark,dark,steel)
+  g.putImageData(output,0,0)
  }
  function draw(g,cut){
-  if(dirty){sheetViews={};dirty=false}
-  const {width:w,height:h}=g.canvas
-  function layer(before){
-   if(!sheetViews[before]){
-    const c=make(w,h);paint(c.getContext('2d'),before);sheetViews[before]=c
-   }
-   return sheetViews[before]
+  const {width:w,height:h}=photo
+  if(yaw||rise)render(g,cut)
+  else{
+   if(cut)g.drawImage(original(),0,0,w,h)
+   if(cut<w)g.drawImage(buffer,cut,0,w-cut,h,cut,0,w-cut,h)
   }
-  if(cut>0)g.drawImage(layer(true),0,0)
-  if(cut<w)g.drawImage(layer(false),cut,0,w-cut,h,cut,0,w-cut,h)
   if(cut>0&&cut<w){g.fillStyle='#fff';g.fillRect(cut-1,0,3,h)}
  }
+ view(false)
  return {
   get active(){return active},draw,
-  reset(){dirty=true;view(false,22)},
-  clear(){dirty=true;sheetViews={}},
-  update(next){sheets=next;dirty=true},
+  update(){after=null},
+  reset(){before=after=output=null;view(false,0,0)},
   exportView(){
    if(!active)return buffer
-   const c=make(photo.width,photo.height);draw(c.getContext('2d'),0);return c
+   const c=document.createElement('canvas');c.width=photo.width;c.height=photo.height
+   draw(c.getContext('2d'),0);return c
   }
  }
 }

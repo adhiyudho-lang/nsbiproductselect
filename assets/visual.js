@@ -21,9 +21,9 @@ root.innerHTML=`<h2>Visualizer (beta)</h2><div class="v-layout">
 <div class="v-view"><div class="v-orbit">
 <button id="v-flat" aria-pressed="true">${t('Foto','Photo')}</button>
 <button id="v-model" aria-pressed="false">3D</button>
-<input id="v-angle" type="range" min="0" max="78" step="1" value="22" aria-label="${t('Elevasi kamera 3D','3D camera elevation')}">
-<output id="v-degrees" for="v-angle">22°</output></div>
-<p id="v-tip">${t('Geser rumah ke atas atau bawah untuk memutar tampilan 3D.','Drag the house up or down to rotate the 3D view.')}</p>
+<button id="v-home" hidden>↺ ${t('Sudut awal','Reset view')}</button>
+<output id="v-degrees" hidden></output></div>
+<p id="v-tip"></p>
 <div class="v-stage" id="v-stage"><canvas hidden id="v-photo" tabindex="0" aria-describedby="v-tip" role="img" aria-label="${t('Pratinjau material','Material preview')}"></canvas><div id="v-empty"></div></div>
 <div class="v-line v-compare"><span>${t('Sebelum','Before')}</span><input id="v-split" type="range" min="0" max="100" value="100" aria-label="${t('Bandingkan foto asli dan simulasi','Compare original and simulation')}"><span>${t('Sesudah','After')}</span></div>
 <div class="v-line"><button id="v-reset">↺ Reset</button><button id="v-save">↓ ${t('Unduh hasil','Download result')}</button></div>
@@ -246,11 +246,11 @@ async function render(){
   else missing.push(labels[layer.k])
  })
  $('v-warning').textContent=missing.length?[...new Set(missing)].join(', ')+t(' · Foto profil belum tersedia. Bidang asli dipertahankan.',' · Profile photo unavailable. Original surface retained.'):''
- out.putImageData(frame,0,0);orbit.update(Object.fromEntries(layers.map((l,i)=>[l.k,sheets[i]])));split.value=100;compare()
+ out.putImageData(frame,0,0);orbit.update();split.value=100;compare()
  save.disabled=missing.length>0;split.disabled=false
  root.setAttribute('aria-busy','false')
 }
-const orbit=window.nsbiHouse({photo,buffer,split,t,state:()=>state,apply,refresh:compare})
+const orbit=window.nsbiHouse({photo,buffer,original:()=>loaded,t,refresh:compare})
 function compare(){
  if(!loaded)return
  const {width:w,height:h}=photo,cut=Math.round(w*(1-split.value/100))
@@ -271,7 +271,7 @@ async function load(){
   const img=new Image();img.src=scene.src;await img.decode()
   if(ticket!==serial)return
   photo.width=buffer.width=scene.w;photo.height=buffer.height=scene.h
-  orbit.clear()
+  orbit.reset()
   masks(scene,img);loaded=img;await render();if(ticket!==serial)return
   empty.hidden=true;photo.hidden=false
  }catch{if(ticket===serial)empty.textContent=t('Foto tidak dapat dibuka.','Unable to open photo.')}
